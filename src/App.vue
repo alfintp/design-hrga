@@ -7,11 +7,11 @@ import LabApp from "@/lab/LabApp.vue";
 import { COMPONENTS } from "@/lab/registry.js";
 
 // Tiga tampilan: /komponen/<id> (pilih gaya per komponen), /halaman/<menu> (aplikasi layar penuh), dan /login (halaman masuk). Alamat kosong atau
-// tidak dikenal diarahkan ke komponen pertama.
+// tidak dikenal diarahkan ke halaman masuk. Berhasil masuk membuka /halaman/dash dengan tema yang sama.
 const mode = computed(() => (routerState.path === "/login" ? "login" : routerState.path.startsWith("/halaman") ? "halaman" : COMPONENTS.some((c) => "/komponen/" + c.id === routerState.path) ? "komponen" : null));
 watchEffect(() => {
     if (routerState.path === "/halaman") navigate("/halaman/dash", { replace: true });
-    else if (!mode.value) navigate("/komponen/" + COMPONENTS[0].id, { replace: true });
+    else if (!mode.value) navigate("/login", { replace: true });
 });
 </script>
 

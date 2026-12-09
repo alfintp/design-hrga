@@ -155,7 +155,7 @@ Dua mode dengan satu state bersama (disimpan di alamat halaman):
 
 ## Mode terang dan gelap
 
-Tema gelap adalah salah satu pilihan tema (C). Menu pengguna di header berisi pilihan Light, Dark, Warm. Urutan penentuan tema awal: pilihan yang tersimpan di alamat, lalu pengaturan perangkat (`prefers-color-scheme`). Kontrol bawaan browser (tanggal, daftar pilihan) ikut gelap lewat `color-scheme`.
+Tema gelap adalah salah satu pilihan tema (C). Menu pengguna di header berisi pilihan Light, Dark, Warm. Tema awal: pilihan yang tersimpan di alamat, kalau tidak ada Light (pengaturan gelap perangkat tidak lagi diikuti). Alamat kosong membuka halaman masuk, dan berhasil masuk membuka dashboard layar penuh dengan tema yang sama. Kontrol bawaan browser (tanggal, daftar pilihan) ikut gelap lewat `color-scheme`.
 
 ## Pilihan (diisi setelah Anda memilih)
 

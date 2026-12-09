@@ -5,7 +5,7 @@ import { BASIC, COMP, DARK_THEME, DEFAULT_SEL, OPT } from "./options.js";
 /*
  * Pilihan tema disimpan di alamat halaman (hash): #/komponen/tombol?th=B&f=B&...
  * dan diterapkan sebagai atribut data-* di elemen akar (<html>), satu atribut per dimensi.
- * Tema awal: pilihan yang tersimpan di alamat, kalau tidak ada ikut pengaturan perangkat (prefers-color-scheme).
+ * Tema awal: pilihan yang tersimpan di alamat, kalau tidak ada Light (tidak mengikuti pengaturan gelap perangkat).
  */
 export const sel = reactive({ ...DEFAULT_SEL });
 
@@ -46,9 +46,7 @@ function writeQuery() {
 }
 
 export function initTheme() {
-    const had = routerState.query.th !== undefined;
     readQuery(routerState.query);
-    if (!had && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) sel.th = DARK_THEME;
     applyToDocument();
     writeQuery();
     watch(
