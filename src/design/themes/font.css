@@ -1,0 +1,29 @@
+/*
+ * Dimensi 2: FONT. Tiga pilihan, dimuat lewat Google Fonts di index.html.
+ * --body untuk isi, --head untuk judul, --head-w bobot judul, --body-w bobot isi (acuan memakai 450 yang tidak ada
+ * di font web, sehingga browser memilih 500; di sini dibuat tegas 400).
+ */
+:root[data-f="A"] { --body: "Inter", system-ui, sans-serif; --head: "Inter", system-ui, sans-serif; --head-w: 600; }
+:root[data-f="B"] { --body: "IBM Plex Sans", system-ui, sans-serif; --head: "IBM Plex Sans", system-ui, sans-serif; --head-w: 600; }
+:root[data-f="C"] { --body: "Plus Jakarta Sans", system-ui, sans-serif; --head: "Plus Jakarta Sans", system-ui, sans-serif; --head-w: 700; }
+
+:root {
+    --body: "Inter", system-ui, sans-serif;
+    --head: "Inter", system-ui, sans-serif;
+    --head-w: 600;
+    --body-w: 400;
+}
+
+body {
+    font-family: var(--body);
+    font-weight: var(--body-w);
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--head);
+    font-weight: var(--head-w);
+}

@@ -1,0 +1,119 @@
+/*
+ * Dimensi 15: GAYA TOAST (A gelap solid, B warna status lembut, C kartu dengan judul) dan
+ * dimensi 16: POSISI TOAST (A kanan atas, B tengah atas, C kanan bawah, D tengah bawah, E kiri bawah).
+ * Komponen: src/components/app/ToastHost.vue. Kelas ds-toasts--vX dan ds-toasts--pX datang dari prop.
+ * Toast hilang sendiri, berhenti saat disentuh atau difokus, dan tanpa animasi berulang.
+ */
+.ds-toasts {
+    position: fixed;
+    z-index: 60;
+    width: min(412px, 100%);
+    padding: 16px;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+.ds-toasts--contained { position: absolute; }
+.ds-toasts--pA { top: 0; right: 0; }
+.ds-toasts--pB { top: 0; left: 50%; transform: translateX(-50%); }
+.ds-toasts--pC { bottom: 0; right: 0; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+.ds-toasts--pD { bottom: 0; left: 50%; transform: translateX(-50%); padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+.ds-toasts--pE { bottom: 0; left: 0; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+.ds-toasts-list { display: flex; flex-direction: column; gap: 8px; }
+.ds-toasts--pC .ds-toasts-list,
+.ds-toasts--pD .ds-toasts-list,
+.ds-toasts--pE .ds-toasts-list { flex-direction: column-reverse; }
+
+.ds-toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid transparent;
+    border-radius: var(--r-card);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.22);
+    font-size: calc(14px * var(--fs, 1));
+    line-height: 1.45;
+    pointer-events: auto;
+    min-width: 0;
+}
+.ds-toast-ic { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+.ds-toast-body { flex: 1; min-width: 0; }
+.ds-toast-title { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.ds-toast-desc { margin: 2px 0 0; overflow-wrap: anywhere; }
+.ds-toast-act {
+    flex: none;
+    min-height: 36px;
+    padding: 0 10px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    border-radius: var(--r-ctl);
+    cursor: pointer;
+}
+.ds-toast-act:hover { background: rgb(127 127 127 / 0.18); }
+.ds-toast-x {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -10px -10px -10px 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    border-radius: var(--r-ctl);
+    cursor: pointer;
+}
+.ds-toast-x:hover { background: rgb(127 127 127 / 0.18); }
+.ds-toast-x svg { width: 18px; height: 18px; }
+
+/* A: gelap solid, sama untuk semua arti */
+.ds-toasts--vA .ds-toast {
+    --focus-c: var(--background);
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+}
+.ds-toasts--vA .ds-toast-desc { color: color-mix(in srgb, hsl(var(--background)) 88%, hsl(var(--foreground))); }
+
+/* B: warna status lembut */
+.ds-toasts--vB .ds-toast[data-kind="ok"] { background: hsl(var(--ok-bg)); color: hsl(var(--ok-ink)); border-color: hsl(var(--ok-ink)); --focus-c: var(--ok-ink); }
+.ds-toasts--vB .ds-toast[data-kind="bad"] { background: hsl(var(--bad-bg)); color: hsl(var(--bad-ink)); border-color: hsl(var(--bad-ink)); --focus-c: var(--bad-ink); }
+.ds-toasts--vB .ds-toast[data-kind="wait"] { background: hsl(var(--wait-bg)); color: hsl(var(--wait-ink)); border-color: hsl(var(--wait-ink)); --focus-c: var(--wait-ink); }
+.ds-toasts--vB .ds-toast[data-kind="info"] { background: hsl(var(--muted)); color: hsl(var(--foreground)); border-color: hsl(var(--input)); }
+
+/* C: kartu dengan judul, ikon berwarna sesuai arti */
+.ds-toasts--vC .ds-toast {
+    background: hsl(var(--card));
+    color: hsl(var(--foreground));
+    border-color: hsl(var(--border));
+    padding: 14px 16px;
+}
+.ds-toasts--vC .ds-toast-desc { color: hsl(var(--muted-foreground)); }
+.ds-toasts--vC .ds-toast[data-kind="ok"] .ds-toast-ic { color: hsl(var(--ok-ink)); }
+.ds-toasts--vC .ds-toast[data-kind="bad"] .ds-toast-ic { color: hsl(var(--bad-ink)); }
+.ds-toasts--vC .ds-toast[data-kind="wait"] .ds-toast-ic { color: hsl(var(--wait-ink)); }
+.ds-toasts--vC .ds-toast[data-kind="info"] .ds-toast-ic { color: hsl(var(--foreground)); }
+
+@media (max-width: 640px) {
+    .ds-toasts:not(.ds-toasts--contained) { width: 100%; padding-left: 12px; padding-right: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .ds-toast-t-enter-active,
+    .ds-toast-t-leave-active { transition: opacity 0.15s, transform 0.15s; }
+    .ds-toast-t-enter-from,
+    .ds-toast-t-leave-to { opacity: 0; transform: translateY(6px); }
+}
+
+/* Panel Opsi (lab) terbuka selebar 380px di kanan atau kiri (data-opsi-side): toast bergeser menjauhi panel supaya tidak menutupi tombol tutupnya. */
+@media (min-width: 641px) {
+    :root[data-opsi]:not([data-opsi-side="left"]) .ds-toasts:not(.ds-toasts--contained).ds-toasts--pA,
+    :root[data-opsi]:not([data-opsi-side="left"]) .ds-toasts:not(.ds-toasts--contained).ds-toasts--pC { right: 380px; }
+    :root[data-opsi]:not([data-opsi-side="left"]) .ds-toasts:not(.ds-toasts--contained).ds-toasts--pB,
+    :root[data-opsi]:not([data-opsi-side="left"]) .ds-toasts:not(.ds-toasts--contained).ds-toasts--pD { left: calc(50% - 190px); }
+    :root[data-opsi][data-opsi-side="left"] .ds-toasts:not(.ds-toasts--contained).ds-toasts--pB,
+    :root[data-opsi][data-opsi-side="left"] .ds-toasts:not(.ds-toasts--contained).ds-toasts--pD { left: calc(50% + 190px); }
+}

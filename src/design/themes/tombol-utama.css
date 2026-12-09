@@ -1,0 +1,36 @@
+/*
+ * TOMBOL (tetap, tanpa pilihan gaya): varian default dari <Button> asli berupa tombol solid warna aksen.
+ * Pengait: data-slot="button" dan data-variant dari Button.vue. Aturan umum: nonaktif, berbahaya, outline, dan hover.
+ */
+:root :is([data-slot="button"], [data-slot="alert-dialog-trigger"]):disabled {
+    opacity: 1;
+    background: hsl(var(--background));
+    border-color: hsl(var(--border));
+    color: hsl(var(--muted-foreground));
+}
+:root :is([data-slot="button"], [data-slot="alert-dialog-trigger"])[data-variant="destructive"]:not(:disabled) {
+    background: transparent;
+    border-color: hsl(var(--destructive));
+    color: hsl(var(--destructive));
+}
+:root :is([data-slot="button"], [data-slot="alert-dialog-trigger"])[data-variant="destructive"]:not(:disabled):hover {
+    background: hsl(var(--bad-bg));
+}
+/* Outline asli: batas memakai --input (3:1) dan latar mengikuti token, bukan bg-input/30 yang menurunkan kontras di mode gelap. */
+:root :is([data-slot="button"], [data-slot="alert-dialog-trigger"])[data-variant="outline"]:not(:disabled) {
+    background: hsl(var(--card));
+    border-color: hsl(var(--input));
+    color: hsl(var(--foreground));
+}
+:root :is([data-slot="button"], [data-slot="alert-dialog-trigger"])[data-variant="outline"]:not(:disabled):hover {
+    background: hsl(var(--muted));
+}
+
+/* Tombol varian link: teks memakai aksen yang aman dibaca (--accent-ink). */
+:root [data-slot="button"][data-variant="link"]:not(:disabled) { color: hsl(var(--accent-ink)); }
+
+/* Hover tombol utama: acuan memakai bg-primary/80 yang menerangkan warna aksen. Di sini digelapkan ke arah warna teks
+   (mode terang jadi lebih gelap, mode gelap lebih terang), sehingga kontras teks tombol naik di kedua mode. */
+:root :is([data-slot="button"], [data-slot="alert-dialog-trigger"]):where(:not([data-variant]), [data-variant="default"]):not(:disabled):hover {
+    background: color-mix(in srgb, hsl(var(--primary)) 88%, hsl(var(--foreground)));
+}

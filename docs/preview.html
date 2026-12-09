@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pratinjau tema Ladang Lima: pilih warna, font, bentuk, nuansa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Atkinson+Hyperlegible:wght@400;700&family=Roboto:wght@400;500;700&family=Barlow+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Halaman pemilih (netral, bukan bagian dari tema yang diuji) ===== */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#EFEDE9;color:#1F1D1B;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,[role=button],select,label[for],summary{cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:2px solid #0B5FA5;outline-offset:2px}
+.pick{max-width:1240px;margin:0 auto;padding:20px 20px 12px}
+.pick h1{font-size:20px;margin:0 0 4px;font-weight:600}
+.pick .lead{margin:0 0 16px;color:#4F4A45;max-width:78ch}
+.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.group{background:#fff;border:1px solid #D9D5CF;border-radius:6px;padding:12px}
+.group h2{font-size:13px;margin:0 0 8px;font-weight:600;color:#4F4A45}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.opt{min-height:44px;border:1px solid #C9C4BD;background:#fff;border-radius:5px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;line-height:1.2}
+.opt b{font-size:15px}
+.opt:hover{border-color:#1F1D1B}
+.opt[aria-pressed=true]{background:#1F1D1B;color:#fff;border-color:#1F1D1B}
+.desc{margin:10px 0 0;font-size:13px;color:#3F3A36;min-height:5.6em}
+.desc strong{display:block;font-size:13px;color:#1F1D1B}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}
+.bar output{font-weight:600}
+.bar button{min-height:44px;padding:0 14px;border:1px solid #1F1D1B;background:#1F1D1B;color:#fff;border-radius:5px}
+.note{font-size:13px;color:#4F4A45;margin:10px 0 0}
+.frame{max-width:1240px;margin:0 auto;padding:0 20px 28px}
+.sample{font-size:13px;margin:0 0 8px;color:#4F4A45}
+.sect{font-size:15px;margin:20px 0 2px;font-weight:600}
+.pick .sectnote{margin:0 0 10px;font-size:13px;color:#4F4A45;max-width:78ch}
+.vm{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 10px;font-size:13px;color:#4F4A45}
+.vm .grp2{display:inline-flex;border:1px solid #C9C4BD;border-radius:5px;overflow:hidden;background:#fff}
+.vm button{min-height:44px;padding:0 14px;border:0;background:#fff;color:#1F1D1B}
+.vm button+button{border-left:1px solid #C9C4BD}
+.vm button[aria-pressed=true]{background:#1F1D1B;color:#fff}
+.bar .ghost{background:#fff;color:#1F1D1B}
+.bar .compsum{flex-basis:100%;font-size:13px;color:#4F4A45;margin:0}
+@media (max-width:900px){.groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.groups{grid-template-columns:1fr}.pick,.frame{padding-left:12px;padding-right:12px}}
+
+/* ===== Tema: WARNA ===== */
+.app[data-w=A]{--ink:#3B2616;--muted:#6E5848;--paper:#FBF6EF;--surface:#FFFFFF;--line:#E4D6C5;--brand:#6B4226;--on-brand:#FFFFFF;--brand-soft:#F3E6D6;--accent:#9A5508;--accent-fill:#F7941D;--sbd-bg:#5A3820;--sbd-ink:#F6E9DA;--sbd-muted:#D9BFA3;--sbl-bg:#F4E9DB}
+.app[data-w=B]{--ink:#1E2A26;--muted:#51605A;--paper:#F4F6F2;--surface:#FFFFFF;--line:#D5DBD3;--brand:#1F4D3F;--on-brand:#FFFFFF;--brand-soft:#E3EDE8;--accent:#8A5A0B;--accent-fill:#D9A21B;--sbd-bg:#173A30;--sbd-ink:#EAF2EE;--sbd-muted:#A9C4B9;--sbl-bg:#EAF0E9}
+.app[data-w=C]{--ink:#26211E;--muted:#5E5650;--paper:#F8F5F0;--surface:#FFFFFF;--line:#E2DCD2;--brand:#B4492A;--on-brand:#FFFFFF;--brand-soft:#F9E8E1;--accent:#1E6B73;--accent-fill:#1E6B73;--sbd-bg:#2B2420;--sbd-ink:#F3EEE8;--sbd-muted:#B9ADA2;--sbl-bg:#F1ECE4}
+.app[data-w=D]{--ink:#3A1F1B;--muted:#62504B;--paper:#FBF8F1;--surface:#FFFFFF;--line:#E3D9CA;--brand:#60241E;--on-brand:#FFFFFF;--brand-soft:#F4E6E2;--accent:#4A5A2B;--accent-fill:#73C051;--sbd-bg:#4A1A15;--sbd-ink:#F8EEE8;--sbd-muted:#D1B4AC;--sbl-bg:#F3EDE0}
+/* E sampai H: diturunkan dari palet referensi dan dua logo perusahaan (dibuat lebih gelap agar teks lolos kontras) */
+.app[data-w=E]{--ink:#3A2C22;--muted:#6A5A4C;--paper:#F9F5E1;--surface:#FFFFFF;--line:#E2DDBF;--brand:#654D3E;--on-brand:#FFFFFF;--brand-soft:#EEEACB;--accent:#5F6332;--accent-fill:#8D9059;--sbd-bg:#523D30;--sbd-ink:#F5EECD;--sbd-muted:#D4C7A3;--sbl-bg:#F1EDD0}
+.app[data-w=F]{--ink:#3A2D2B;--muted:#66554F;--paper:#F9F6F3;--surface:#FFFFFF;--line:#E6DFD9;--brand:#584340;--on-brand:#FFFFFF;--brand-soft:#F0E8E3;--accent:#2B6B2F;--accent-fill:#3E9E45;--sbd-bg:#46342F;--sbd-ink:#F6EFEA;--sbd-muted:#CDB9B1;--sbl-bg:#F2ECE7}
+.app[data-w=G]{--ink:#2E2B2A;--muted:#5F5A57;--paper:#F7F5F1;--surface:#FFFFFF;--line:#E3DDD4;--brand:#75614B;--on-brand:#FFFFFF;--brand-soft:#EFE8DD;--accent:#2F6F70;--accent-fill:#488B8C;--sbd-bg:#4A3F36;--sbd-ink:#F4EFE8;--sbd-muted:#CBBFAE;--sbl-bg:#F0EBE3}
+.app[data-w=H]{--ink:#2F3220;--muted:#5E6048;--paper:#F6F3E0;--surface:#FFFFFF;--line:#DAD8B8;--brand:#5A5E30;--on-brand:#FFFFFF;--brand-soft:#E9E8C8;--accent:#654D3E;--accent-fill:#C5C598;--sbd-bg:#3F4322;--sbd-ink:#F5EECD;--sbd-muted:#C9C79A;--sbl-bg:#EEEBCF}
+/* warna status dipakai bersama semua tema: arti harus sama di semua halaman */
+.app{--ok-bg:#E3F1E4;--ok-ink:#1F5E2A;--wait-bg:#FFF0D2;--wait-ink:#7A4A00;--bad-bg:#FBE4E1;--bad-ink:#9C1717;color-scheme:light}
+
+/* ===== MODE GELAP: tiap warna punya versi gelap sendiri (bukan sekadar dibalik) ===== */
+.app[data-t=dark]{color-scheme:dark;--ok-bg:#1C3A24;--ok-ink:#A9E0B3;--wait-bg:#4A3913;--wait-ink:#F3D58C;--bad-bg:#4C1F1D;--bad-ink:#FFB5AE}
+.app[data-t=dark][data-w=A]{--ink:#F3E8DC;--muted:#C2AE9C;--paper:#1E1612;--surface:#2A201A;--line:#44362C;--brand:#D9A06B;--on-brand:#2A1708;--brand-soft:#3A2B1F;--accent:#F2B36B;--accent-fill:#F7941D;--sbd-bg:#150F0B;--sbd-ink:#F3E8DC;--sbd-muted:#BFA896;--sbl-bg:#261C16}
+.app[data-t=dark][data-w=B]{--ink:#E8F0EC;--muted:#A9BDB4;--paper:#121A17;--surface:#1B2622;--line:#33433D;--brand:#6FB89C;--on-brand:#0B1F18;--brand-soft:#243730;--accent:#E0B04A;--accent-fill:#D9A21B;--sbd-bg:#0C1411;--sbd-ink:#E8F0EC;--sbd-muted:#8FA89D;--sbl-bg:#17221E}
+.app[data-t=dark][data-w=C]{--ink:#F4EEE8;--muted:#BCB0A6;--paper:#1D1917;--surface:#292321;--line:#443B37;--brand:#E0775A;--on-brand:#1E0D07;--brand-soft:#3B2A24;--accent:#5CC0CB;--accent-fill:#3FA8B4;--sbd-bg:#141110;--sbd-ink:#F4EEE8;--sbd-muted:#A89C92;--sbl-bg:#231E1C}
+.app[data-t=dark][data-w=D]{--ink:#F6ECE6;--muted:#C4AFA8;--paper:#1B1412;--surface:#271D1A;--line:#43322E;--brand:#D9877D;--on-brand:#2A0E0B;--brand-soft:#3A2420;--accent:#A9C26F;--accent-fill:#73C051;--sbd-bg:#130D0C;--sbd-ink:#F6ECE6;--sbd-muted:#B49E97;--sbl-bg:#231A18}
+.app[data-t=dark][data-w=E]{--ink:#F5EECD;--muted:#C9BFA0;--paper:#1D1912;--surface:#28231A;--line:#453E2E;--brand:#D2B48C;--on-brand:#2B1F12;--brand-soft:#373022;--accent:#B7BB7A;--accent-fill:#8D9059;--sbd-bg:#14110B;--sbd-ink:#F5EECD;--sbd-muted:#B5AB8B;--sbl-bg:#25201A}
+.app[data-t=dark][data-w=F]{--ink:#F4ECE8;--muted:#BDAEA8;--paper:#1A1514;--surface:#251E1D;--line:#3F3532;--brand:#D8B2A6;--on-brand:#2A1A16;--brand-soft:#382B28;--accent:#7FD187;--accent-fill:#3E9E45;--sbd-bg:#120D0C;--sbd-ink:#F4ECE8;--sbd-muted:#A8978F;--sbl-bg:#221A19}
+.app[data-t=dark][data-w=G]{--ink:#F1EDE8;--muted:#BBB3AA;--paper:#1B1917;--surface:#262321;--line:#413C37;--brand:#C7AE92;--on-brand:#251C12;--brand-soft:#352F27;--accent:#6FC3C4;--accent-fill:#488B8C;--sbd-bg:#131110;--sbd-ink:#F1EDE8;--sbd-muted:#A59D93;--sbl-bg:#221F1C}
+.app[data-t=dark][data-w=H]{--ink:#F2F0D8;--muted:#BFC1A0;--paper:#171A10;--surface:#21261A;--line:#3A4130;--brand:#B9BE7A;--on-brand:#1C1F0C;--brand-soft:#2F3523;--accent:#D4B496;--accent-fill:#C5C598;--sbd-bg:#0F1209;--sbd-ink:#F2F0D8;--sbd-muted:#A9AC8A;--sbl-bg:#1D2115}
+
+/* ===== Tema: FONT ===== */
+.app[data-f=A]{--body:"Source Sans 3",system-ui,sans-serif;--head:"Montserrat",system-ui,sans-serif;--head-w:600}
+.app[data-f=B]{--body:"IBM Plex Sans",system-ui,sans-serif;--head:"IBM Plex Sans",system-ui,sans-serif;--head-w:600}
+.app[data-f=C]{--body:"Public Sans",system-ui,sans-serif;--head:"Public Sans",system-ui,sans-serif;--head-w:600}
+.app[data-f=D]{--body:"DM Sans",system-ui,sans-serif;--head:"Fraunces",Georgia,serif;--head-w:600}
+.app[data-f=E]{--body:"Plus Jakarta Sans",system-ui,sans-serif;--head:"Plus Jakarta Sans",system-ui,sans-serif;--head-w:700}
+.app[data-f=F]{--body:"Atkinson Hyperlegible",system-ui,sans-serif;--head:"Atkinson Hyperlegible",system-ui,sans-serif;--head-w:700}
+.app[data-f=G]{--body:"Roboto",system-ui,sans-serif;--head:"Roboto",system-ui,sans-serif;--head-w:700}
+.app[data-f=H]{--body:"Barlow Semi Condensed",system-ui,sans-serif;--head:"Barlow Semi Condensed",system-ui,sans-serif;--head-w:600}
+.app[data-f=H] td,.app[data-f=H] .item,.app[data-f=H] .field,.app[data-f=H] .btn,.app[data-f=H] .tab{font-size:16px}
+
+/* ===== Tema: BENTUK KOMPONEN ===== */
+.app[data-s=A]{--r-card:3px;--r-ctl:3px;--r-badge:2px;--ctl-h:36px;--cap:square;--join:miter;--sw:2;--pg-gap:0px;--pg-join:1}
+.app[data-s=B]{--r-card:8px;--r-ctl:8px;--r-badge:6px;--ctl-h:38px;--cap:round;--join:round;--sw:1.75;--pg-gap:4px;--pg-join:0}
+.app[data-s=C]{--r-card:14px;--r-ctl:10px;--r-badge:8px;--ctl-h:40px;--cap:round;--join:round;--sw:1.5;--pg-gap:6px;--pg-join:0}
+.app[data-s=D]{--r-card:12px;--r-ctl:6px;--r-badge:3px;--ctl-h:38px;--cap:round;--join:miter;--sw:2;--pg-gap:0px;--pg-join:1}
+.app[data-s=E]{--r-card:12px;--r-ctl:8px;--r-btn:999px;--r-badge:999px;--ctl-h:38px;--cap:round;--join:round;--sw:1.75;--pg-gap:6px;--pg-join:0}
+.app[data-s=F]{--r-card:12px;--r-ctl:10px;--r-badge:6px;--ctl-h:46px;--cap:round;--join:round;--sw:2;--pg-gap:6px;--pg-join:0}
+.app[data-s=F] svg.i{width:22px;height:22px}
+.app[data-s=F] .btn{padding:0 20px}
+.app[data-s=F] .item{min-height:46px}
+.app[data-s=F] .choice{min-height:44px}
+
+/* ===== Tema: NUANSA ===== */
+.app[data-m=A]{--sb:dark;--card-bd:1px solid var(--line);--card-sh:none;--row-py:9px;--title:20px;--title-w:600;--hdr-bg:var(--surface);--hdr-ink:var(--ink);--hdr-bd:1px solid var(--line);--th-bg:var(--brand-soft);--th-ink:var(--ink);--zebra:transparent;--wrap-bg:var(--surface);--title-rule:0}
+.app[data-m=B]{--sb:dark;--card-bd:1px solid var(--line);--card-sh:0 1px 2px rgba(40,25,10,.07),0 8px 20px rgba(40,25,10,.07);--row-py:13px;--title:22px;--title-w:600;--hdr-bg:var(--surface);--hdr-ink:var(--ink);--hdr-bd:0;--th-bg:transparent;--th-ink:var(--muted);--zebra:transparent;--wrap-bg:var(--surface);--title-rule:0}
+.app[data-m=C]{--sb:light;--card-bd:0;--card-sh:none;--row-py:15px;--title:24px;--title-w:500;--hdr-bg:transparent;--hdr-ink:var(--ink);--hdr-bd:1px solid var(--line);--th-bg:transparent;--th-ink:var(--muted);--zebra:transparent;--wrap-bg:transparent;--title-rule:0}
+.app[data-m=D]{--sb:dark;--card-bd:1px solid var(--line);--card-sh:none;--row-py:6px;--title:20px;--title-w:700;--hdr-bg:var(--brand);--hdr-ink:var(--on-brand);--hdr-bd:0;--th-bg:var(--brand);--th-ink:var(--on-brand);--zebra:var(--paper);--wrap-bg:var(--surface);--title-rule:2px}
+
+/* nuansa tambahan E sampai H */
+.app[data-m=E]{--sb:dark;--card-bd:1px solid var(--line);--card-sh:none;--row-py:7px;--title:20px;--title-w:600;--hdr-bg:var(--surface);--hdr-ink:var(--ink);--hdr-bd:1px solid var(--line);--th-bg:var(--brand-soft);--th-ink:var(--ink);--zebra:transparent;--wrap-bg:var(--surface);--title-rule:1px}
+.app[data-m=F]{--sb:brand;--card-bd:0;--card-sh:0 1px 2px rgba(0,0,0,.08),0 10px 28px rgba(0,0,0,.10);--row-py:12px;--title:22px;--title-w:700;--hdr-bg:var(--surface);--hdr-ink:var(--ink);--hdr-bd:1px solid var(--line);--th-bg:transparent;--th-ink:var(--muted);--zebra:transparent;--wrap-bg:var(--surface);--title-rule:0}
+.app[data-m=G]{--sb:dark;--card-bd:0;--card-sh:none;--row-py:13px;--title:22px;--title-w:600;--hdr-bg:var(--surface);--hdr-ink:var(--ink);--hdr-bd:1px solid var(--line);--th-bg:transparent;--th-ink:var(--muted);--zebra:transparent;--wrap-bg:transparent;--title-rule:0}
+.app[data-m=H]{--sb:dark;--ctl-bd:var(--ink);--card-bd:2px solid var(--ink);--card-sh:none;--row-py:11px;--title:23px;--title-w:700;--hdr-bg:var(--surface);--hdr-ink:var(--ink);--hdr-bd:2px solid var(--ink);--th-bg:var(--ink);--th-ink:var(--surface);--zebra:transparent;--wrap-bg:var(--surface);--title-rule:0;font-size:16px}
+/* (gaya tabel, sidebar, dan header kini dipilih per komponen, lihat bagian "Komponen" di bawah) */
+/* H: kontras tinggi */
+.app[data-m=H] td{font-size:16px;border-bottom:1px solid color-mix(in srgb,var(--ink) 40%,var(--surface))}
+.app[data-m=H] .item,.app[data-m=H] .field,.app[data-m=H] .btn,.app[data-m=H] .tab{font-size:16px}
+.app[data-m=H] .btn{border:2px solid var(--ink);font-weight:600}
+.app[data-m=H] .btn.danger{border-color:var(--bad-ink)}
+.app[data-m=H] .btn:disabled{border-color:var(--muted)}
+.app[data-m=H] .seg,.app[data-m=H] .pager button{border-color:var(--ink)}
+.app[data-m=H] .badge{border:1px solid currentColor}
+.app[data-m=H] :focus-visible{outline-width:3px}
+.app[data-m=H] thead th{border-bottom:0}
+
+/* ===== Aplikasi contoh ===== */
+.stage{container-type:inline-size;container-name:app;border:1px solid #BDB8B0;border-radius:6px;overflow:hidden;background:#fff}
+.app{--ctl-bd:color-mix(in srgb,var(--muted) 72%,var(--surface));--r-btn:var(--r-ctl);--sbw:244px;display:grid;grid-template-columns:var(--sbw) minmax(0,1fr);min-height:760px;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;position:relative}
+.app.rail{--sbw:68px}
+.app h1,.app h2,.app h3{font-family:var(--head);font-weight:var(--head-w);margin:0}
+.app :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:var(--sw);stroke-linecap:var(--cap);stroke-linejoin:var(--join)}
+.app .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* sidebar */
+.sb{--s-bg:var(--sbd-bg);--s-ink:var(--sbd-ink);--s-muted:var(--sbd-muted);--s-act:rgba(255,255,255,.14);--s-bd:rgba(255,255,255,.12);background:var(--s-bg);color:var(--s-ink);display:flex;flex-direction:column;min-width:0}
+.sb-top{display:flex;align-items:center;gap:10px;padding:14px 14px;border-bottom:1px solid var(--s-bd);min-height:56px}
+.sb-name{font-family:var(--head);font-weight:var(--head-w);font-size:17px;letter-spacing:.01em}
+.logo-ph{width:34px;height:34px;border-radius:var(--r-ctl);display:grid;place-items:center;font-weight:700;flex:none;background:var(--s-ink);color:var(--s-bg)}
+.field::placeholder,textarea.field::placeholder{color:var(--muted);opacity:1}
+.app[data-t=dark] .ic-moon,.app:not([data-t=dark]) .ic-sun{display:none}
+.sb-nav{flex:1;overflow:auto;padding:10px 8px 14px}
+.grp{margin:0 0 6px}
+.grp-label{font-size:12px;color:var(--s-muted);padding:12px 10px 4px;margin:0;font-weight:500}
+.item{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:6px 10px;border:0;background:transparent;color:inherit;border-radius:var(--r-ctl);text-align:left;font-size:14.5px;position:relative}
+.item:hover{background:var(--s-act)}
+.item[aria-current=page]{background:var(--s-act);font-weight:600}
+.item[aria-current=page]::before{content:"";position:absolute;left:-8px;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--accent-fill)}
+.item .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app.rail #sbMain .item .t,.app.rail #sbMain .sb-name{display:none}
+.app.rail #sbMain .item{justify-content:center;padding:6px}
+.app.rail #sbMain .sb-top{justify-content:center;padding:14px 6px}
+.app.rail #sbMain .grp-label{display:block;height:1px;padding:0;margin:8px 10px;background:var(--s-bd);font-size:0}
+.sb :focus-visible{outline-color:var(--accent-fill)}
+
+/* header */
+.main{min-width:0;display:flex;flex-direction:column}
+.hdr{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 20px;background:var(--hdr-bg);color:var(--hdr-ink);border-bottom:var(--hdr-bd);box-shadow:var(--hdr-sh,none)}
+.app[data-m=B] .hdr{box-shadow:0 1px 0 var(--line)}
+.icon-btn{width:var(--ctl-h);height:var(--ctl-h);display:inline-grid;place-items:center;border:1px solid transparent;border-radius:var(--r-ctl);background:transparent;color:inherit;flex:none}
+.icon-btn:hover{background:rgba(127,127,127,.16)}
+.search{position:relative;flex:1;max-width:420px}
+.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search input{width:100%;height:var(--ctl-h);padding:0 12px 0 38px;border:1px solid var(--ctl-bd);border-radius:var(--r-ctl);background:var(--surface);color:var(--ink)}
+.search input::placeholder{color:var(--muted);opacity:1}
+.hdr-sp{flex:1}
+.who{display:flex;align-items:center;gap:10px;padding-left:6px}
+.avatar{width:34px;height:34px;border-radius:var(--r-ctl);display:grid;place-items:center;background:var(--brand-soft);color:var(--ink);font-weight:600;font-size:13px;flex:none}
+.who small{display:block;line-height:1.2;opacity:.85;font-size:12.5px}
+.who b{display:block;line-height:1.25;font-weight:600;font-size:14px}
+.pop{position:absolute;right:20px;top:58px;z-index:20;width:300px;max-width:calc(100% - 24px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:0 10px 30px rgba(0,0,0,.16);padding:14px}
+.pop h3{font-size:15px;margin:0 0 4px}
+.pop p{margin:0;color:var(--muted);font-size:14px}
+.pop[hidden]{display:none}
+
+/* halaman */
+.page{padding:22px 24px 28px;display:flex;flex-direction:column;gap:var(--gap,16px)}
+.crumb{font-size:13.5px;color:var(--muted);margin:0}
+.title-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between}
+.title-row h1{font-size:var(--title);font-weight:var(--title-w);line-height:1.2}
+.title-row p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.title-wrap{padding-bottom:12px;border-bottom:var(--title-rule) solid var(--brand);flex:1;min-width:240px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tab{min-height:40px;padding:0 14px;border:0;background:transparent;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;font-weight:500}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--brand);font-weight:600}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.field{height:var(--ctl-h);padding:0 12px;border:1px solid var(--ctl-bd);border-radius:var(--r-ctl);background:var(--surface);color:var(--ink)}
+.field.grow{flex:1;min-width:200px;max-width:340px}
+.toolbar .sp{flex:1}
+.btn{height:var(--ctl-h);padding:0 16px;border-radius:var(--r-btn);border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:500;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn:hover{background:var(--brand-soft)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand);font-weight:600}
+.btn.primary:hover{filter:brightness(1.12);background:var(--brand)}
+.btn.danger{border-color:var(--bad-ink);color:var(--bad-ink)}
+.btn.danger:hover{background:var(--bad-bg)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled,.btn[aria-disabled=true]{opacity:1;background:var(--paper);border-color:var(--line);color:var(--muted);filter:none;transform:none;text-decoration:line-through;text-decoration-color:transparent}
+.btn.primary:disabled{background:var(--paper);color:var(--muted);border-color:var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r-btn);overflow:hidden;background:var(--surface)}
+.seg button{height:calc(var(--ctl-h) - 2px);padding:0 12px;border:0;background:transparent;font-size:13.5px;color:var(--muted)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--brand-soft);color:var(--ink);font-weight:600}
+
+.card{background:var(--wrap-bg);border:var(--card-bd);box-shadow:var(--card-sh);border-radius:var(--r-card);overflow:hidden}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:680px}
+th{text-align:left;font-weight:600;font-size:13.5px;padding:10px 14px;background:var(--th-bg);color:var(--th-ink);border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:var(--row-py) 14px;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:middle}
+tbody tr:nth-child(even){background:var(--zebra)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--brand-soft)}
+tbody tr[aria-selected=true]{background:var(--brand-soft)}
+td.chk,th.chk{width:44px;padding-right:0}
+.cb{width:18px;height:18px;accent-color:var(--brand)}
+.doc{font-weight:600}
+.badge{display:inline-block;padding:2px 9px;border-radius:var(--r-badge);font-size:13px;font-weight:600;line-height:1.5}
+.badge.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.badge.wait{background:var(--wait-bg);color:var(--wait-ink)}
+.badge.bad{background:var(--bad-bg);color:var(--bad-ink)}
+.state{padding:44px 20px;text-align:center}
+.state h3{font-size:16px;margin:0 0 6px}
+.state p{margin:0 auto 14px;max-width:46ch;color:var(--muted)}
+.sk{display:block;height:12px;border-radius:var(--r-badge);background:var(--line)}
+.err{border-left:0}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;border-top:1px solid var(--line);background:transparent}
+.foot p{margin:0;color:var(--muted);font-size:14px}
+.pager{display:flex;gap:var(--pg-gap)}
+.pager button{min-width:var(--ctl-h);height:var(--ctl-h);padding:0 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r-btn);font-weight:500;font-variant-numeric:tabular-nums}
+.pager button:hover:not(:disabled){background:var(--brand-soft)}
+.pager button[aria-current=page]{background:var(--brand);border-color:var(--brand);color:var(--on-brand);font-weight:600}
+.pager button:disabled{color:var(--muted);background:var(--paper)}
+.app[data-s=A] .pager button,.app[data-s=D] .pager button{border-radius:0;margin-left:-1px}
+.app[data-s=A] .pager button:first-child,.app[data-s=D] .pager button:first-child{margin-left:0;border-radius:var(--r-ctl) 0 0 var(--r-ctl)}
+.app[data-s=A] .pager button:last-child,.app[data-s=D] .pager button:last-child{border-radius:0 var(--r-ctl) var(--r-ctl) 0}
+.toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);max-width:calc(100% - 24px);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:var(--r-ctl);font-size:14px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast[hidden]{display:none}
+
+/* ===== KOMPONEN: dipilih per komponen (bawaan A = ikut nuansa) ===== */
+.app{--on-st:#FFFFFF}
+.app[data-t=dark]{--on-st:#17130E}
+/* sidebar: nada (gelap, terang, merek) */
+.app[data-sbt=light] .sb{--s-bg:var(--sbl-bg);--s-ink:var(--ink);--s-muted:var(--muted);--s-act:var(--brand-soft);--s-bd:var(--line);border-right:1px solid var(--line)}
+.app[data-sbt=brand] .sb{--s-bg:var(--brand);--s-ink:var(--on-brand);--s-muted:color-mix(in srgb,var(--on-brand) 94%,var(--brand));--s-act:rgba(0,0,0,.2);--s-bd:color-mix(in srgb,var(--on-brand) 26%,transparent)}
+.app[data-sbt=brand][data-t=dark] .sb{--s-act:rgba(255,255,255,.22)}
+.app[data-sbt=brand] .sb :focus-visible{outline-color:var(--on-brand)}
+.app[data-sbt=light] .sb :focus-visible{outline-color:var(--accent)}
+/* sidebar: mengambang */
+.app[data-sbf=on] #sbMain{margin:10px 0 10px 10px;border-radius:var(--r-card);overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.14)}
+.app[data-sbf=on][data-sbt=light] #sbMain{border:1px solid var(--line)}
+/* sidebar: penanda menu aktif */
+.app[data-omk=B] .item[aria-current=page]::before{display:none}
+.app[data-omk=C] .item[aria-current=page]{background:transparent}
+.app[data-omk=C] .item[aria-current=page]:hover{background:var(--s-act)}
+.app[data-omk=D] .item[aria-current=page]{background:var(--s-ink);color:var(--s-bg)}
+.app[data-omk=D] .item[aria-current=page]::before{display:none}
+/* sidebar: grup menu yang bisa ditampilkan atau disembunyikan */
+.grp-btn{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:10px 10px 4px;border:0;background:transparent;color:var(--s-muted);font:inherit;font-size:12.5px;font-weight:600;text-align:left;border-radius:var(--r-ctl)}
+.grp-btn:hover,.grp-btn[data-active=true]{color:var(--s-ink)}
+.grp-t{flex:1}
+.grp-n{font-variant-numeric:tabular-nums;font-weight:500}
+.grp-btn[aria-expanded=true] .grp-n{display:none}
+.grp-btn .chev{width:16px;height:16px;flex:none}
+.grp-btn[aria-expanded=false] .chev{transform:rotate(-90deg)}
+.grp-items[hidden]{display:none}
+.app.rail #sbMain .grp-btn{display:none}
+/* header */
+.app[data-ohd=B]{--hdr-bg:var(--surface);--hdr-ink:var(--ink);--hdr-bd:1px solid var(--line)}
+.app[data-ohd=C]{--hdr-bg:transparent;--hdr-ink:var(--ink);--hdr-bd:1px solid var(--line)}
+.app[data-ohd=D]{--hdr-bg:var(--brand);--hdr-ink:var(--on-brand);--hdr-bd:0}
+.app[data-ohd=B] .hdr,.app[data-ohd=C] .hdr,.app[data-ohd=D] .hdr{box-shadow:none}
+.app[data-hdt=brand] .hdr :focus-visible{outline-color:var(--on-brand)}
+.app[data-hdt=brand] .hdr .avatar{background:var(--on-brand);color:var(--brand)}
+/* baris tabel */
+.app[data-tb=zebra]{--zebra:var(--paper)}
+.app[data-tb=lines],.app[data-tb=grid],.app[data-tb=cards]{--zebra:transparent}
+.app[data-tb=grid] th,.app[data-tb=grid] td{border-right:1px solid var(--line)}
+.app[data-tb=grid] th:last-child,.app[data-tb=grid] td:last-child{border-right:0}
+.app[data-tb=grid] thead th{border-bottom:2px solid var(--brand)}
+.app[data-tb=cards] table{border-collapse:separate;border-spacing:0 8px;padding:0 10px}
+.app[data-tb=cards] th{border-bottom:0}
+.app[data-tb=cards] tbody td{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.app[data-tb=cards] tbody td:first-child{border-left:1px solid var(--line);border-radius:var(--r-card) 0 0 var(--r-card)}
+.app[data-tb=cards] tbody td:last-child{border-right:1px solid var(--line);border-radius:0 var(--r-card) var(--r-card) 0}
+.app[data-tb=cards] tbody tr:hover td,.app[data-tb=cards] tbody tr[aria-selected=true] td{background:var(--brand-soft)}
+.app[data-tb=cards] tbody tr:last-child td{border-bottom:1px solid var(--line)}
+.app[data-tb=cards] .card:has(table){background:transparent;border:0;box-shadow:none}
+/* tab */
+.app[data-otab=B] .tabs{border-bottom:0;gap:6px}
+.app[data-otab=B] .tab{border:1px solid var(--ctl-bd);border-radius:var(--r-btn);margin-bottom:0;min-height:38px}
+.app[data-otab=B] .tab:hover:not([aria-selected=true]){background:var(--brand-soft)}
+.app[data-otab=B] .tab[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.app[data-otab=C] .tab{border-radius:var(--r-ctl) var(--r-ctl) 0 0}
+.app[data-otab=C] .tab[aria-selected=true]{background:var(--brand-soft)}
+/* tombol utama */
+.app[data-obt=B] .btn.primary:not(:disabled){background:transparent;color:color-mix(in srgb,var(--brand) 78%,var(--ink));border:2px solid var(--brand)}
+.app[data-obt=B] .btn.primary:not(:disabled):is(:hover,.f-hover){background:var(--brand-soft);filter:none}
+.app[data-obt=C] .btn.primary:not(:disabled){background:var(--brand-soft);color:var(--ink);border-color:var(--brand)}
+.app[data-obt=C] .btn.primary:not(:disabled):is(:hover,.f-hover){background:var(--line);filter:none}
+.app[data-obt=D] .btn.primary:not(:disabled){background:var(--accent);border-color:var(--accent);color:var(--on-brand)}
+.app[data-obt=D] .btn.primary:not(:disabled):is(:hover,.f-hover){background:var(--accent)}
+/* label status */
+.app[data-obd=B] .badge.ok{background:var(--ok-ink);color:var(--on-st)}
+.app[data-obd=B] .badge.wait{background:var(--wait-ink);color:var(--on-st)}
+.app[data-obd=B] .badge.bad{background:var(--bad-ink);color:var(--on-st)}
+.app[data-obd=C] .badge{background:transparent;border:1px solid currentColor}
+.app[data-obd=D] .badge{background:transparent;padding:0;font-weight:700;border:0}
+/* kolom isian */
+.app[data-ofl=B] .field:not([type=file]):not(.f-focus){background:var(--paper);border-color:transparent;border-bottom:2px solid var(--ctl-bd);border-radius:var(--r-ctl) var(--r-ctl) 0 0}
+.app[data-ofl=C] .field:not([type=file]){background:transparent;border-color:transparent;border-bottom:2px solid var(--ctl-bd);border-radius:0}
+.app[data-ofl=B] .fld.invalid .field,.app[data-ofl=C] .fld.invalid .field{box-shadow:none;border-bottom:3px solid var(--bad-ink)}
+.field:disabled{background:var(--paper);color:var(--muted);cursor:not-allowed}
+/* kepadatan */
+.app[data-odn=B]{--row-py:6px;--gap:12px}
+.app[data-odn=C]{--row-py:10px;--gap:16px}
+.app[data-odn=D]{--row-py:15px;--gap:22px}
+/* keadaan paksa untuk katalog */
+.btn.f-hover{background:var(--brand-soft)}
+.btn.primary.f-hover{background:var(--brand);filter:brightness(1.12)}
+.f-focus{outline:2px solid var(--accent);outline-offset:2px}
+.item.f-hover{background:var(--s-act)}
+/* katalog komponen */
+#viewCatalog{display:flex;flex-direction:column;gap:var(--gap,16px)}
+#viewCatalog[hidden]{display:none}
+.catsec h3{font-size:16px;margin:0}
+.specrow{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-start;margin:12px 0 0}
+.specrow .fld{width:250px;max-width:100%}
+.spec-l{font-size:13px;color:var(--muted);align-self:center}
+.specbox{border:var(--card-bd);border-radius:var(--r-card);padding:14px 16px;background:var(--surface);min-width:210px}
+.specbox h4{margin:0 0 6px;font-size:14px;font-family:var(--head)}
+.spec-sb{width:244px;max-width:100%;border-radius:var(--r-card);padding-bottom:6px}
+.spec-sb .sb-nav{padding-top:6px}
+.req-h{font-size:13px;font-weight:600;margin:16px 0 4px}
+.rules{margin:0;padding-left:18px;font-size:13.5px;color:var(--muted)}
+.rules li{margin:2px 0}
+.toast.static{position:static;transform:none;display:inline-block}
+.catgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+
+/* halaman dashboard */
+#viewDash{display:flex;flex-direction:column;gap:var(--gap,16px)}
+#viewDash[hidden]{display:none}
+.title-tools{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding-bottom:12px}
+.title-tools label{font-size:13px;font-weight:600;color:var(--muted)}
+.dpanel{display:flex;flex-direction:column;gap:20px}
+.dsec{display:flex;flex-direction:column;gap:14px}
+.dsec>div>h2,.dhead h2{font-size:18px;margin:0}
+.dsub{margin:2px 0 0;color:var(--muted);font-size:14px}
+.dhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:14px 16px 8px}
+.dhead .dsub{margin:0}
+.dhead h2{font-size:16px}
+.dcard{background:var(--wrap-bg);border:var(--card-bd);box-shadow:var(--card-sh);border-radius:var(--r-card);padding:16px 18px;min-width:0}
+.app[data-m=C] .dcard{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0;box-shadow:none}
+.app[data-m=G] .dcard{background:var(--surface);border:1px solid var(--line);box-shadow:none}
+.dcard h3{font-size:15px;margin:0 0 10px}
+.dgrid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap,16px)}
+.dgrid2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--gap,16px)}
+.k-label{font-size:14px;font-weight:600;color:var(--muted)}
+.k-num{font-family:var(--head);font-size:30px;font-weight:var(--title-w);line-height:1.15;font-variant-numeric:tabular-nums;margin-top:2px}
+.k-unit{font-family:var(--body);font-size:14px;font-weight:500;color:var(--muted);margin-left:6px}
+.k-cap{font-size:13.5px;color:var(--muted);margin-top:2px}
+.ach{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:20px;align-items:center}
+.ach .k-num.big{font-size:42px}
+.pbar{height:10px;border-radius:var(--r-badge);background:var(--line);overflow:hidden;margin-top:10px}
+.pbar i{display:block;height:100%;background:var(--brand)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:14px}
+.figs .k-num{font-size:24px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted);margin:0 0 6px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.sw.t{background:var(--ctl-bd)}.sw.a{background:var(--brand)}
+.hrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.hlab{font-size:13.5px}
+.hb{display:flex;align-items:center;gap:8px;min-height:18px}
+.hb+.hb{margin-top:3px}
+.bw{flex:1;min-width:0}
+.bb{display:block;height:12px;border-radius:var(--r-badge);min-width:2px;max-width:100%}
+.bb.t{background:var(--ctl-bd)}.bb.a{background:var(--brand)}
+.val{flex:none;width:56px;text-align:right;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.donutwrap{position:relative;width:170px;height:170px;margin:6px auto 12px}
+.donut{width:100%;height:100%;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:6}
+.donut .gapc{stroke:var(--ctl-bd)}.donut .donec{stroke:var(--brand)}
+.dc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.dc b{font-family:var(--head);font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1}
+.dc span{font-size:13px;color:var(--muted)}
+.dleg{display:flex;flex-direction:column;gap:4px;font-size:13.5px}
+.dleg div{display:flex;justify-content:space-between;gap:10px}
+.dleg .sw{margin-right:6px}
+table.cat{min-width:520px}
+td.num,th.num{text-align:right}
+.tag{display:inline-block;padding:2px 9px;border:1px solid var(--ctl-bd);border-radius:var(--r-badge);font-size:13px;font-weight:500;white-space:nowrap}
+.meta{display:block;font-size:13px;color:var(--muted)}
+.btn.sm{height:32px;padding:0 12px;font-size:13.5px}
+.skb{height:92px;border-radius:var(--r-card);background:var(--line)}
+
+/* halaman form */
+#viewList{display:contents}
+#viewForm{display:flex;flex-direction:column;gap:var(--gap,16px)}
+#viewList[hidden],#viewForm[hidden]{display:none}
+.toprow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px}
+.backbtn{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 8px 0 2px;border:0;background:transparent;color:var(--muted);font-weight:600;border-radius:var(--r-ctl)}
+.backbtn:hover{color:var(--ink);background:var(--brand-soft)}
+#viewForm form{max-width:800px;width:100%}
+.fsec{padding:18px 20px;border-bottom:1px solid var(--line)}
+.fsec h2{font-size:16px;margin:0 0 14px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap,16px)}
+.fld{display:flex;flex-direction:column;gap:5px;min-width:0;border:0;padding:0;margin:0}
+.fld.full{grid-column:1/-1}
+.fld>label,.fld>legend,.lbl{font-weight:600;font-size:14px;padding:0}
+.req{color:var(--bad-ink);font-weight:600}
+.help{margin:0;font-size:13px;color:var(--muted)}
+.counter{font-size:13px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.fld .field{width:100%}
+textarea.field{height:auto;min-height:104px;padding:10px 12px;resize:vertical;font:inherit;line-height:1.5}
+select.field{padding-right:8px}
+.field[readonly]{background:var(--paper);color:var(--muted)}
+input[type=file].field{height:auto;min-height:var(--ctl-h);padding:5px 8px}
+input[type=file]::file-selector-button{margin-right:10px;border:1px solid var(--ctl-bd);background:var(--paper);color:var(--ink);border-radius:var(--r-ctl);padding:4px 12px;font:inherit;font-weight:500;cursor:pointer}
+.choices{display:flex;flex-wrap:wrap;gap:4px 20px}
+.choice{display:flex;align-items:flex-start;gap:9px;min-height:36px;padding:7px 0;font-weight:400}
+.choice input{width:18px;height:18px;margin-top:2px;accent-color:var(--brand);flex:none}
+.fld.invalid .field{border-color:var(--bad-ink);box-shadow:inset 0 0 0 1px var(--bad-ink)}
+.fld.invalid .choice input{outline:2px solid var(--bad-ink);outline-offset:1px}
+.errmsg{margin:0;color:var(--bad-ink);font-size:13.5px;font-weight:600}
+.errmsg[hidden]{display:none}
+.factions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padding:14px 20px;background:var(--paper)}
+.alert{border:1px solid;border-radius:var(--r-card);padding:12px 14px;font-size:14.5px;background:var(--bad-bg);color:var(--bad-ink);border-color:var(--bad-ink);max-width:800px}
+.alert ul{margin:6px 0 0;padding-left:20px}
+.alert:focus-visible{outline:2px solid var(--bad-ink);outline-offset:2px}
+.linkbtn{background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:600;text-decoration:underline}
+
+/* sheet menu untuk layar sempit */
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:40}
+.sheet{position:absolute;left:0;top:0;bottom:0;width:min(86%,300px);z-index:41}
+.sheet[hidden],.sheet-bg[hidden]{display:none}
+.only-narrow{display:none}
+@container app (max-width: 900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .app>#sbMain{display:none}
+  .only-narrow{display:inline-grid}
+  .only-wide{display:none}
+  .hdr{padding:8px 12px}
+  .page{padding:16px 12px 24px}
+  .who div{display:none}
+  .btn,.field,.icon-btn,.tab,.item,.pager button{min-height:44px}
+  .btn,.field,.icon-btn,.pager button{height:44px}
+  .icon-btn{width:44px}
+  .seg button{height:44px}
+  .search input{height:44px}
+  .pager button{min-width:44px}
+  .hdr-sp{display:none}
+  .search{max-width:none}
+  .fgrid{grid-template-columns:minmax(0,1fr)}
+  .fsec{padding:16px 14px}
+  .choice{min-height:44px;padding:11px 0}
+  .backbtn{min-height:44px}
+  .factions{padding:14px}
+  .factions .btn{flex:1 1 140px;justify-content:center}
+  .linkbtn{padding:11px 0}
+  input[type=file].field{min-height:44px}
+  .dgrid3,.dgrid2,.ach{grid-template-columns:minmax(0,1fr)}
+  .hrow{grid-template-columns:minmax(0,1fr)}
+  .title-tools{padding-bottom:0}
+  .title-tools .field{min-width:200px}
+  .btn.sm{height:44px}
+  .grp-btn{min-height:44px}
+  .specrow .btn,.specrow .field{min-height:44px}
+  .spec-sb{width:100%}
+  /* TWR: baris menjadi kartu bertumpuk supaya tombol Dismiss tidak tersembunyi di luar layar */
+  table.twr{min-width:0;display:block}
+  table.twr thead{display:none}
+  table.twr tbody{display:block}
+  .app[data-m] table.twr tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"fas aks" "tin aks" "job job" "tgl tgl";gap:4px 12px;padding:12px 14px;border-bottom:1px solid var(--line);background:transparent}
+  .app[data-m] table.twr tbody tr:last-child{border-bottom:0}
+  .app[data-m] table.twr tbody td{display:block;border:0;border-radius:0;background:transparent;padding:0}
+  table.twr td:nth-child(1){grid-area:fas}
+  table.twr td:nth-child(2){grid-area:tin}
+  table.twr td:nth-child(3){grid-area:job}
+  table.twr td:nth-child(4){grid-area:tgl}
+  table.twr td:nth-child(5){grid-area:aks;align-self:center}
+  /* tabel kategori: muat 5 kolom tanpa bergulir */
+  table.cat{min-width:0}
+  table.cat th,table.cat td{padding:8px 6px;font-size:13px}
+  table.cat th:first-child,table.cat td:first-child{padding-left:12px}
+  table.cat th:last-child,table.cat td:last-child{padding-right:12px}
+  .pager{flex-wrap:wrap}
+  .app[data-s=A] .pager button,.app[data-s=D] .pager button{margin-left:0;border-radius:var(--r-ctl)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn,.item,.icon-btn,.tab,.pager button,tbody tr{transition:background-color .12s,color .12s,border-color .12s}
+}
+@media (max-width:900px){.hide-sm{display:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-dash" viewBox="0 0 24 24"><path d="M4 4h7v7H4z M13 4h7v4h-7z M13 11h7v9h-7z M4 14h7v6H4z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11 M12 20V4 M19 20v-6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5 M10 16h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 6h11 M9 12h11 M9 18h11 M4 6l1 1 2-2 M4 12l1 1 2-2 M4 18l1 1 2-2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6 M16 5.2a3 3 0 010 5.6 M18 14.4c1.8.8 3 2.6 3 5.6"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M15 4a4 4 0 00-3.5 5.8L4 17.3 6.7 20l7.5-7.5A4 4 0 0020 9l-2.5 2.5-3-3L17 6a4 4 0 00-2-2z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0112 0v6l2 2H4z M10 21h4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16 M4 12h16 M4 17h16"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M9 5v14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12 M18 6L6 18"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4"/></symbol>
+</svg>
+
+<section class="pick" aria-labelledby="judul">
+  <h1 id="judul">Pratinjau tema Ladang Lima</h1>
+  <p class="lead">Pilih satu opsi di tiap kolom. Tampilan di bawah berubah langsung, jadi semua pilihan bisa dicampur bebas. Setelah cocok, tekan "Salin semua pilihan" dan kirim hasilnya ke Claude. Tombol bulan atau matahari di header contoh mengganti mode gelap dan terang, jadi setiap kombinasi bisa dinilai di dua mode.</p>
+  <h2 class="sect">Dasar</h2>
+  <div class="groups" id="groupsBasic"></div>
+  <h2 class="sect">Komponen</h2>
+  <p class="sectnote">Seperti memilih kerah dan lengan jersey: tiap komponen dipilih sendiri. Pilihan A selalu "ikut nuansa" (atau bentuk paling dasar), jadi tidak perlu diubah kalau sudah cocok. Pilihan yang akhirnya dipakai menjadi acuan tetap untuk semua halaman.</p>
+  <div class="groups" id="groupsComp"></div>
+  <div class="bar">
+    <span>Pilihan dasar:</span> <output id="summary" aria-live="polite"></output>
+    <button type="button" id="copy">Salin semua pilihan</button>
+    <button type="button" id="resetComp" class="ghost">Setel ulang komponen</button>
+    <span id="copied" class="note" role="status"></span>
+    <p class="compsum"><span>Pilihan komponen:</span> <output id="summaryComp"></output></p>
+  </div>
+</section>
+
+<section class="frame" aria-label="Contoh tampilan aplikasi">
+  <div class="vm"><span>Lihat:</span>
+    <div class="grp2" id="vmSeg" role="group" aria-label="Jenis tampilan"><button type="button" data-vm="halaman" aria-pressed="true">Halaman contoh</button><button type="button" data-vm="katalog" aria-pressed="false">Katalog komponen</button></div>
+  </div>
+  <p class="sample">Semua nama, divisi, nomor, dan tanggal di bawah adalah data contoh untuk melihat tema. Bukan data asli. Halaman contoh: Dashboard (2 tab, terbuka pertama), daftar Pending Approvals, serta form Buat Dokumen, Technical Work Request, Booking Saya, dan Daftarkan Tamu. Klik menunya di sidebar. Grup menu (Human Resource, General Affairs, Other) bisa ditampilkan atau disembunyikan. Katalog komponen menampilkan tiap komponen beserta keadaan dan syarat minimalnya.</p>
+  <div class="stage">
+    <div class="app" id="app" data-w="A" data-f="A" data-s="A" data-m="A">
+      <aside class="sb" id="sbMain" aria-label="Menu utama"></aside>
+
+      <div class="main">
+        <header class="hdr">
+          <button type="button" class="icon-btn only-wide" id="railBtn" aria-label="Ciutkan sidebar (Ctrl+B)" aria-pressed="false"><svg class="i"><use href="#i-panel"/></svg></button>
+          <button type="button" class="icon-btn only-narrow" id="sheetBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="sheet"><svg class="i"><use href="#i-menu"/></svg></button>
+          <div class="search">
+            <svg class="i"><use href="#i-search"/></svg>
+            <input type="search" id="menuSearch" placeholder="Cari menu" title="Pintasan: Ctrl+K" aria-label="Cari menu">
+          </div>
+          <div class="hdr-sp"></div>
+          <button type="button" class="icon-btn" id="themeBtn" aria-label="Mode gelap" aria-pressed="false" title="Ganti mode terang atau gelap"><svg class="i ic-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i ic-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+          <button type="button" class="icon-btn" id="bellBtn" aria-label="Notifikasi" aria-expanded="false" aria-controls="bellPop"><svg class="i"><use href="#i-bell"/></svg></button>
+          <div class="who">
+            <span class="avatar" aria-hidden="true">NP</span>
+            <div><b>Nama Pengguna</b><small>Divisi contoh</small></div>
+          </div>
+        </header>
+        <div class="pop" id="bellPop" hidden>
+          <h3>Notifikasi</h3>
+          <p>Belum ada notifikasi. Persetujuan baru akan muncul di sini.</p>
+        </div>
+
+        <main class="page" id="page">
+          <div id="viewDash"></div>
+          <div id="viewCatalog" hidden></div>
+          <div id="viewList" hidden>
+          <p class="crumb">General Affairs / Pending Approvals</p>
+          <div class="title-row">
+            <div class="title-wrap">
+              <h1 id="listTitle" tabindex="-1">Pending Approvals</h1>
+              <p>Dokumen yang menunggu keputusan Anda.</p>
+            </div>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Status dokumen">
+            <button type="button" class="tab" role="tab" id="tab-wait" aria-selected="true" data-tab="wait">Menunggu</button>
+            <button type="button" class="tab" role="tab" id="tab-done" aria-selected="false" data-tab="done">Selesai</button>
+          </div>
+
+          <div class="toolbar">
+            <input class="field grow" type="search" id="q" placeholder="Cari nomor atau pemohon" aria-label="Cari dokumen">
+            <select class="field" id="jenis" aria-label="Jenis dokumen">
+              <option value="">Semua jenis</option>
+              <option>Surat Cuti</option>
+              <option>Surat Izin</option>
+              <option>Surat Lembur</option>
+            </select>
+            <span class="sp"></span>
+            <button type="button" class="btn danger" id="btnTolak" disabled>Tolak terpilih</button>
+            <button type="button" class="btn primary" id="btnSetuju" disabled>Setujui terpilih</button>
+          </div>
+
+          <div class="card">
+            <div id="tbody-wrap"></div>
+            <div class="foot" id="foot">
+              <p id="info" aria-live="polite"></p>
+              <nav aria-label="Halaman daftar"><div class="pager" id="pager"></div></nav>
+            </div>
+          </div>
+
+          <div class="toolbar" aria-label="Simulasi status tabel">
+            <span style="color:var(--muted);font-size:13.5px">Lihat status tabel:</span>
+            <div class="seg" id="stateSeg" role="group" aria-label="Status tabel">
+              <button type="button" data-st="data" aria-pressed="true">Ada data</button>
+              <button type="button" data-st="empty" aria-pressed="false">Kosong</button>
+              <button type="button" data-st="load" aria-pressed="false">Memuat</button>
+              <button type="button" data-st="error" aria-pressed="false">Gagal</button>
+            </div>
+          </div>
+          </div>
+          <div id="viewForm" hidden></div>
+        </main>
+      </div>
+
+      <div class="sheet-bg" id="sheetBg" hidden></div>
+      <div class="sheet sb" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Menu"></div>
+      <div class="toast" id="toast" role="status" hidden></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  /* ===== Opsi yang bisa dipilih ===== */
+  var OPT = {
+    w:[
+      {k:'A',n:'Cokelat Hangat',d:'Evolusi dari tampilan sekarang: cokelat tua, krem, aksen oranye. Pengguna lama langsung mengenali. Perubahan paling kecil.'},
+      {k:'B',n:'Hijau Tenang',d:'Hijau tua, abu kehijauan, aksen mustard. Terasa resmi dan menenangkan untuk layar yang dibuka seharian.'},
+      {k:'C',n:'Terakota Terang',d:'Terakota dengan teal sebagai aksen tautan dan fokus. Lebih segar dan kontras, paling jauh dari tampilan sekarang.'},
+      {k:'D',n:'Marun Zaitun',d:'Marun dan zaitun, dua warna yang sudah ada di kode aplikasi (#60241E dan #4A5A2B). Terasa seperti warna perusahaan.'},
+      {k:'E',n:'Zaitun Krem',d:'Dari palet referensi Anda: cokelat #654D3E, zaitun #8D9059, krem. Cokelat dominan, zaitun sebagai aksen. Lembut dan natural.'},
+      {k:'F',n:'Cokelat Daun',d:'Dari logo Ladang Lima: cokelat tua #584340 dengan hijau daun sebagai aksen. Paling dekat dengan identitas perusahaan.'},
+      {k:'G',n:'Taupe Teal',d:'Dari logo LSI: taupe hangat dengan teal sebagai aksen tautan dan fokus. Tenang, sedikit lebih modern.'},
+      {k:'H',n:'Zaitun Pekat',d:'Dari palet referensi Anda, tetapi zaitun yang dominan (sidebar dan tombol), cokelat sebagai aksen. Paling hijau dan paling jauh dari tampilan sekarang.'}
+    ],
+    f:[
+      {k:'A',n:'Montserrat + Source Sans',d:'Judul Montserrat (sudah ada di project), isi Source Sans 3. Judul tegas, isi rapat dan mudah dibaca.'},
+      {k:'B',n:'IBM Plex Sans',d:'Satu keluarga untuk semua. Angka rata dan jelas di tabel, kesan dokumen kerja yang rapi.'},
+      {k:'C',n:'Public Sans',d:'Dirancang untuk layanan publik, tetap terbaca di ukuran kecil. Netral dan bersahabat.'},
+      {k:'D',n:'Fraunces + DM Sans',d:'Judul berkarakter (serif), isi sans bersih. Paling hangat, tetapi judul berbeda gaya dari isi.'},
+      {k:'E',n:'Plus Jakarta Sans',d:'Dirancang di Jakarta, karakternya hangat dan ramah. Terasa dekat dengan konteks lokal, cocok untuk aplikasi yang dipakai semua karyawan.'},
+      {k:'F',n:'Atkinson Hyperlegible',d:'Dirancang Braille Institute agar tiap huruf mudah dibedakan (I besar, l kecil, angka 1). Paling terbaca, pas dipasangkan dengan nuansa Kontras Tinggi.'},
+      {k:'G',n:'Roboto',d:'Mirip font bawaan banyak HP Android sehingga akrab di mata pengguna. Netral, tanpa karakter khusus.'},
+      {k:'H',n:'Barlow Semi Condensed',d:'Hurufnya agak sempit sehingga lebih banyak teks muat di kolom tabel (nomor dokumen, nama panjang). Pas untuk tabel padat, kurang lega untuk paragraf panjang.'}
+    ],
+    s:[
+      {k:'A',n:'Tegas',d:'Sudut hampir siku (3px), garis ikon siku, pagination menyatu. Terasa seperti formulir dan dokumen.'},
+      {k:'B',n:'Seimbang',d:'Sudut 8px, ikon bulat. Bentuk paling umum dan netral, aman untuk semua halaman.'},
+      {k:'C',n:'Lembut',d:'Kartu 14px dan tombol 10px, ikon lebih tipis. Ramah, tetapi memakan ruang lebih banyak.'},
+      {k:'D',n:'Campuran',d:'Kartu 12px, tombol 6px, label status 3px. Radius berbeda per peran sehingga mudah dibedakan.'},
+      {k:'E',n:'Kapsul Terpilih',d:'Hanya tombol dan label status yang berbentuk kapsul. Kolom isian (8px) dan kartu (12px) tetap bersudut, jadi tombol langsung terlihat beda dari kolom. Kapsul dibatasi dua peran itu agar tidak jadi tampilan serba bulat.'},
+      {k:'F',n:'Ramah Sentuh',d:'Kontrol lebih tinggi (46px), ikon lebih besar, jarak lebih lega. Nyaman di HP, layar sentuh produksi, dan untuk jari yang kurang presisi. Memakan lebih banyak ruang.'}
+    ],
+    m:[
+      {k:'A',n:'Tenang dan Resmi',d:'Sidebar gelap, datar tanpa bayangan, garis tipis, baris tabel sedang. Cocok untuk kerja administrasi harian.'},
+      {k:'B',n:'Hangat dan Ramah',d:'Sidebar gelap, kartu sedikit terangkat, baris longgar. Terasa lebih ramah untuk karyawan umum.'},
+      {k:'C',n:'Ringan dan Lapang',d:'Sidebar terang, tanpa kotak, hanya garis tipis, baris lapang. Paling bersih, tetapi menampilkan lebih sedikit baris.'},
+      {k:'D',n:'Tegas dan Padat',d:'Header dan judul tabel berwarna, baris selang-seling, baris rapat. Menampilkan data terbanyak untuk admin.'},
+      {k:'E',n:'Lembar Kerja',d:'Tabel bergaris penuh seperti Excel, judul kolom berwarna, baris rapat. Cocok untuk karyawan yang terbiasa dengan lembar kerja dan dokumen cetak.'},
+      {k:'F',n:'Identitas Menonjol',d:'Sidebar memakai warna merek (bukan gelap netral) dan kartu terangkat jelas. Paling terasa seperti produk milik perusahaan.'},
+      {k:'G',n:'Kartu per Baris',d:'Setiap baris tabel menjadi kartu terpisah dengan jarak. Ramah dan mudah dipindai, tetapi menampilkan lebih sedikit baris.'},
+      {k:'H',n:'Kontras Tinggi',d:'Garis tebal, teks lebih besar, fokus lebih tegas, judul tabel hitam-putih. Untuk mata lelah, layar lama, atau area produksi yang terang.'}
+    ]
+  };
+  OPT.sb=[
+    {k:'A',n:'Ikut nuansa',d:'Warna dan gaya sidebar mengikuti nuansa yang dipilih.'},
+    {k:'B',n:'Gelap',d:'Sidebar gelap penuh, menempel ke tepi kiri.'},
+    {k:'C',n:'Terang',d:'Sidebar terang dengan garis tipis di kanan. Paling ringan dan hemat tinta.'},
+    {k:'D',n:'Warna merek',d:'Sidebar memakai warna merek. Paling terasa sebagai identitas perusahaan.'},
+    {k:'E',n:'Gelap mengambang',d:'Sidebar gelap berupa panel dengan jarak dan sudut, tidak menempel ke tepi.'},
+    {k:'F',n:'Terang mengambang',d:'Sidebar terang berupa panel bergaris dengan jarak dan sudut.'}
+  ];
+  OPT.mk=[
+    {k:'A',n:'Latar dan garis',d:'Menu aktif diberi latar tipis dan garis tepi kiri. Paling jelas dilihat sekilas.'},
+    {k:'B',n:'Latar saja',d:'Menu aktif hanya diberi latar tipis.'},
+    {k:'C',n:'Garis dan tebal',d:'Tanpa latar, hanya garis tepi kiri dan huruf tebal. Paling ringan.'},
+    {k:'D',n:'Blok terbalik',d:'Menu aktif berupa blok berwarna terbalik (terang di sidebar gelap). Paling mencolok.'}
+  ];
+  OPT.gr=[
+    {k:'A',n:'Lipat bebas',d:'Tiap grup (Human Resource, General Affairs, Other) punya tombol untuk menampilkan atau menyembunyikan daftar menunya. Awalnya semua terbuka, dan beberapa grup boleh terbuka bersamaan.'},
+    {k:'B',n:'Akordeon',d:'Hanya satu grup terbuka. Membuka satu grup menutup yang lain, jadi sidebar paling pendek.'},
+    {k:'C',n:'Lipat bebas, awal tertutup',d:'Grup awalnya tertutup, kecuali yang berisi halaman aktif. Cocok kalau menu sangat banyak.'},
+    {k:'D',n:'Tanpa lipat',d:'Semua menu selalu terlihat dengan judul grup kecil. Paling sederhana, tetapi panjang kalau menu banyak.'}
+  ];
+  OPT.hd=[
+    {k:'A',n:'Ikut nuansa',d:'Gaya header mengikuti nuansa yang dipilih.'},
+    {k:'B',n:'Putih dengan garis',d:'Header berlatar putih dengan garis tipis di bawah.'},
+    {k:'C',n:'Menyatu dengan halaman',d:'Header transparan, menyatu dengan latar halaman, hanya dipisah garis tipis.'},
+    {k:'D',n:'Warna merek',d:'Header berwarna merek. Identitas paling kuat, tetapi menarik perhatian dari konten.'}
+  ];
+  OPT.tb=[
+    {k:'A',n:'Ikut nuansa',d:'Gaya baris tabel mengikuti nuansa yang dipilih.'},
+    {k:'B',n:'Garis datar',d:'Baris dipisahkan garis tipis. Netral dan paling umum.'},
+    {k:'C',n:'Selang-seling',d:'Baris bergantian terang dan agak gelap, tanpa garis. Mudah diikuti sepanjang baris yang lebar.'},
+    {k:'D',n:'Garis penuh',d:'Setiap sel dibatasi garis seperti lembar kerja. Paling tegas.'},
+    {k:'E',n:'Kartu per baris',d:'Setiap baris menjadi kartu terpisah. Ramah, tetapi menampilkan lebih sedikit baris.'}
+  ];
+  OPT.tab=[
+    {k:'A',n:'Garis bawah',d:'Tab terpilih ditandai garis di bawahnya. Paling ringan.'},
+    {k:'B',n:'Kapsul terisi',d:'Tab terpilih berupa tombol terisi warna merek, yang lain bergaris.'},
+    {k:'C',n:'Garis dan latar',d:'Tab terpilih diberi garis bawah sekaligus latar tipis. Paling jelas.'}
+  ];
+  OPT.bt=[
+    {k:'A',n:'Isi warna merek',d:'Tombol utama terisi penuh warna merek. Paling menonjol.'},
+    {k:'B',n:'Garis',d:'Tombol utama hanya bergaris warna merek. Lebih tenang, kurang menonjol.'},
+    {k:'C',n:'Lembut',d:'Tombol utama berlatar tipis warna merek dengan garis.'},
+    {k:'D',n:'Warna aksen',d:'Tombol utama memakai warna aksen, bukan warna merek.'}
+  ];
+  OPT.bd=[
+    {k:'A',n:'Isi lembut',d:'Latar tipis dengan teks berwarna.'},
+    {k:'B',n:'Isi tegas',d:'Latar penuh berwarna dengan teks terbalik. Paling mencolok.'},
+    {k:'C',n:'Garis',d:'Hanya garis dan teks berwarna, tanpa latar.'},
+    {k:'D',n:'Teks saja',d:'Teks tebal berwarna tanpa kotak. Paling bersih, maknanya ada di tulisan, bukan di kotaknya.'}
+  ];
+  OPT.fl=[
+    {k:'A',n:'Berkotak',d:'Kolom bergaris di keempat sisi. Paling jelas dikenali sebagai kolom isian.'},
+    {k:'B',n:'Terisi',d:'Latar tipis dengan garis bawah. Lebih ringan tetapi tetap jelas.'},
+    {k:'C',n:'Garis bawah',d:'Hanya garis bawah. Paling bersih, tetapi lebih mudah terlewat.'}
+  ];
+  OPT.dn=[
+    {k:'A',n:'Ikut nuansa',d:'Kepadatan mengikuti nuansa yang dipilih.'},
+    {k:'B',n:'Padat',d:'Baris tabel dan jarak antar bagian rapat. Data terbanyak per layar.'},
+    {k:'C',n:'Sedang',d:'Seimbang antara jumlah data dan keleluasaan.'},
+    {k:'D',n:'Lapang',d:'Baris dan jarak lebih longgar. Nyaman dibaca, tetapi lebih sedikit data per layar.'}
+  ];
+  var BASIC=['w','f','s','m'], COMP=['sb','mk','gr','hd','tb','tab','bt','bd','fl','dn'];
+  var DIM_NAME = {w:'Warna',f:'Font',s:'Bentuk',m:'Nuansa',sb:'Sidebar',mk:'Penanda menu aktif',gr:'Grup menu',hd:'Header',tb:'Baris tabel',tab:'Gaya tab',bt:'Tombol utama',bd:'Label status',fl:'Kolom isian',dn:'Kepadatan'};
+  var TITLES = {w:'1. Warna',f:'2. Font',s:'3. Bentuk komponen',m:'4. Nuansa',sb:'5. Sidebar',mk:'6. Penanda menu aktif',gr:'7. Grup menu (tampil atau sembunyi)',hd:'8. Header',tb:'9. Baris tabel',tab:'10. Gaya tab',bt:'11. Tombol utama',bd:'12. Label status',fl:'13. Kolom isian',dn:'14. Kepadatan'};
+  var sel = {w:'A',f:'A',s:'A',m:'A',sb:'A',mk:'A',gr:'A',hd:'A',tb:'A',tab:'A',bt:'A',bd:'A',fl:'A',dn:'A'};
+  var app = document.getElementById('app');
+  /* nilai bawaan tiap nuansa untuk komponen yang dipilih "ikut nuansa" */
+  var MOOD_DEF={A:{sbt:'dark',tb:'lines',hdt:'surface'},B:{sbt:'dark',tb:'lines',hdt:'surface'},C:{sbt:'light',tb:'lines',hdt:'transparent'},D:{sbt:'dark',tb:'zebra',hdt:'brand'},E:{sbt:'dark',tb:'grid',hdt:'surface'},F:{sbt:'brand',tb:'lines',hdt:'surface'},G:{sbt:'dark',tb:'cards',hdt:'surface'},H:{sbt:'dark',tb:'lines',hdt:'surface'}};
+  function effective(){
+    var md=MOOD_DEF[sel.m];
+    return {
+      sbt:{A:md.sbt,B:'dark',C:'light',D:'brand',E:'dark',F:'light'}[sel.sb],
+      sbf:(sel.sb==='E'||sel.sb==='F')?'on':'off',
+      hdt:{A:md.hdt,B:'surface',C:'transparent',D:'brand'}[sel.hd],
+      tb:{A:md.tb,B:'lines',C:'zebra',D:'grid',E:'cards'}[sel.tb]
+    };
+  }
+  function buildPickUI(){
+    [['groupsBasic',BASIC],['groupsComp',COMP]].forEach(function(p){
+      document.getElementById(p[0]).innerHTML=p[1].map(function(d){
+        return '<div class="group"><h2 id="g-'+d+'">'+TITLES[d]+'</h2><div class="opts" role="group" aria-labelledby="g-'+d+'" data-dim="'+d+'"></div><p class="desc" id="d-'+d+'" aria-live="polite"></p></div>';
+      }).join('');
+    });
+  }
+
+  var dark=false;
+  function readHash(){
+    var h = location.hash.replace('#','').split('&'), hasT=false;
+    h.forEach(function(p){
+      var kv=p.split('=');
+      if(kv[0]==='t'&&(kv[1]==='gelap'||kv[1]==='terang')){dark=kv[1]==='gelap';hasT=true}
+      else if(sel[kv[0]]!==undefined && OPT[kv[0]].some(function(o){return o.k===kv[1]}))sel[kv[0]]=kv[1];
+    });
+    if(!hasT) dark=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function writeHash(){history.replaceState(null,'','#'+Object.keys(sel).map(function(k){return k+'='+sel[k]}).join('&')+'&t='+(dark?'gelap':'terang'))}
+
+  function renderPick(){
+    Object.keys(OPT).forEach(function(dim){
+      var box = document.querySelector('.opts[data-dim="'+dim+'"]');
+      box.innerHTML='';
+      OPT[dim].forEach(function(o){
+        var b=document.createElement('button');
+        b.type='button';b.className='opt';b.setAttribute('aria-pressed',String(sel[dim]===o.k));
+        b.title=o.n;
+        b.innerHTML='<b>'+o.k+'</b>';
+        b.setAttribute('aria-label',DIM_NAME[dim]+' '+o.k+': '+o.n);
+        b.addEventListener('click',function(){sel[dim]=o.k;apply();});
+        box.appendChild(b);
+      });
+      var cur = OPT[dim].filter(function(o){return o.k===sel[dim]})[0];
+      document.getElementById('d-'+dim).innerHTML='<strong>'+sel[dim]+'. '+cur.n+'</strong>'+cur.d;
+    });
+  }
+  var lastGr=null;
+  function compText(){return COMP.map(function(k){return DIM_NAME[k]+' '+sel[k]}).join(', ')}
+  function apply(){
+    var e=effective();
+    app.dataset.w=sel.w;app.dataset.f=sel.f;app.dataset.s=sel.s;app.dataset.m=sel.m;
+    app.dataset.sbt=e.sbt;app.dataset.sbf=e.sbf;app.dataset.hdt=e.hdt;app.dataset.tb=e.tb;
+    COMP.forEach(function(k){app.dataset['o'+k]=sel[k]});
+    app.dataset.t=dark?'dark':'light';
+    document.getElementById('themeBtn').setAttribute('aria-pressed',String(dark));
+    renderPick();
+    document.getElementById('summary').textContent='Warna '+sel.w+', Font '+sel.f+', Bentuk '+sel.s+', Nuansa '+sel.m;
+    document.getElementById('summaryComp').textContent=compText();
+    writeHash();
+    if(sel.gr!==lastGr){lastGr=sel.gr;initGroups();renderAllNav()}
+  }
+
+  /* ===== Navigasi (nama menu sama dengan aplikasi) ===== */
+  var NAV=[
+    {label:null,items:[{id:'dash',t:'Dashboard',i:'dash'}]},
+    {label:'Human Resource',items:[{id:'kpi',t:'KPI Saya',i:'chart'},{id:'doc',t:'Buat Dokumen',i:'doc'},{id:'hrga',t:'Approval HRGA',i:'check'},{id:'user',t:'Manajemen User',i:'users'}]},
+    {label:'General Affairs',items:[{id:'twr',t:'Technical Work Request',i:'tool'},{id:'pending',t:'Pending Approvals',i:'clock'},{id:'dc',t:'Digital Checklist',i:'check'}]},
+    {label:'Other',items:[{id:'book',t:'Booking Saya',i:'cal'},{id:'daily',t:'Daily Activity',i:'doc'},{id:'guest',t:'Daftarkan Tamu',i:'user'}]}
+  ];
+  var activeNav='dash', navFilter='';
+  /* ----- grup menu yang bisa ditampilkan atau disembunyikan ----- */
+  var openG={};
+  function groupOf(id){var r=null;NAV.forEach(function(g){g.items.forEach(function(it){if(it.id===id)r=g.label})});return r}
+  function initGroups(){
+    var act=groupOf(activeNav);openG={};
+    NAV.forEach(function(g){if(g.label)openG[g.label]=(sel.gr==='C')?(g.label===act):(sel.gr==='B'?(act?g.label===act:g===NAV[1]):true)});
+  }
+  function syncGroups(){
+    var act=groupOf(activeNav);if(!act)return;
+    if(sel.gr==='B'){Object.keys(openG).forEach(function(k){openG[k]=(k===act)})}else openG[act]=true;
+  }
+  function toggleGroup(l){
+    if(sel.gr==='B'){var was=openG[l];Object.keys(openG).forEach(function(k){openG[k]=false});openG[l]=!was}
+    else openG[l]=!openG[l];
+  }
+  function renderNav(el,withClose){
+    var isRail=el.id==='sbMain'&&app.classList.contains('rail');
+    var prev=el.querySelector('.sb-nav'),st=prev?prev.scrollTop:0;
+    var html='<div class="sb-top"><span class="logo-ph" aria-hidden="true">H</span><span class="sb-name">HRGA</span>';
+    if(withClose) html+='<button type="button" class="icon-btn" data-close aria-label="Tutup menu" style="margin-left:auto"><svg class="i"><use href="#i-x"/></svg></button>';
+    html+='</div><nav class="sb-nav" aria-label="Menu">';
+    NAV.forEach(function(g,gi){
+      var items=g.items.filter(function(it){return it.t.toLowerCase().indexOf(navFilter)!==-1});
+      if(!items.length) return;
+      var collapsible=!!g.label&&sel.gr!=='D'&&!isRail;
+      var open=!collapsible||!!navFilter||!!openG[g.label];
+      var gid=el.id+'-g'+gi;
+      html+='<div class="grp">';
+      if(g.label){
+        if(!collapsible) html+='<p class="grp-label"'+(isRail?' aria-hidden="true"':'')+'>'+g.label+'</p>';
+        else{
+          var hasAct=items.some(function(it){return it.id===activeNav});
+          html+='<button type="button" class="grp-btn" data-grp="'+g.label+'" aria-expanded="'+open+'" aria-controls="'+gid+'" data-active="'+hasAct+'"><span class="grp-t">'+g.label+'</span><span class="grp-n" aria-hidden="true">'+items.length+'</span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></button>';
+        }
+      }
+      html+='<div class="grp-items"'+(g.label?' id="'+gid+'"':'')+(open?'':' hidden')+'>';
+      items.forEach(function(it){
+        html+='<button type="button" class="item" data-nav="'+it.id+'" title="'+it.t+'" aria-label="'+it.t+'"'+(it.id===activeNav?' aria-current="page"':'')+'><svg class="i" aria-hidden="true"><use href="#i-'+it.i+'"/></svg><span class="t">'+it.t+'</span></button>';
+      });
+      html+='</div></div>';
+    });
+    if(!NAV.some(function(g){return g.items.some(function(it){return it.t.toLowerCase().indexOf(navFilter)!==-1})}))
+      html+='<p class="grp-label">Tidak ada menu bernama "'+navFilter.replace(/</g,'&lt;')+'".</p>';
+    html+='</nav>';
+    el.innerHTML=html;
+    var nv=el.querySelector('.sb-nav');if(nv)nv.scrollTop=st;
+  }
+  function renderAllNav(){renderNav(document.getElementById('sbMain'),false);renderNav(document.getElementById('sheet'),true)}
+  document.addEventListener('click',function(e){
+    var n=e.target.closest('[data-nav]');
+    if(n){
+      var go=n.dataset.nav;
+      if(showView(go)){activeNav=go;syncGroups();renderAllNav();closeSheet(false)}
+      else{renderAllNav();toast('Menu ini belum punya halaman contoh. Yang tersedia: Pending Approvals, Buat Dokumen, Technical Work Request, Booking Saya, Daftarkan Tamu.')}
+    }
+    var gb=e.target.closest('[data-grp]');
+    if(gb){
+      var lbl=gb.dataset.grp,host=gb.closest('#sbMain,#sheet');
+      toggleGroup(lbl);renderAllNav();
+      var nb=host&&host.querySelector('[data-grp="'+lbl+'"]');if(nb)nb.focus();
+    }
+    if(e.target.closest('[data-close]')||e.target.id==='sheetBg') closeSheet(true);
+  });
+  document.getElementById('menuSearch').addEventListener('input',function(e){navFilter=e.target.value.trim().toLowerCase();renderAllNav()});
+
+  /* ===== Sidebar rail, sheet, bell ===== */
+  document.getElementById('themeBtn').addEventListener('click',function(){dark=!dark;apply()});
+  var railBtn=document.getElementById('railBtn');
+  function toggleRail(){
+    app.classList.toggle('rail');
+    var on=app.classList.contains('rail');
+    railBtn.setAttribute('aria-pressed',String(on));
+    railBtn.setAttribute('aria-label',on?'Buka sidebar (Ctrl+B)':'Ciutkan sidebar (Ctrl+B)');
+    renderAllNav();
+  }
+  railBtn.addEventListener('click',toggleRail);
+  var sheet=document.getElementById('sheet'),sheetBg=document.getElementById('sheetBg'),sheetBtn=document.getElementById('sheetBtn');
+  function openSheet(){sheet.hidden=false;sheetBg.hidden=false;sheetBtn.setAttribute('aria-expanded','true');var f=sheet.querySelector('button');if(f)f.focus()}
+  function closeSheet(back){if(sheet.hidden)return;sheet.hidden=true;sheetBg.hidden=true;sheetBtn.setAttribute('aria-expanded','false');if(back&&sheetBtn.offsetParent)sheetBtn.focus()}
+  sheetBtn.addEventListener('click',openSheet);
+  var bellBtn=document.getElementById('bellBtn'),bellPop=document.getElementById('bellPop');
+  bellBtn.addEventListener('click',function(){var o=bellPop.hidden;bellPop.hidden=!o;bellBtn.setAttribute('aria-expanded',String(o))});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      if(!sheet.hidden)closeSheet(true);
+      if(!bellPop.hidden){bellPop.hidden=true;bellBtn.setAttribute('aria-expanded','false');bellBtn.focus()}
+    }
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.getElementById('menuSearch').focus()}
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='b'){e.preventDefault();toggleRail()}
+  });
+  var toastEl=document.getElementById('toast'),toastT;
+  function toast(msg){toastEl.textContent=msg;toastEl.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){toastEl.hidden=true},3200)}
+
+  /* ===== Tabel contoh ===== */
+  var TYPES=['Surat Cuti','Surat Izin','Surat Lembur'];
+  var DATES=['02 Des 2026','01 Des 2026','30 Nov 2026','28 Nov 2026','27 Nov 2026'];
+  var ROWS=[];
+  for(var i=1;i<=24;i++){
+    var st = i<=14?'wait':(i%3===0?'bad':'ok');
+    ROWS.push({id:i,no:'Contoh '+String(i).padStart(3,'0'),type:TYPES[i%3],who:'Karyawan '+String(i).padStart(2,'0'),div:'Divisi '+'ABC'[i%3],date:DATES[i%5],st:st});
+  }
+  var STL={wait:['Menunggu','wait'],ok:['Disetujui','ok'],bad:['Ditolak','bad']};
+  var PER=6, page=1, tab='wait', tstate='data', selected={};
+  function filtered(){
+    var q=document.getElementById('q').value.trim().toLowerCase(), j=document.getElementById('jenis').value;
+    return ROWS.filter(function(r){
+      if(tab==='wait'&&r.st!=='wait')return false;
+      if(tab==='done'&&r.st==='wait')return false;
+      if(j&&r.type!==j)return false;
+      if(q&&(r.no+' '+r.type+' '+r.who).toLowerCase().indexOf(q)===-1)return false;
+      return true;
+    });
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function renderTable(){
+    var wrap=document.getElementById('tbody-wrap'),foot=document.getElementById('foot');
+    var list=filtered(), pages=Math.max(1,Math.ceil(list.length/PER));
+    if(page>pages)page=pages;
+    var head='<thead><tr><th class="chk"><span class="sr">Pilih</span></th><th scope="col">Status</th><th scope="col">No. dokumen</th><th scope="col">Jenis</th><th scope="col">Pemohon</th><th scope="col" class="hide-sm">Divisi</th><th scope="col">Diajukan</th></tr></thead>';
+    var showFoot=true;
+    if(tstate==='load'){
+      var rows='';for(var k=0;k<PER;k++){rows+='<tr><td class="chk"></td><td><span class="sk" style="width:70px"></span></td><td><span class="sk" style="width:90px"></span></td><td><span class="sk" style="width:80px"></span></td><td><span class="sk" style="width:100px"></span></td><td class="hide-sm"><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:80px"></span></td></tr>'}
+      wrap.innerHTML='<div class="scroll" aria-busy="true"><span class="sr" role="status">Memuat daftar dokumen</span><table>'+head+'<tbody>'+rows+'</tbody></table></div>';
+      showFoot=false;
+    } else if(tstate==='error'){
+      wrap.innerHTML='<div class="state"><h3>Daftar dokumen tidak bisa dimuat</h3><p>Koneksi ke server terputus sebelum data diterima. Data Anda tidak berubah.</p><button type="button" class="btn primary" id="retry">Coba lagi</button></div>';
+      showFoot=false;
+    } else if(tstate==='empty'||list.length===0){
+      var filt=document.getElementById('q').value||document.getElementById('jenis').value;
+      wrap.innerHTML='<div class="state"><h3>'+(filt?'Tidak ada dokumen yang cocok':'Belum ada dokumen yang menunggu Anda')+'</h3><p>'+(filt?'Ubah kata kunci atau jenis dokumen, atau hapus pencarian untuk melihat semua.':'Dokumen baru akan muncul di sini setelah pemohon mengajukannya.')+'</p>'+(filt?'<button type="button" class="btn" id="clr">Hapus pencarian</button>':'')+'</div>';
+      showFoot=false;
+    } else {
+      var from=(page-1)*PER, slice=list.slice(from,from+PER), body='';
+      slice.forEach(function(r){
+        var on=!!selected[r.id], s=STL[r.st];
+        body+='<tr aria-selected="'+on+'"><td class="chk"><input class="cb" type="checkbox" data-row="'+r.id+'" aria-label="Pilih '+esc(r.no)+'"'+(on?' checked':'')+(r.st!=='wait'?' disabled':'')+'></td><td><span class="badge '+s[1]+'">'+s[0]+'</span></td><td class="doc">'+esc(r.no)+'</td><td>'+esc(r.type)+'</td><td>'+esc(r.who)+'</td><td class="hide-sm">'+esc(r.div)+'</td><td>'+esc(r.date)+'</td></tr>';
+      });
+      wrap.innerHTML='<div class="scroll"><table>'+head+'<tbody>'+body+'</tbody></table></div>';
+      document.getElementById('info').textContent='Halaman '+page+' dari '+pages+' (data contoh)';
+      var pg='<button type="button" data-pg="prev" aria-label="Halaman sebelumnya"'+(page===1?' disabled':'')+'>Sebelumnya</button>';
+      for(var p=1;p<=pages;p++) pg+='<button type="button" data-pg="'+p+'" aria-label="Halaman '+p+'"'+(p===page?' aria-current="page"':'')+'>'+p+'</button>';
+      pg+='<button type="button" data-pg="next" aria-label="Halaman berikutnya"'+(page===pages?' disabled':'')+'>Berikutnya</button>';
+      document.getElementById('pager').innerHTML=pg;
+    }
+    foot.style.display=showFoot?'':'none';
+    var n=Object.keys(selected).length;
+    document.getElementById('btnSetuju').disabled=!n;
+    document.getElementById('btnTolak').disabled=!n;
+    document.getElementById('btnSetuju').textContent=n?('Setujui terpilih ('+n+')'):'Setujui terpilih';
+  }
+  document.addEventListener('change',function(e){
+    var c=e.target.closest('[data-row]');
+    if(c){if(c.checked)selected[c.dataset.row]=1;else delete selected[c.dataset.row];renderTable()}
+  });
+  document.addEventListener('click',function(e){
+    var p=e.target.closest('[data-pg]');
+    if(p&&!p.disabled){var v=p.dataset.pg,list=filtered(),pages=Math.max(1,Math.ceil(list.length/PER));page=v==='prev'?Math.max(1,page-1):v==='next'?Math.min(pages,page+1):+v;renderTable()}
+    var t=e.target.closest('[data-tab]');
+    if(t){tab=t.dataset.tab;page=1;selected={};document.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-selected',String(b===t))});renderTable()}
+    var s=e.target.closest('[data-st]');
+    if(s){tstate=s.dataset.st;document.querySelectorAll('#stateSeg button').forEach(function(b){b.setAttribute('aria-pressed',String(b===s))});renderTable()}
+    if(e.target.id==='retry'){tstate='data';document.querySelectorAll('#stateSeg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.st==='data'))});renderTable()}
+    if(e.target.id==='clr'){document.getElementById('q').value='';document.getElementById('jenis').value='';tstate='data';document.querySelectorAll('#stateSeg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.st==='data'))});renderTable()}
+    if(e.target.id==='btnSetuju'||e.target.id==='btnTolak'){toast('Pratinjau: tombol ini belum terhubung ke data.')}
+  });
+  document.getElementById('q').addEventListener('input',function(){page=1;renderTable()});
+  document.getElementById('jenis').addEventListener('change',function(){page=1;renderTable()});
+
+  /* ===== Form contoh ===== */
+  var viewForm=document.getElementById('viewForm');
+  var FORMS={
+    doc:{group:'Human Resource',title:'Buat Dokumen',desc:'Isi data keperluan dokumen. Isian bertanda * wajib diisi.',submit:'Kirim dokumen',secs:[
+      {h:'Data pemohon',f:[
+        {id:'nama',label:'Nama pemohon',type:'text',value:'Nama Pengguna',ro:true,help:'Diambil dari akun Anda.'},
+        {id:'divisi',label:'Divisi',type:'text',value:'Divisi contoh',ro:true}]},
+      {h:'Keperluan',f:[
+        {id:'jenis',label:'Jenis dokumen',type:'select',req:true,opts:['Surat Cuti','Surat Izin','Surat Lembur'],ph:'Pilih jenis dokumen'},
+        {id:'tujuan',label:'Kirim ke',type:'select',req:true,opts:['Atasan langsung','Kepala divisi'],ph:'Pilih penerima'},
+        {id:'mulai',label:'Tanggal mulai',type:'date',req:true},
+        {id:'selesai',label:'Tanggal selesai',type:'date',req:true,after:'mulai'},
+        {id:'alasan',label:'Alasan',type:'textarea',req:true,max:300,full:true,help:'Jelaskan singkat dan jelas.'},
+        {id:'lampiran',label:'Lampiran',type:'file',full:true,help:'Opsional. PDF atau gambar.'}]},
+      {h:'Pernyataan',f:[{id:'benar',label:'Saya menyatakan data di atas benar.',type:'check',req:true,full:true}]}]},
+    twr:{group:'General Affairs',title:'Technical Work Request',desc:'Laporkan kerusakan atau permintaan perbaikan ke tim teknis.',submit:'Kirim permintaan',secs:[
+      {h:'Lokasi dan jenis',f:[
+        {id:'lokasi',label:'Lokasi',type:'select',req:true,opts:['Lokasi contoh 1','Lokasi contoh 2'],ph:'Pilih lokasi'},
+        {id:'kategori',label:'Kategori',type:'select',req:true,opts:['Listrik','Air','Bangunan','Peralatan'],ph:'Pilih kategori'},
+        {id:'prioritas',label:'Prioritas',type:'radio',req:true,opts:['Rendah','Sedang','Tinggi'],full:true,help:'Pilih Tinggi hanya jika pekerjaan terhenti.'}]},
+      {h:'Rincian',f:[
+        {id:'judul',label:'Judul singkat',type:'text',req:true,full:true},
+        {id:'deskripsi',label:'Deskripsi masalah',type:'textarea',req:true,max:500,full:true,help:'Apa yang rusak, sejak kapan, dan apa dampaknya.'},
+        {id:'foto',label:'Foto',type:'file',full:true,help:'Opsional. Foto membantu teknisi menilai kerusakan.'},
+        {id:'kontak',label:'Dapat dihubungi di',type:'text',full:true,help:'Nomor telepon atau ekstensi.'}]}]},
+    book:{group:'Other',title:'Booking Saya',desc:'Pesan fasilitas untuk waktu tertentu.',submit:'Ajukan booking',secs:[
+      {h:'Fasilitas dan waktu',f:[
+        {id:'fasilitas',label:'Fasilitas',type:'select',req:true,opts:['Fasilitas contoh 1','Fasilitas contoh 2'],ph:'Pilih fasilitas',full:true},
+        {id:'tanggal',label:'Tanggal',type:'date',req:true},
+        {id:'peserta',label:'Jumlah peserta',type:'number',req:true},
+        {id:'mulai',label:'Jam mulai',type:'time',req:true},
+        {id:'selesai',label:'Jam selesai',type:'time',req:true,after:'mulai'}]},
+      {h:'Keperluan',f:[
+        {id:'keperluan',label:'Keperluan',type:'text',req:true,full:true},
+        {id:'konsumsi',label:'Perlu konsumsi',type:'check',full:true}]}]},
+    guest:{group:'Other',title:'Daftarkan Tamu',desc:'Daftarkan tamu sebelum kedatangan agar petugas sudah memegang datanya.',submit:'Daftarkan tamu',secs:[
+      {h:'Data tamu',f:[
+        {id:'nama',label:'Nama tamu',type:'text',req:true},
+        {id:'instansi',label:'Instansi',type:'text',help:'Kosongkan jika tamu perorangan.'},
+        {id:'jumlah',label:'Jumlah tamu',type:'number',req:true},
+        {id:'kendaraan',label:'Nomor kendaraan',type:'text',help:'Opsional.'}]},
+      {h:'Kedatangan',f:[
+        {id:'tanggal',label:'Tanggal kedatangan',type:'date',req:true},
+        {id:'jam',label:'Perkiraan jam tiba',type:'time',req:true},
+        {id:'tuju',label:'Bertemu dengan',type:'text',req:true,full:true},
+        {id:'perlu',label:'Keperluan',type:'textarea',req:true,max:200,full:true}]}]}
+  };
+  var curForm=null, fstate='normal';
+  function fid(f){return 'f_'+curForm+'_'+f.id}
+  function allFields(){var a=[];FORMS[curForm].secs.forEach(function(s){s.f.forEach(function(f){a.push(f)})});return a}
+  function fieldHtml(f){
+    var id=fid(f), eid=id+'_e', hid=id+'_h';
+    var req=f.req?' <span class="req" aria-hidden="true">*</span><span class="sr"> (wajib diisi)</span>':'';
+    var desc=' aria-describedby="'+(f.help?hid+' ':'')+eid+'"';
+    var ar=f.req?' aria-required="true"':'';
+    var help=f.help?'<p class="help" id="'+hid+'">'+esc(f.help)+'</p>':'';
+    var err='<p class="errmsg" id="'+eid+'" hidden></p>';
+    var cls='fld'+(f.full?' full':'');
+    if(f.type==='radio'){
+      return '<fieldset class="'+cls+'" data-fld="'+f.id+'"><legend class="lbl">'+esc(f.label)+req+'</legend><div class="choices">'+
+        f.opts.map(function(o,i){return '<label class="choice"><input type="radio" name="'+id+'" value="'+esc(o)+'"'+ar+desc+'> '+esc(o)+'</label>'}).join('')+'</div>'+help+err+'</fieldset>';
+    }
+    if(f.type==='check'){
+      return '<div class="'+cls+'" data-fld="'+f.id+'"><label class="choice"><input type="checkbox" id="'+id+'"'+ar+desc+'> <span>'+esc(f.label)+req+'</span></label>'+help+err+'</div>';
+    }
+    var ctl;
+    if(f.type==='select') ctl='<select class="field" id="'+id+'"'+ar+desc+'><option value="">'+esc(f.ph||'Pilih')+'</option>'+f.opts.map(function(o){return '<option>'+esc(o)+'</option>'}).join('')+'</select>';
+    else if(f.type==='textarea') ctl='<textarea class="field" id="'+id+'" rows="4" maxlength="'+f.max+'"'+ar+desc+'></textarea><div class="counter" id="'+id+'_c" aria-hidden="true">0/'+f.max+'</div>';
+    else ctl='<input class="field" id="'+id+'" type="'+f.type+'"'+(f.value?' value="'+esc(f.value)+'"':'')+(f.ro?' readonly':'')+(f.type==='number'?' min="1" inputmode="numeric"':'')+ar+desc+'>';
+    return '<div class="'+cls+'" data-fld="'+f.id+'"><label for="'+id+'">'+esc(f.label)+req+'</label>'+ctl+help+err+'</div>';
+  }
+  function renderForm(id){
+    curForm=id;fstate='normal';var F=FORMS[id];
+    var secs=F.secs.map(function(s){return '<section class="fsec"><h2>'+esc(s.h)+'</h2><div class="fgrid">'+s.f.map(fieldHtml).join('')+'</div></section>'}).join('');
+    viewForm.innerHTML=
+      '<div class="toprow"><button type="button" class="backbtn" data-back><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Kembali</button><p class="crumb">'+esc(F.group)+' / '+esc(F.title)+'</p></div>'+
+      '<div class="title-row"><div class="title-wrap"><h1 id="formTitle" tabindex="-1">'+esc(F.title)+'</h1><p>'+esc(F.desc)+'</p></div></div>'+
+      '<div id="fAlert"></div>'+
+      '<form id="theForm" novalidate><div class="card">'+secs+'<div class="factions"><button type="button" class="btn" data-back>Batal</button><button type="button" class="btn" data-draft>Simpan draf</button><button type="submit" class="btn primary" id="fSubmit">'+esc(F.submit)+'</button></div></div></form>'+
+      '<div class="toolbar"><span style="color:var(--muted);font-size:13.5px">Lihat status form:</span><div class="seg" id="fSeg" role="group" aria-label="Status form"><button type="button" data-fs="normal" aria-pressed="true">Normal</button><button type="button" data-fs="invalid" aria-pressed="false">Isian salah</button><button type="button" data-fs="fail" aria-pressed="false">Gagal kirim</button></div></div>';
+  }
+  function val(f){
+    if(f.type==='radio'){var c=viewForm.querySelector('input[name="'+fid(f)+'"]:checked');return c?c.value:''}
+    var el=document.getElementById(fid(f));
+    if(f.type==='check')return el.checked?'1':'';
+    return el.value.trim();
+  }
+  function setErr(f,msg){
+    var w=viewForm.querySelector('[data-fld="'+f.id+'"]'),e=document.getElementById(fid(f)+'_e');
+    if(!w||!e)return;
+    var ins=w.querySelectorAll('input,select,textarea');
+    if(msg){w.classList.add('invalid');e.textContent=msg;e.hidden=false;ins.forEach(function(i){i.setAttribute('aria-invalid','true')})}
+    else{w.classList.remove('invalid');e.textContent='';e.hidden=true;ins.forEach(function(i){i.removeAttribute('aria-invalid')})}
+  }
+  function validate(){
+    var errs=[],fs=allFields();
+    fs.forEach(function(f){
+      var v=val(f),m='';
+      if(f.req&&!v) m=f.type==='check'?'Centang pernyataan ini untuk melanjutkan.':(f.type==='select'||f.type==='radio')?'Pilih salah satu.':'Isian ini wajib diisi.';
+      else if(f.type==='number'&&v&&!(+v>=1)) m='Isi angka 1 atau lebih.';
+      else if(f.after&&v){var a=fs.filter(function(x){return x.id===f.after})[0],av=val(a);if(av&&v<av)m='Tidak boleh lebih awal dari "'+a.label.toLowerCase()+'".'}
+      setErr(f,m);if(m)errs.push({f:f,m:m});
+    });
+    return errs;
+  }
+  function showAlert(html){document.getElementById('fAlert').innerHTML=html?'<div class="alert" role="alert" id="fAlertBox" tabindex="-1">'+html+'</div>':''}
+  function showErrors(errs){
+    showAlert('<strong>Ada '+errs.length+' isian yang perlu diperbaiki.</strong><ul>'+errs.map(function(x){return '<li><button type="button" class="linkbtn" data-focus="'+fid(x.f)+'">'+esc(x.f.label)+'</button>: '+esc(x.m)+'</li>'}).join('')+'</ul>');
+    document.getElementById('fAlertBox').focus();
+  }
+  var FAILMSG='<strong>Form tidak terkirim.</strong> Koneksi ke server terputus sebelum data diterima. Isian Anda masih ada di halaman ini. <button type="button" class="linkbtn" data-retry>Coba kirim lagi</button>';
+  function setFs(s){
+    document.querySelectorAll('#fSeg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.fs===s))});
+    if(s==='normal'){fstate='normal';allFields().forEach(function(f){setErr(f,'')});showAlert('')}
+    if(s==='invalid'){fstate='normal';var er=validate();if(er.length)showErrors(er);else{showAlert('');toast('Semua isian sudah benar, tidak ada yang salah untuk ditampilkan.')}}
+    if(s==='fail'){fstate='fail';allFields().forEach(function(f){setErr(f,'')});showAlert(FAILMSG)}
+  }
+  function submitForm(){
+    var er=validate();
+    if(er.length){showErrors(er);return}
+    if(fstate==='fail'){showAlert(FAILMSG);document.getElementById('fAlertBox').focus();return}
+    showAlert('');
+    var b=document.getElementById('fSubmit'),old=b.textContent;b.disabled=true;b.textContent='Mengirim';
+    setTimeout(function(){b.disabled=false;b.textContent=old;toast('Pratinjau: form ini tidak dikirim ke mana pun.')},700);
+  }
+  var lastView='dash';
+  function setVm(m){document.querySelectorAll('#vmSeg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.vm===m))})}
+  function showView(id){
+    var vl=document.getElementById('viewList'),vd=document.getElementById('viewDash'),vc=document.getElementById('viewCatalog');
+    var hideAll=function(){vl.hidden=true;vd.hidden=true;vc.hidden=true;viewForm.hidden=true};
+    if(id==='dash'){renderDash();hideAll();vd.hidden=false;lastView='dash';setVm('halaman');document.getElementById('dashTitle').focus();return true}
+    if(id==='pending'){hideAll();vl.hidden=false;lastView='pending';setVm('halaman');document.getElementById('listTitle').focus();return true}
+    if(FORMS[id]){renderForm(id);hideAll();viewForm.hidden=false;setVm('halaman');document.getElementById('formTitle').focus();return true}
+    if(id==='catalog'){vc.innerHTML=catalogHtml();hideAll();vc.hidden=false;setVm('katalog');document.getElementById('catTitle').focus();return true}
+    return false;
+  }
+  document.addEventListener('click',function(e){
+    var v=e.target.closest('[data-vm]');
+    if(!v)return;
+    if(v.dataset.vm==='katalog'){activeNav=null;showView('catalog');renderAllNav()}
+    else{activeNav=lastView;syncGroups();showView(lastView);renderAllNav()}
+  });
+  document.addEventListener('submit',function(e){if(e.target.id==='theForm'){e.preventDefault();submitForm()}});
+  document.addEventListener('click',function(e){
+    if(e.target.closest('[data-back]')){activeNav=lastView;syncGroups();showView(lastView);renderAllNav();closeSheet(false)}
+    if(e.target.closest('[data-draft]')) toast('Pratinjau: draf tidak disimpan ke mana pun.');
+    var fs=e.target.closest('[data-fs]');if(fs)setFs(fs.dataset.fs);
+    var fo=e.target.closest('[data-focus]');
+    if(fo){var t=document.getElementById(fo.dataset.focus)||viewForm.querySelector('input[name="'+fo.dataset.focus+'"]');if(t)t.focus()}
+    if(e.target.closest('[data-retry]')){setFs('normal');submitForm()}
+  });
+  document.addEventListener('input',function(e){
+    var t=e.target;
+    if(t.matches&&t.matches('textarea.field')){var c=document.getElementById(t.id+'_c');if(c)c.textContent=t.value.length+'/'+t.maxLength}
+    var w=t.closest&&t.closest('[data-fld]');
+    if(w&&w.classList.contains('invalid')&&curForm){var f=allFields().filter(function(x){return x.id===w.dataset.fld})[0];if(f&&val(f))setErr(f,'')}
+  });
+  document.addEventListener('change',function(e){
+    var w=e.target.closest&&e.target.closest('[data-fld]');
+    if(w&&w.classList.contains('invalid')&&curForm){var f=allFields().filter(function(x){return x.id===w.dataset.fld})[0];if(f&&val(f))setErr(f,'')}
+  });
+
+  /* ===== Dashboard contoh ===== */
+  var viewDash=document.getElementById('viewDash');
+  var PERIODS={
+    'bulan-ini':{label:'Bulan Ini',cols:['W49 (30 Nov-06 Des)','W50 (07-13 Des)','W51 (14-20 Des)','W52 (21-27 Des)','W53 (28 Des-03 Jan)'],t:[1200,1200,1200,1200,900],a:[980,1130,1210,760,520],dt:[3,125],rj:5,ws:2},
+    'bulan-lalu':{label:'Bulan Lalu',cols:['W45 (02-08 Nov)','W46 (09-15 Nov)','W47 (16-22 Nov)','W48 (23-29 Nov)'],t:[1100,1100,1100,1100],a:[1040,980,1120,1010],dt:[2,70],rj:3,ws:1},
+    'tiga-bulan':{label:'3 Bulan Terakhir',cols:['Oktober 2026','November 2026','Desember 2026'],t:[4600,4800,3300],a:[4310,4450,3120],dt:[8,310],rj:11,ws:5}
+  };
+  var CAT_N=['Kategori contoh A','Kategori contoh B','Kategori contoh C','Kategori contoh D'],CAT_W=[.4,.3,.2,.1],CAT_R=[1.05,.95,.8,1.2];
+  var TWR=[
+    {id:1,fas:'Fasilitas contoh 1',act:'Perbaikan',job:'Jenis pengerjaan contoh 1',date:'09 Okt 2026'},
+    {id:2,fas:'Fasilitas contoh 2',act:'Pengajuan',job:'Jenis pengerjaan contoh 2',date:'08 Nov 2026'},
+    {id:3,fas:'Fasilitas contoh 3',act:'Improvement',job:'Jenis pengerjaan contoh 3',date:'23 Okt 2026'},
+    {id:4,fas:'Fasilitas contoh 4',act:'Perbaikan',job:'Jenis pengerjaan contoh 4',date:'31 Okt 2026'}
+  ];
+  var dashTab='main',dashPeriod='bulan-ini',dstate='data',twrGone={};
+  function fmt(n){return Math.round(n).toLocaleString('id-ID')}
+  function pctTxt(p){return p.toFixed(1).replace('.',',')+'%'}
+  function sum(a){return a.reduce(function(x,y){return x+y},0)}
+  function prodData(){
+    var P=PERIODS[dashPeriod],tt=sum(P.t),ta=sum(P.a),w=0;
+    CAT_W.forEach(function(x,i){w+=x*CAT_R[i]});
+    var cats=CAT_N.map(function(n,i){var ct=Math.round(tt*CAT_W[i]),ca=Math.round(ta*CAT_W[i]*CAT_R[i]/w);return{n:n,t:ct,a:ca,g:Math.max(0,ct-ca),p:ct?ca/ct*100:0}});
+    return{P:P,tt:tt,ta:ta,pct:tt?ta/tt*100:0,gap:Math.max(0,tt-ta),cats:cats};
+  }
+  function twrHtml(){
+    var rows=TWR.filter(function(r){return !twrGone[r.id]});
+    var h='<div class="card"><div class="dhead"><h2 id="twrTitle" tabindex="-1">Technical Work Request</h2><p class="dsub" role="status">'+rows.length+' laporan (data contoh)</p></div>';
+    if(!rows.length) return h+'<div class="state"><h3>Tidak ada laporan yang perlu ditutup</h3><p>Laporan TWR yang sudah selesai dan ditutup oleh pelapor akan muncul di sini.</p><button type="button" class="btn" id="twrReset">Tampilkan contoh lagi</button></div></div>';
+    var b=rows.map(function(r){
+      return '<tr><td><b>'+esc(r.fas)+'</b><span class="meta">Maintenance</span></td><td><span class="tag">'+esc(r.act)+'</span></td><td>'+esc(r.job)+'</td><td>'+esc(r.date)+'<span class="meta">Close by user</span></td><td><button type="button" class="btn sm" data-dismiss="'+r.id+'" aria-label="Tutup laporan '+esc(r.fas)+' dari daftar">Dismiss</button></td></tr>';
+    }).join('');
+    return h+'<div class="scroll"><table class="twr"><thead><tr><th scope="col">Fasilitas</th><th scope="col">Tindakan</th><th scope="col">Jenis pengerjaan</th><th scope="col">Tanggal</th><th scope="col">Aksi</th></tr></thead><tbody>'+b+'</tbody></table></div></div>';
+  }
+  function prodHtml(){
+    var d=prodData(),P=d.P;
+    var head='<div class="dsec"><div><h2 id="prodTitle" tabindex="-1">Dashboard Produksi</h2><p class="dsub">Periode: '+esc(P.label)+', seluruh lokasi. Angka di bawah adalah data contoh.</p></div>';
+    if(dstate==='load') return head+'<div class="dgrid3" aria-busy="true"><span class="sr" role="status">Memuat data produksi</span><div class="skb"></div><div class="skb"></div><div class="skb"></div></div><div class="skb" style="height:120px"></div><div class="dgrid2"><div class="skb" style="height:260px"></div><div class="skb" style="height:260px"></div></div></div>';
+    if(dstate==='error') return head+'<div class="dcard"><div class="state"><h3>Data produksi tidak bisa dimuat</h3><p>Koneksi ke server terputus sebelum data diterima. Angka di halaman ini belum diperbarui.</p><button type="button" class="btn primary" id="dRetry">Coba lagi</button></div></div></div>';
+    if(dstate==='empty') return head+'<div class="dcard"><div class="state"><h3>Belum ada data produksi untuk periode ini</h3><p>Data muncul setelah checksheet produksi diisi. Coba ubah periode analisa ke bulan lain.</p></div></div></div>';
+    var mx=Math.max.apply(null,P.t.concat(P.a));
+    var kpi=function(l,n,u,c){return '<div class="dcard"><div class="k-label">'+l+'</div><div class="k-num">'+n+'<span class="k-unit">'+u+'</span></div><div class="k-cap">'+c+'</div></div>'};
+    var bars=P.cols.map(function(c,i){
+      return '<div class="hrow"><div class="hlab">'+esc(c)+'</div><div class="hbars">'+
+        '<div class="hb"><div class="bw"><span class="bb t" style="width:'+(P.t[i]/mx*82).toFixed(1)+'%" aria-hidden="true"></span></div><span class="val"><span class="sr">Target </span>'+fmt(P.t[i])+'</span></div>'+
+        '<div class="hb"><div class="bw"><span class="bb a" style="width:'+(P.a[i]/mx*82).toFixed(1)+'%" aria-hidden="true"></span></div><span class="val"><span class="sr">Aktual </span>'+fmt(P.a[i])+'</span></div></div></div>';
+    }).join('');
+    var p=Math.max(0,Math.min(100,d.pct));
+    var cat=d.cats.map(function(c){return '<tr><td><b>'+esc(c.n)+'</b></td><td class="num">'+fmt(c.t)+'</td><td class="num">'+fmt(c.a)+'</td><td class="num">'+fmt(c.g)+'</td><td class="num">'+pctTxt(c.p)+'</td></tr>'}).join('');
+    return head+
+      '<div class="dgrid3">'+kpi('Downtime',P.dt[0],'kejadian',P.dt[1]+' menit')+kpi('Summary Reject',P.rj,'data','Reject QAQC')+kpi('Summary Waste',P.ws,'group','Form Waste')+'</div>'+
+      '<div class="dcard"><div class="ach"><div><div class="k-label">Pencapaian terhadap target</div><div class="k-num big" id="achPct">'+pctTxt(d.pct)+'</div><div class="pbar" aria-hidden="true"><i style="width:'+p.toFixed(1)+'%"></i></div></div>'+
+      '<div class="figs"><div><div class="k-label">Total target (pcs)</div><div class="k-num">'+fmt(d.tt)+'</div></div><div><div class="k-label">Total aktual (pcs)</div><div class="k-num">'+fmt(d.ta)+'</div></div><div><div class="k-label">Gap ke target (pcs)</div><div class="k-num">'+fmt(d.gap)+'</div></div></div></div></div>'+
+      '<div class="dgrid2"><div class="dcard"><h3>Pencapaian per minggu (pcs)</h3><p class="legend"><span><span class="sw t"></span>Target</span><span><span class="sw a"></span>Aktual</span></p>'+bars+'</div>'+
+      '<div class="dcard"><h3>Capaian target</h3><div class="donutwrap"><svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Tercapai '+pctTxt(d.pct)+', belum tercapai '+pctTxt(100-p)+'"><circle class="gapc" cx="21" cy="21" r="15.915"/><circle class="donec" cx="21" cy="21" r="15.915" pathLength="100" stroke-dasharray="'+p.toFixed(1)+' '+(100-p).toFixed(1)+'"/></svg><div class="dc"><b>'+Math.round(p)+'%</b><span>tercapai</span></div></div>'+
+      '<div class="dleg"><div><span><span class="sw a"></span>Tercapai (aktual)</span><b>'+fmt(d.ta)+' pcs</b></div><div><span><span class="sw t"></span>Belum tercapai (gap)</span><b>'+fmt(d.gap)+' pcs</b></div></div></div></div>'+
+      '<div class="card"><div class="dhead"><h2>Analisa per kategori</h2><p class="dsub">Data contoh</p></div><div class="scroll"><table class="cat"><thead><tr><th scope="col">Kategori</th><th scope="col" class="num">Target</th><th scope="col" class="num">Aktual</th><th scope="col" class="num">Gap</th><th scope="col" class="num">% Achv</th></tr></thead><tbody>'+cat+'</tbody></table></div></div></div>';
+  }
+  function renderDash(){
+    var po=Object.keys(PERIODS).map(function(k){return '<option value="'+k+'"'+(k===dashPeriod?' selected':'')+'>'+PERIODS[k].label+'</option>'}).join('');
+    var tb=function(id,t,label){var on=dashTab===id;return '<button type="button" class="tab" role="tab" id="dtab-'+id+'" aria-selected="'+on+'" aria-controls="dpanel" tabindex="'+(on?0:-1)+'" data-dtab="'+id+'">'+label+'</button>'};
+    var sg=function(id,label){return '<button type="button" id="dst-'+id+'" data-ds="'+id+'" aria-pressed="'+(dstate===id)+'">'+label+'</button>'};
+    viewDash.innerHTML=
+      '<p class="crumb">Dashboard</p><div class="title-row"><div class="title-wrap"><h1 id="dashTitle" tabindex="-1">Management Dashboard</h1><p>Seluruh lokasi, '+esc(PERIODS[dashPeriod].label.toLowerCase())+'</p></div>'+
+      '<div class="title-tools"><label for="dPeriod">Periode analisa</label><select class="field" id="dPeriod">'+po+'</select></div></div>'+
+      '<div class="tabs" role="tablist" aria-label="Dashboard">'+tb('main','','Dashboard Utama')+tb('prod','','Dashboard Produksi')+'</div>'+
+      '<div id="dpanel" role="tabpanel" aria-labelledby="dtab-'+dashTab+'" class="dpanel">'+(dashTab==='main'?twrHtml():'')+prodHtml()+'</div>'+
+      '<div class="toolbar"><span style="color:var(--muted);font-size:13.5px">Lihat status dashboard:</span><div class="seg" role="group" aria-label="Status dashboard">'+sg('data','Ada data')+sg('empty','Kosong')+sg('load','Memuat')+sg('error','Gagal')+'</div></div>';
+  }
+  function rerenderDash(focusId){
+    renderDash();
+    var el=focusId&&document.getElementById(focusId);if(el)el.focus();
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-dtab]');if(t){dashTab=t.dataset.dtab;rerenderDash('dtab-'+dashTab)}
+    var s=e.target.closest('[data-ds]');if(s){dstate=s.dataset.ds;rerenderDash('dst-'+dstate)}
+    var d=e.target.closest('[data-dismiss]');if(d){twrGone[d.dataset.dismiss]=1;toast('Pratinjau: laporan hanya disembunyikan dari daftar ini.');rerenderDash('twrTitle')}
+    if(e.target.id==='twrReset'){twrGone={};rerenderDash('twrTitle')}
+    if(e.target.id==='dRetry'){dstate='data';rerenderDash('dst-data')}
+  });
+  document.addEventListener('change',function(e){if(e.target.id==='dPeriod'){dashPeriod=e.target.value;rerenderDash('dPeriod')}});
+  document.addEventListener('keydown',function(e){
+    var t=e.target.closest&&e.target.closest('[data-dtab]');
+    if(!t||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+    e.preventDefault();
+    dashTab=(e.key==='ArrowLeft'||e.key==='Home')?'main':'prod';
+    rerenderDash('dtab-'+dashTab);
+  });
+
+  /* ===== Katalog komponen: acuan tiap komponen beserta syarat minimalnya ===== */
+  function catSection(t,peran,spec,reqs){
+    return '<section class="dcard catsec"><h3>'+t+'</h3><p class="dsub">'+peran+'</p><div class="specrow">'+spec+'</div><p class="req-h">Syarat minimal</p><ul class="rules">'+reqs.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ul></section>';
+  }
+  function catalogHtml(){
+    var rq='<span class="req" aria-hidden="true">*</span><span class="sr"> (wajib diisi)</span>';
+    var ic=function(n){return '<svg class="i" aria-hidden="true"><use href="#i-'+n+'"/></svg>'};
+    var h='<p class="crumb">Katalog komponen</p><div class="title-row"><div class="title-wrap"><h1 id="catTitle" tabindex="-1">Katalog komponen</h1><p>Setiap komponen yang dipakai berulang, lengkap dengan keadaannya dan syarat minimal sebagai patokan. Tampilannya mengikuti semua pilihan di atas.</p></div></div>';
+    h+=catSection('Tombol','Aksi utama, sekunder, berbahaya, dan nonaktif.',
+      '<button type="button" class="btn primary">Kirim dokumen</button><button type="button" class="btn">Batal</button><button type="button" class="btn danger">Tolak terpilih</button><button type="button" class="btn primary" disabled>Setujui terpilih</button><button type="button" class="btn sm">Dismiss</button><span class="spec-l">Hover:</span><button type="button" class="btn primary f-hover">Kirim dokumen</button><span class="spec-l">Fokus:</span><button type="button" class="btn f-focus">Batal</button>',
+      ['Satu tombol utama per area. Label berupa kata kerja yang spesifik, misalnya Kirim dokumen, bukan OK atau Submit.','Tinggi mengikuti bentuk komponen yang dipilih, minimal 44px di layar sentuh.','Keadaan wajib: biasa, hover, fokus (cincin 2px), ditekan, dan nonaktif. Nonaktif harus terlihat berbeda, bukan sekadar pudar.','Teks minimal 4,5:1 terhadap latar. Tombol berbahaya hanya untuk aksi yang tidak bisa dibatalkan.','Tombol yang belum punya fungsi tidak ditampilkan.']);
+    h+=catSection('Kolom isian','Teks, pilihan daftar, dan teks panjang.',
+      '<div class="fld"><label for="cat-f1">Nama pemohon '+rq+'</label><input class="field" id="cat-f1" aria-required="true" aria-describedby="cat-f1h"><p class="help" id="cat-f1h">Teks bantuan di bawah kolom.</p></div>'+
+      '<div class="fld"><label for="cat-f2">Saat fokus</label><input class="field f-focus" id="cat-f2" value="Isi kolom"></div>'+
+      '<div class="fld invalid"><label for="cat-f3">Saat galat '+rq+'</label><input class="field" id="cat-f3" aria-invalid="true" aria-describedby="cat-f3e"><p class="errmsg" id="cat-f3e">Isian ini wajib diisi.</p></div>'+
+      '<div class="fld"><label for="cat-f4">Hanya-baca</label><input class="field" id="cat-f4" value="Nama Pengguna" readonly></div>'+
+      '<div class="fld"><label for="cat-f5">Nonaktif</label><select class="field" id="cat-f5" disabled><option>Pilih jenis dokumen</option></select></div>',
+      ['Label selalu terlihat di atas kolom, bukan di dalam kolom sebagai placeholder.','Wajib diisi ditandai * dan terbaca pembaca layar sebagai wajib diisi.','Garis tepi kolom minimal 3:1 terhadap latar.','Galat ditandai teks penjelas, garis merah, dan aria-invalid, bukan warna saja. Pesannya menyebut apa yang salah.','Teks bantuan ada di bawah kolom. Hanya-baca tampil berbeda dari nonaktif, karena hanya-baca masih bisa difokus dan dibaca.']);
+    h+=catSection('Pilihan (centang dan radio)','Memilih satu atau beberapa opsi.',
+      '<div class="fld"><label class="choice"><input type="checkbox" id="cat-c1"> <span>Perlu konsumsi</span></label></div><fieldset class="fld"><legend class="lbl">Prioritas</legend><div class="choices"><label class="choice"><input type="radio" name="cat-r" checked> Rendah</label><label class="choice"><input type="radio" name="cat-r"> Sedang</label><label class="choice"><input type="radio" name="cat-r"> Tinggi</label></div></fieldset>',
+      ['Area klik mencakup labelnya, minimal 44px di layar sentuh.','Radio untuk 2 sampai 5 pilihan yang saling meniadakan, centang untuk pilihan yang bisa digabung.','Grup radio memakai legend. Galat ditandai teks dan garis merah pada pilihannya.']);
+    h+=catSection('Label status','Status dokumen dan jenis tindakan.',
+      '<span class="badge wait">Menunggu</span><span class="badge ok">Disetujui</span><span class="badge bad">Ditolak</span><span class="tag">Perbaikan</span>',
+      ['Selalu ada teks. Makna tidak boleh hanya berada di warna.','Tiga arti tetap di semua halaman: Menunggu, Disetujui, Ditolak.','Hanya untuk status yang nyata, bukan hiasan. Tanpa titik berkedip atau kilau.','Teks minimal 4,5:1 terhadap latarnya, di mode terang maupun gelap.']);
+    h+=catSection('Tab','Berpindah antar bagian pada halaman yang sama.',
+      '<div class="tabs" role="tablist" aria-label="Contoh tab" style="min-width:260px"><button type="button" class="tab" role="tab" aria-selected="true" data-cattab>Menunggu</button><button type="button" class="tab" role="tab" aria-selected="false" data-cattab>Selesai</button></div>',
+      ['Memakai pola tablist: role tab, aria-selected, dan panel yang berlabel tab aktifnya.','Panah kiri dan kanan berpindah tab. Hanya tab aktif yang bisa dicapai dengan Tab.','Tab aktif ditandai bentuk, bukan hanya warna. Fokus tetap di tab setelah berpindah.']);
+    h+=catSection('Pagination','Berpindah halaman pada daftar panjang.',
+      '<div class="pager"><button type="button" disabled aria-label="Halaman sebelumnya">Sebelumnya</button><button type="button" aria-current="page" data-catpg aria-label="Halaman 1">1</button><button type="button" data-catpg aria-label="Halaman 2">2</button><button type="button" data-catpg aria-label="Halaman 3">3</button><button type="button" aria-label="Halaman berikutnya">Berikutnya</button></div>',
+      ['Urutannya Sebelumnya, nomor halaman, lalu Berikutnya. Halaman aktif memakai aria-current dan tampil berbeda.','Tombol di ujung nonaktif. Ada keterangan Halaman x dari y.','Di layar sempit tombol boleh turun baris, bukan terpotong. Target sentuh 44px.']);
+    h+=catSection('Menu sidebar dan grup menu','Navigasi utama dengan grup yang bisa ditampilkan atau disembunyikan.',
+      '<div class="sb spec-sb"><nav class="sb-nav" aria-label="Contoh menu"><button type="button" class="grp-btn" aria-expanded="true" aria-controls="cat-g1" data-active="true"><span class="grp-t">General Affairs</span><span class="grp-n" aria-hidden="true">4</span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></button>'+
+      '<div id="cat-g1" class="grp-items"><button type="button" class="item"><svg class="i" aria-hidden="true"><use href="#i-tool"/></svg><span class="t">Menu biasa</span></button><button type="button" class="item f-hover"><svg class="i" aria-hidden="true"><use href="#i-tool"/></svg><span class="t">Saat hover</span></button><button type="button" class="item" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span class="t">Menu aktif</span></button><button type="button" class="item f-focus"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span class="t">Saat fokus</span></button></div>'+
+      '<button type="button" class="grp-btn" aria-expanded="false" aria-controls="cat-g2"><span class="grp-t">Other (tertutup)</span><span class="grp-n" aria-hidden="true">3</span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></button><div id="cat-g2" class="grp-items" hidden><button type="button" class="item"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><span class="t">Booking Saya</span></button></div></nav></div>',
+      ['Grup yang punya banyak menu bisa ditampilkan atau disembunyikan lewat tombol dengan aria-expanded dan aria-controls. Menu di grup tertutup tidak bisa difokus.','Grup tertutup tetap menunjukkan jumlah menu di dalamnya, dan penandanya lebih tegas kalau memuat halaman aktif.','Menu aktif ditandai bentuk (latar, garis, atau blok), bukan hanya warna, dan memakai aria-current.','Sidebar yang diciutkan menjadi ikon saja: tiap ikon punya nama yang terbaca, penanda aktif tetap terlihat, dan grup tidak lagi disembunyikan.','Pencarian menu membuka grup yang cocok. Di layar sempit menjadi panel geser dengan tombol pembuka, Escape menutup, fokus kembali ke tombol.','Nama menu sama dengan di aplikasi, dan tidak ada menu tanpa tujuan.']);
+    h+=catSection('Judul halaman','Pembuka setiap halaman.',
+      '<div class="specbox" style="width:min(100%,420px)"><p class="crumb">General Affairs / Pending Approvals</p><div class="title-row"><div class="title-wrap" style="min-width:0"><div style="font-family:var(--head);font-size:var(--title);font-weight:var(--title-w);line-height:1.2">Pending Approvals</div><p>Dokumen yang menunggu keputusan Anda.</p></div></div></div>',
+      ['Satu h1 per halaman. Urutannya jejak halaman kecil, judul, lalu satu kalimat penjelas.','Tombol Kembali hanya di halaman detail dan form, kembali ke halaman sebelumnya.','Fokus pindah ke judul saat berpindah halaman.']);
+    h+=catSection('Kartu ringkasan','Satu angka penting beserta konteksnya.',
+      '<div class="specbox"><div class="k-label">Downtime</div><div class="k-num">3<span class="k-unit">kejadian</span></div><div class="k-cap">125 menit (data contoh)</div></div>',
+      ['Label memakai huruf biasa. Angka memakai angka rata (tabular), satuan di samping angka.','Angka berasal dari sumber nyata atau diberi label data contoh. Tidak ada selisih atau tren tanpa periode pembanding.','Satu angka utama per layar, misalnya persen pencapaian, sisanya pendukung.']);
+    h+=catSection('Tabel','Daftar dokumen dan data.',
+      '<div class="card" style="width:100%"><div class="scroll"><table style="min-width:420px"><thead><tr><th scope="col">Status</th><th scope="col">No. dokumen</th><th scope="col" class="num">Jumlah</th></tr></thead><tbody><tr><td><span class="badge wait">Menunggu</span></td><td class="doc">Contoh 001</td><td class="num">1.200</td></tr><tr><td><span class="badge ok">Disetujui</span></td><td class="doc">Contoh 002</td><td class="num">980</td></tr><tr><td><span class="badge bad">Ditolak</span></td><td class="doc">Contoh 003</td><td class="num">560</td></tr></tbody></table></div></div>',
+      ['Kolom penentu keputusan (status) ada di depan. Angka rata kanan dan tabular. Header memakai th dengan scope col.','Baris yang punya aksi dan melebar di HP menjadi kartu bertumpuk, bukan tersembunyi di luar layar.','Tabel yang lebar bergulir di dalam kartunya, tidak melebarkan halaman.','Setiap tabel punya keadaan kosong, memuat, dan gagal.']);
+    h+=catSection('Pemberitahuan','Galat penting dan umpan balik singkat.',
+      '<div class="alert" style="width:100%"><strong>Form tidak terkirim.</strong> Koneksi ke server terputus. Isian Anda masih ada di halaman ini.</div><div class="toast static">Pratinjau: form ini tidak dikirim ke mana pun.</div>',
+      ['Alert galat dibacakan langsung (role alert) dan menyebut apa yang gagal serta langkah berikutnya.','Toast hilang sendiri, hanya untuk umpan balik singkat, tidak untuk galat penting.','Tanpa animasi berulang. Hormati prefers-reduced-motion.']);
+    h+=catSection('Keadaan kosong, memuat, dan gagal','Setiap daftar atau grafik harus punya ketiganya.',
+      '<div class="specbox"><h4>Kosong</h4><p style="margin:0;color:var(--muted);font-size:14px">Belum ada dokumen yang menunggu Anda. Dokumen baru muncul di sini setelah pemohon mengajukannya.</p></div><div class="specbox"><h4>Memuat</h4><span class="sk" style="width:80%;margin:8px 0"></span><span class="sk" style="width:60%;margin:8px 0"></span><span class="sk" style="width:70%"></span></div><div class="specbox"><h4>Gagal</h4><p style="margin:0;color:var(--muted);font-size:14px">Daftar tidak bisa dimuat. Koneksi terputus sebelum data diterima.</p><button type="button" class="btn primary" style="margin-top:10px">Coba lagi</button></div>',
+      ['Kosong: sebut penyebabnya dan satu langkah yang mengisinya.','Memuat: kerangka diberi aria-busy dan teks untuk pembaca layar.','Gagal: sebut apa yang gagal, jangan hapus isian pengguna, dan sediakan tombol Coba lagi.']);
+    return h;
+  }
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('#viewCatalog'))return;
+    var tb=e.target.closest('[data-cattab]');
+    if(tb){tb.parentNode.querySelectorAll('[data-cattab]').forEach(function(b){b.setAttribute('aria-selected',String(b===tb))});return}
+    var pg=e.target.closest('[data-catpg]');
+    if(pg){pg.parentNode.querySelectorAll('[data-catpg]').forEach(function(b){if(b===pg)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});return}
+    var gp=e.target.closest('.grp-btn');
+    if(gp){var o=gp.getAttribute('aria-expanded')==='true';gp.setAttribute('aria-expanded',String(!o));var tg=document.getElementById(gp.getAttribute('aria-controls'));if(tg)tg.hidden=o;return}
+    var bt=e.target.closest('button');
+    if(bt&&!bt.disabled)toast('Ini contoh komponen, tombolnya tidak menjalankan aksi.');
+  });
+
+  /* ===== Salin pilihan ===== */
+  document.getElementById('resetComp').addEventListener('click',function(){COMP.forEach(function(k){sel[k]='A'});apply()});
+  document.getElementById('copy').addEventListener('click',function(){
+    var txt='Warna '+sel.w+', Font '+sel.f+', Bentuk '+sel.s+', Nuansa '+sel.m+'; '+compText();
+    var done=function(ok){document.getElementById('copied').textContent=ok?'Tersalin: '+txt:'Salin manual: '+txt};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)})}else done(false);
+  });
+
+  buildPickUI();readHash();apply();renderAllNav();renderTable();renderDash();
+})();
+</script>
+</body>
+</html>

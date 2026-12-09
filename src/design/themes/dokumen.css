@@ -1,0 +1,27 @@
+/*
+ * Halaman Buat Dokumen (src/pages/BuatDokumen.vue): kartu pilihan jenis dokumen dan riwayat pengajuan.
+ * Kartu pilihan berupa <button> penuh (bisa dipakai dengan keyboard), ikon memakai aksen tema, bukan gradasi warna tetap.
+ * Keterangan jenis selalu tampil (di aplikasi asli hanya muncul di layar sangat lebar) dan tulisan "Buat" selalu terlihat.
+ */
+.dk-h { display: flex; align-items: center; gap: 8px; margin: 0; font-size: calc(15px * var(--fs, 1)); font-weight: 600; }
+.dk-h-ic { width: 20px; height: 20px; padding: 3px; border-radius: var(--r-badge); background: hsl(var(--muted)); color: hsl(var(--accent-ink)); flex: none; }
+.dk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.dk-type {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; height: 100%; padding: 14px 14px 12px; text-align: left; font: inherit; color: inherit; cursor: pointer;
+}
+.dk-type:hover { border-color: hsl(var(--accent-fill)); background: hsl(var(--muted)); }
+.dk-tile { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 6px; border-radius: var(--r-ctl); background: hsl(var(--muted)); color: hsl(var(--accent-ink)); }
+.dk-type:hover .dk-tile { background: hsl(var(--card)); }
+.dk-tile svg { width: 22px; height: 22px; }
+.dk-t { font-size: calc(15px * var(--fs, 1)); font-weight: 600; line-height: 1.3; }
+.dk-d { font-size: calc(13px * var(--fs, 1)); line-height: 1.4; color: hsl(var(--muted-foreground)); }
+.dk-go { display: inline-flex; align-items: center; gap: 4px; margin-top: auto; padding-top: 8px; font-size: calc(13px * var(--fs, 1)); font-weight: 600; color: hsl(var(--accent-ink)); }
+.dk-go svg { width: 14px; height: 14px; }
+.dk-type:hover .dk-go svg { transform: translateX(2px); }
+
+.dk-tbl { overflow-x: auto; border: 1px solid hsl(var(--border)); border-radius: var(--r-ctl); }
+.dk-pg { margin-top: 12px; }
+.dk-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 36px 16px; border: 1px dashed hsl(var(--border)); border-radius: var(--r-ctl); text-align: center; color: hsl(var(--muted-foreground)); }
+.dk-empty svg { width: 28px; height: 28px; margin-bottom: 6px; }
+.dk-empty p { margin: 0; }
+.dk-empty-t { font-weight: 600; color: hsl(var(--foreground)); }

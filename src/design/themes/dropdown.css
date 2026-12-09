@@ -1,0 +1,68 @@
+/*
+ * DROPDOWN (tetap): cari dan pilih. Komponen: src/components/app/AppSelect.vue (membungkus AppCombobox).
+ * Daftar terbuka di atas segalanya (z-index 70) dan memakai token popover.
+ */
+.ds-dd-pop {
+    z-index: 70;
+    min-width: var(--reka-select-trigger-width, var(--reka-combobox-trigger-width));
+    max-height: min(320px, var(--reka-select-content-available-height, var(--reka-combobox-content-available-height, 320px)));
+    overflow: hidden;
+    background: hsl(var(--popover));
+    color: hsl(var(--popover-foreground));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--r-ctl);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+}
+.ds-dd-vp { padding: 4px; }
+.ds-dd-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 40px;
+    padding: 0 10px;
+    border-radius: max(0px, calc(var(--r-ctl) - 2px));
+    font-size: calc(14px * var(--fs, 1));
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+}
+.ds-dd-item[data-highlighted] { background: hsl(var(--muted)); }
+.ds-dd-item[data-state="checked"] { font-weight: 600; }
+.ds-dd-check svg { width: 16px; height: 16px; }
+@media (max-width: 640px) { .ds-dd-item { min-height: 44px; } }
+
+/* Daftar Combobox asli (bg-popover, rounded-md) tidak punya z-index di atas dialog: samakan. */
+[data-reka-popper-content-wrapper] { z-index: 70 !important; }
+
+/*
+ * AppCombobox (Cari dan pilih): satu bingkai berisi kolom ketik dan tombol panah. Bingkai fokus dipasang pada bingkai luar
+ * (focus-within), bukan pada kolom ketik di dalamnya, supaya tidak ada kotak di dalam kolom bulat.
+ */
+.ds-cb {
+    display: flex; align-items: center; width: 100%; height: var(--ctl-h); min-height: var(--ctl-h); padding: 0 12px;
+    border: 1px solid hsl(var(--input)); border-radius: var(--r-ctl); background: hsl(var(--card)); color: hsl(var(--foreground));
+}
+:root .ds-cb input.ds-cb-input, :root .ds-cb input.ds-cb-input:focus {
+    flex: 1; min-width: 0; height: 100%; min-height: 0; padding: 0; margin: 0; border: 0 !important; border-radius: 0; background: transparent; box-shadow: none;
+    font: inherit; font-size: calc(14px * var(--fs, 1)); color: inherit;
+}
+.ds-cb input.ds-cb-input:focus-visible { outline: none !important; }
+/* Kursor pointer di seluruh kolom (bukan kursor teks), karena kolom ini dipakai untuk memilih. Mengetik untuk mencari tetap bisa. */
+.ds-cb, :root .ds-cb input.ds-cb-input { cursor: pointer; }
+.ds-cb:focus-within { outline: var(--focus-w) solid hsl(var(--ring)); outline-offset: 2px; border-color: hsl(var(--ring)); }
+.ds-cb[data-invalid] { border-color: hsl(var(--bad-ink)); box-shadow: inset 0 0 0 1px hsl(var(--bad-ink)); }
+.ds-cb-btn { display: inline-grid; place-items: center; width: 24px; height: 100%; flex: none; margin-right: -4px; padding: 0; border: 0; background: transparent; color: hsl(var(--muted-foreground)); cursor: pointer; }
+.ds-cb-btn:hover { color: hsl(var(--foreground)); }
+.ds-cb-btn svg { width: 16px; height: 16px; }
+/* Tombol x: hanya ada saat ada pilihan selain default, mengembalikan kolom ini saja ke default. */
+/* Area tekan setinggi kolom (min-height 0 mengalahkan min-height 38px semua tombol di app.css, yang dulu membuat piringan hover lonjong). Yang terlihat saat disorot hanya piringan kecil 20px di belakang ikon. */
+.ds-cb-x { position: relative; display: inline-grid; place-items: center; width: 32px; height: 100%; min-height: 0; flex: none; margin-right: 0; padding: 0; border: 0; border-radius: 6px; background: transparent; color: hsl(var(--muted-foreground)); cursor: pointer; }
+.ds-cb-x::before { content: ""; position: absolute; width: 20px; height: 20px; border-radius: 999px; background: transparent; }
+.ds-cb-x:hover { color: hsl(var(--foreground)); }
+.ds-cb-x:hover::before { background: hsl(var(--muted)); }
+.ds-cb-x:focus-visible { outline: var(--focus-w) solid hsl(var(--ring)); outline-offset: -2px; }
+.ds-cb-x svg { position: relative; width: 14px; height: 14px; }
+.ds-dd-empty { padding: 12px 10px; font-size: calc(14px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
+@media (max-width: 640px) { .ds-cb-btn { width: 40px; margin-right: -10px; } .ds-cb-x { width: 44px; margin-right: -6px; } }

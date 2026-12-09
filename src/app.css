@@ -1,0 +1,229 @@
+/* Inter dan Montserrat (Google Fonts). Menggantikan 18 blok @font-face Montserrat lokal yang menunjuk ke /fonts/ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 31 31% 99%; /* #FFFCFB - CREAM Background */
+        --foreground: 25 30% 15%;   /* #4A3020 - TRUE DARK BROWN */
+        --card: 36 100% 92%;       /* #FFEED6 - CREAM MUDA (Card/Surface) */
+        --card-foreground: 25 30% 15%;
+        --popover: 36 100% 92%;
+        --popover-foreground: 25 30% 15%;
+        --primary: 25 30% 15%;      /* #4A3020 */
+        --primary-foreground: 36 100% 92%;
+        --secondary: 25 30% 15%;   /* #4A3020 */
+        --secondary-foreground: 36 100% 92%;
+        --muted: 36 100% 92%;
+        --muted-foreground: 25 30% 15% / 0.7;
+        --accent: 33 93% 54%;      /* #f7941d - OREN (Alert/Pending) */
+        --accent-foreground: 36 100% 92%;
+        --destructive: 0 100% 43%; /* #D90000 - RED (Reject) */
+        --destructive-foreground: 36 100% 92%;
+        --border: 26 9% 44% / 0.15; /* #7a6f66 BORDER with harmonized opacity */
+        --input: 26 9% 44% / 0.15;
+        --ring: 26 9% 44% / 0.4;
+        --radius: 1rem;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'DIN Pro', 'Inter', 'Montserrat', sans-serif;
+        font-size: calc(15px * var(--fs, 1));
+        font-weight: 450;
+        font-synthesis: none;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-bold text-foreground;
+        font-family: 'DIN Pro', sans-serif;
+    }
+
+    /* Fokus keyboard dan accent-color kotak centang: dipindah ke src/design/tokens/tokens.css (versi bertoken). Aturan asli (hex) ada di src/legacy-overrides.css. */
+
+    /* ===== AKSESIBILITAS: target sentuh minimum (mata tua / motorik) ===== */
+    button,
+    [type='button'],
+    [type='submit'],
+    [type='reset'],
+    [role='button'] {
+        min-height: 38px;
+        cursor: pointer;
+    }
+    input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='range']):not([type='color']),
+    select,
+    textarea {
+        min-height: 40px;
+        font-size: calc(14px * var(--fs, 1));
+    }
+    input[type='checkbox'],
+    input[type='radio'] {
+        min-width: 20px;
+        min-height: 20px;
+        cursor: pointer;
+    }
+    label:has(> input[type='checkbox']),
+    label:has(> input[type='radio']),
+    label[for],
+    select,
+    summary,
+    [role='tab'] {
+        cursor: pointer;
+    }
+    :is(button, select, input, textarea, [role='button'], [role='tab']):disabled,
+    [aria-disabled='true'] {
+        cursor: not-allowed;
+    }
+
+    /* Hormati preferensi pengguna: kurangi animasi */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+
+    /* ===== AKSESIBILITAS: judul & nama fitur lebih besar agar mudah dibaca =====
+       Hanya heading tanpa kelas ukuran atau berukuran kecil yang dinaikkan.
+       Judul yang sudah besar (text-2xl ke atas) TIDAK diubah. */
+    h1 {
+        font-size: calc(20px * var(--fs, 1));
+    }
+    h2 {
+        font-size: calc(18px * var(--fs, 1));
+    }
+    h3 {
+        font-size: calc(17px * var(--fs, 1));
+    }
+    h4 {
+        font-size: calc(16px * var(--fs, 1));
+    }
+    h1.text-xs,
+    h2.text-xs,
+    h3.text-xs,
+    h4.text-xs {
+        font-size: 15px !important;
+        line-height: 1.4 !important;
+    }
+    h1.text-sm,
+    h2.text-sm,
+    h3.text-sm,
+    h4.text-sm,
+    h1.text-base,
+    h2.text-base,
+    h3.text-base,
+    h4.text-base {
+        font-size: 17px !important;
+        line-height: 1.4 !important;
+    }
+
+    /* ===== RESPONSIVE: cegah teks tertumpuk antar kolom tabel di frame sempit =====
+       (tablet ~1124px). Kata panjang tanpa spasi — nomor FPP, kode budget, nomor
+       dokumen — patah baris DI DALAM sel-nya sendiri, tidak meluber ke kolom
+       sebelah. Berlaku global untuk semua menu. */
+    table td,
+    table th {
+        overflow-wrap: break-word;
+    }
+    /* Di tabel table-fixed (lebar kolom persentase), white-space: nowrap membuat
+       sel meluber & menumpuk ke kolom sebelah saat frame mengecil — paksa selalu
+       boleh wrap; patahan kata panjang tetap ditangani aturan di atas. */
+    table.table-fixed td,
+    table.table-fixed th {
+        white-space: normal;
+    }
+}
+
+@layer utilities {
+    /* ===== FONT WEIGHT: dibatasi light (300) — tanpa extrabold/black ===== */
+    .font-extrabold,
+    .font-black {
+        font-weight: 300 !important;
+    }
+
+    /* ===== PAGE HEADER: hanya judul bold, tanpa deskripsi/subtitle ===== */
+    .page-header p {
+        display: none !important;
+    }
+    .page-header svg {
+        flex-shrink: 0;
+    }
+    .page-header h1,
+    .page-header h2,
+    .page-header h3,
+    .page-header h4,
+    .page-header h5,
+    .page-header h6 {
+        font-weight: 700 !important;
+    }
+    /* Judul halaman kecil diperbesar signifikan (nama form/fitur di topbar).
+       Judul yang sudah besar (text-2xl ke atas) tidak diubah. */
+    .page-header h1:not(.text-2xl):not(.text-3xl):not(.text-4xl):not(.text-5xl):not(.text-6xl),
+    .page-header h2:not(.text-2xl):not(.text-3xl):not(.text-4xl):not(.text-5xl):not(.text-6xl),
+    .page-header h3:not(.text-2xl):not(.text-3xl):not(.text-4xl):not(.text-5xl):not(.text-6xl),
+    .page-header h4:not(.text-2xl):not(.text-3xl):not(.text-4xl):not(.text-5xl):not(.text-6xl),
+    .page-header h5:not(.text-2xl):not(.text-3xl):not(.text-4xl):not(.text-5xl):not(.text-6xl),
+    .page-header h6:not(.text-2xl):not(.text-3xl):not(.text-4xl):not(.text-5xl):not(.text-6xl) {
+        font-size: 24px !important;
+        line-height: 1.3 !important;
+    }
+    /* Mobile topbar: judul satu baris + ellipsis agar tidak tertumpuk tombol aksi.
+       Ditulis setelah rule 24px dengan specificity sama agar memenangkannya. */
+    @media (max-width: 639px) {
+        .page-header > div,
+        .page-header > div > div {
+            min-width: 0;
+        }
+        .page-header h1:not(.text-2xl):not(.text-3xl):not(.text-4xl):not(.text-5xl):not(.text-6xl),
+        .page-header h2:not(.text-2xl):not(.text-3xl):not(.text-4xl):not(.text-5xl):not(.text-6xl),
+        .page-header h3:not(.text-2xl):not(.text-3xl):not(.text-4xl):not(.text-5xl):not(.text-6xl),
+        .page-header h4:not(.text-2xl):not(.text-3xl):not(.text-4xl):not(.text-5xl):not(.text-6xl),
+        .page-header h5:not(.text-2xl):not(.text-3xl):not(.text-4xl):not(.text-5xl):not(.text-6xl),
+        .page-header h6:not(.text-2xl):not(.text-3xl):not(.text-4xl):not(.text-5xl):not(.text-6xl) {
+            font-size: 15px !important;
+            line-height: 1.3 !important;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+
+    /* ===== RESPONSIVE UTILITIES ===== */
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .table-container { @apply px-4 -mx-4 overflow-x-auto sm:mx-0 sm:px-0; }
+    .table-container {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .table-container::-webkit-scrollbar {
+        display: none;
+    }
+    .card-grid { @apply grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4; }
+    .responsive-header { @apply flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between; }
+    
+    /* Ensure no text overflow on small screens */
+    .truncate-2-lines {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}

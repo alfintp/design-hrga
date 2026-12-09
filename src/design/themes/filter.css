@@ -1,0 +1,18 @@
+/*
+ * FILTER (tetap): bar sebaris.
+ * Komponen: src/components/app/AppFilterBar.vue. Label selalu terlihat di atas kolom. Jumlah hasil dibacakan (role=status).
+ */
+.ds-flt { display: flex; flex-direction: column; gap: 10px; }
+.ds-flt-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.ds-flt-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; flex: 0 1 220px; }
+.ds-flt-q { flex: 1 1 240px; max-width: 360px; }
+.ds-flt-field > label { font-size: calc(14px * var(--fs, 1)); font-weight: 600; }
+.ds-flt-search { position: relative; }
+.ds-flt-search > svg { position: absolute; left: 10px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: hsl(var(--muted-foreground)); pointer-events: none; }
+.ds-flt-search input { padding-left: 36px; }
+.ds-flt-btn, .ds-flt-reset { gap: 8px; }
+.ds-flt-sum { margin: 0; font-size: calc(13.5px * var(--fs, 1)); color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+    .ds-flt-field, .ds-flt-q { flex: 1 1 100%; max-width: none; }
+    .ds-flt-btn, .ds-flt-reset { flex: 1 1 100%; }
+}

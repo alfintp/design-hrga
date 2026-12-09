@@ -1,0 +1,100 @@
+/*
+ * Token dasar yang dipakai semua dimensi tema. Diimpor sebelum src/design/themes/*.css.
+ * Atribut pilihan tema ada di elemen akar (<html>): data-th, data-f, data-s, data-sbt,
+ * data-tb, data-osb, data-ogr, data-op4, data-otb, data-otab, data-obd, data-odn, data-t.
+ * Aturan di sini menggantikan dua aturan ber-hex dari app.css acuan (outline fokus dan accent-color kotak centang),
+ * lihat src/legacy-overrides.css.
+ */
+
+:root {
+    color-scheme: light;
+    --focus-w: 2px;
+    --gap: 16px;
+}
+:root[data-t="dark"] {
+    color-scheme: dark;
+}
+
+/* Fokus keyboard selalu terlihat. !important dipertahankan seperti acuan, karena komponen asli memakai focus-visible:outline-none. */
+:focus-visible {
+    outline: var(--focus-w) solid hsl(var(--focus-c, var(--ring))) !important;
+    outline-offset: 2px !important;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: hsl(var(--primary));
+}
+
+/* Teks pada isian dan tombol mengikuti font pilihan, bukan font bawaan browser. */
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+::placeholder {
+    color: hsl(var(--muted-foreground));
+    opacity: 1;
+}
+/* Plugin @tailwindcss/forms memberi placeholder warna gray-500 dari palet lama (kontras kurang di tema gelap): ikuti token. */
+:root input::placeholder,
+:root textarea::placeholder {
+    color: hsl(var(--muted-foreground));
+    opacity: 1;
+}
+
+/* Penanda keadaan: galat, hanya-baca, nonaktif. Berlaku untuk komponen ui asli dan elemen biasa. */
+[aria-invalid="true"]:not(.ds-cb-input) {
+    border-color: hsl(var(--bad-ink)) !important;
+    box-shadow: inset 0 0 0 1px hsl(var(--bad-ink));
+}
+:root input:not([type="checkbox"]):not([type="radio"])[readonly],
+:root textarea[readonly] {
+    background: hsl(var(--background));
+    color: hsl(var(--muted-foreground));
+}
+:root input:not([type="checkbox"]):not([type="radio"]):disabled,
+:root select:disabled,
+:root textarea:disabled {
+    opacity: 1;
+    background: hsl(var(--background));
+    color: hsl(var(--muted-foreground));
+    cursor: not-allowed;
+}
+
+/*
+ * Kotak centang dan radio asli (checkbox.vue memakai border-gray-300, yang di palet lama berwarna oranye, dan plugin
+ * @tailwindcss/forms memberi latar putih serta tanda centang putih). Di sini batas dan latar mengikuti token, dan tanda
+ * centang berubah gelap di mode gelap karena warna aksen menjadi terang.
+ */
+:root input[type="checkbox"],
+:root input[type="radio"] {
+    border-color: hsl(var(--input));
+}
+:root input[type="checkbox"]:not(:checked),
+:root input[type="radio"]:not(:checked) {
+    background-color: hsl(var(--card));
+}
+:root[data-t="dark"] input[type="checkbox"]:checked {
+    background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%2317130E' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+}
+:root[data-t="dark"] input[type="radio"]:checked {
+    background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%2317130E' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");
+}
+:root input[type="checkbox"]:checked,
+:root input[type="radio"]:checked {
+    border-color: hsl(var(--accent-fill));
+}
+
+/*
+ * Fokus kolom isian: plugin @tailwindcss/forms memberi batas dan cincin fokus berwarna blue-600 dari palet lama
+ * (di acuan dipetakan ke cokelat tua #501E19, yang tidak terlihat di tema gelap). Di sini mengikuti token --ring.
+ */
+:root :is(input, select, textarea):focus {
+    --tw-ring-color: hsl(var(--ring));
+}
+:root :is(input:not([type="checkbox"]):not([type="radio"]):not(.ds-cb-input), select, textarea):focus {
+    border-color: hsl(var(--ring));
+}

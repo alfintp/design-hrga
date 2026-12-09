@@ -1,0 +1,26 @@
+/*
+ * Dimensi 9: GAYA BARIS TABEL. Nilai efektif ada di data-tb (lines, zebra). Aturan memakai selektor elemen
+ * sehingga <Table> asli ikut tanpa diubah. Variabel --th-bg, --th-ink, --row-py, --zebra datang dari dasar.css dan kepadatan.css.
+ */
+:root th {
+    background: var(--th-bg);
+    color: var(--th-ink);
+}
+:root td {
+    padding-top: var(--row-py);
+    padding-bottom: var(--row-py);
+}
+:root[data-tb="lines"] { --zebra: transparent; }
+:root[data-tb="zebra"] { --zebra: hsl(var(--background)); }
+
+:root tbody tr:nth-child(even) {
+    background: var(--zebra);
+}
+:root tbody tr:hover,
+:root tbody tr[data-state="selected"],
+:root tbody tr[aria-selected="true"] {
+    background: hsl(var(--muted));
+}
+:root tbody tr:last-child td {
+    border-bottom-width: 0;
+}

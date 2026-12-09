@@ -1,0 +1,33 @@
+/* Urutan penting: token dasar dulu, lalu satu berkas per dimensi. kepadatan setelah dasar, baris-tabel dan header setelah dasar. */
+@import "./tokens/tokens.css";
+@import "./themes/tema.css";
+@import "./themes/font.css";
+@import "./themes/ukuran-teks.css";
+@import "./themes/bentuk.css";
+@import "./themes/dasar.css";
+@import "./themes/scrollbar.css";
+@import "./themes/logo.css";
+@import "./themes/sidebar.css";
+@import "./themes/menu-aktif.css";
+@import "./themes/grup-menu.css";
+@import "./themes/header.css";
+@import "./themes/baris-tabel.css";
+@import "./themes/tab.css";
+@import "./themes/tombol-utama.css";
+@import "./themes/label-status.css";
+@import "./themes/kepadatan.css";
+/* dimensi per komponen (kelas ds-*, tidak bergantung pada urutan di atas) */
+@import "./themes/dropdown.css";
+@import "./themes/filter.css";
+@import "./themes/pagination.css";
+@import "./themes/dialog.css";
+@import "./themes/toast.css";
+@import "./themes/halaman.css";
+@import "./themes/booking.css";
+@import "./themes/dokumen.css";
+@import "./themes/tiket.css";
+@import "./themes/prf.css";
+@import "./themes/modul.css";
+@import "./themes/info.css";
+@import "./themes/profil.css";
+@import "./themes/masuk.css";

@@ -1,0 +1,94 @@
+/*
+ * Halaman Admin PRF (src/pages/PrfAdmin.vue): tab, filter (memakai kelas ds-flt), tabel PRF dan ringkasan item, dialog detail.
+ * Prioritas, keputusan, dan status item memakai label status tema (ds-status) dengan nada ok, wait, bad, info.
+ * Teks status selalu tertulis, warna hanya penegas. Memakai juga kelas tk-* dari tiket.css (tk-sub, tk-cap, tk-note, tk-link, tk-count).
+ */
+.prf-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.prf-seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid hsl(var(--border)); border-radius: calc(var(--r-ctl) + 3px); background: hsl(var(--muted)); }
+.prf-seg button { min-height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: var(--r-ctl); background: transparent; color: hsl(var(--muted-foreground)); font: inherit; font-size: calc(14px * var(--fs, 1)); font-weight: 600; cursor: pointer; }
+.prf-seg button:hover { color: hsl(var(--foreground)); }
+.prf-seg button[aria-pressed="true"] { background: hsl(var(--card)); border-color: hsl(var(--border)); color: hsl(var(--foreground)); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+.prf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+
+.prf-tbl { overflow-x: auto; }
+.prf-fpp { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: hsl(var(--accent-ink)); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.prf-names { max-width: 280px; }
+.prf-names-t { margin: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.prf-prog { display: flex; align-items: center; gap: 10px; }
+.prf-bar { flex: 1; min-width: 70px; height: 8px; border-radius: 999px; background: hsl(var(--muted)); overflow: hidden; }
+.prf-bar i { display: block; height: 100%; border-radius: 999px; background: hsl(var(--accent-fill)); }
+.prf-bar i[data-full="true"] { background: hsl(var(--ok-ink)); }
+.prf-sort { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: inherit; cursor: pointer; white-space: nowrap; }
+.prf-sort:hover { text-decoration: underline; }
+
+/* ===== dialog detail ===== */
+.ds-dlg.prf-dlg { width: min(940px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 0; gap: 0; overflow: hidden; }
+.prf-dh { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 12px 12px 22px; border-bottom: 1px solid hsl(var(--border)); }
+.prf-dh-t { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.prf-dh-n { margin: 0; font-family: var(--head); font-size: calc(18px * var(--fs, 1)); font-weight: var(--title-w); }
+.prf-meta { margin: 4px 0 0; font-size: calc(14px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
+.prf-meta b { color: hsl(var(--foreground)); }
+.prf-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; padding: 18px 22px; }
+.prf-h { margin: 0 0 10px; font-size: calc(15px * var(--fs, 1)); }
+.prf-desc { margin: 0; overflow-wrap: anywhere; }
+.prf-appr { display: flex; align-items: center; gap: 6px; margin: 0; font-size: calc(14px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
+.prf-appr svg { width: 16px; height: 16px; color: hsl(var(--ok-ink)); flex: none; }
+.prf-appr b { color: hsl(var(--foreground)); }
+.prf-df { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 22px; border-top: 1px solid hsl(var(--border)); }
+.prf-df-r { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; }
+.prf-df-r p { margin: 0; }
+
+.prf-flow { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 16px; margin: 0; padding: 0; list-style: none; }
+.prf-flow li { display: flex; gap: 12px; align-items: flex-start; }
+.prf-flow-n { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 999px; border: 1px solid hsl(var(--border)); background: hsl(var(--muted)); font-size: calc(12.5px * var(--fs, 1)); font-weight: 700; }
+.prf-flow li[data-state="approved"] .prf-flow-n, .prf-flow li[data-state="completed"] .prf-flow-n { background: hsl(var(--ok-ink)); border-color: transparent; color: hsl(var(--on-st)); }
+.prf-flow li[data-state="current"] .prf-flow-n, .prf-flow li[data-state="in_process"] .prf-flow-n { border-color: hsl(var(--accent-fill)); box-shadow: inset 0 0 0 1px hsl(var(--accent-fill)); background: hsl(var(--card)); }
+.prf-flow-l { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-weight: 600; }
+.prf-flow p { margin: 0; }
+
+.prf-items { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.prf-item { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 1px solid hsl(var(--border)); border-left: 4px solid hsl(var(--border)); border-radius: var(--r-card); background: hsl(var(--card)); }
+.prf-item[data-dec="proses"] { border-left-color: hsl(var(--ok-ink)); }
+.prf-item[data-dec="hold"] { border-left-color: hsl(var(--wait-ink)); }
+.prf-item[data-dec="reject"] { border-left-color: hsl(var(--bad-ink)); }
+.prf-item-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
+.prf-item-h p { margin: 0; }
+.prf-item-n { font-weight: 700; overflow-wrap: anywhere; }
+.prf-item-p { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.prf-ext { display: inline; width: 13px; height: 13px; vertical-align: -2px; }
+.prf-hist { padding: 10px 12px; border-radius: var(--r-ctl); background: hsl(var(--muted)); }
+.prf-hist ul { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.prf-hist p { margin: 2px 0 0; font-size: calc(14px * var(--fs, 1)); }
+.prf-dec { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.prf-dbtn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 1px solid hsl(var(--border)); border-radius: var(--r-ctl); background: hsl(var(--card)); color: hsl(var(--foreground)); font: inherit; font-size: calc(13.5px * var(--fs, 1)); font-weight: 700; cursor: pointer; }
+.prf-dbtn svg { width: 16px; height: 16px; }
+.prf-dbtn:hover:not(:disabled) { background: hsl(var(--muted)); }
+.prf-dbtn:disabled { opacity: 0.5; cursor: not-allowed; }
+.prf-dbtn[aria-pressed="true"] { border-color: transparent; color: hsl(var(--on-st)); }
+.prf-dbtn[data-d="proses"][aria-pressed="true"] { background: hsl(var(--ok-ink)); }
+.prf-dbtn[data-d="hold"][aria-pressed="true"] { background: hsl(var(--wait-ink)); }
+.prf-dbtn[data-d="reject"][aria-pressed="true"] { background: hsl(var(--bad-ink)); }
+.prf-why { margin: 0; }
+
+.prf-trk { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; border-top: 1px solid hsl(var(--border)); }
+.prf-steps { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.prf-steps li { display: flex; gap: 12px; align-items: flex-start; }
+.prf-st-n { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 999px; border: 1px solid hsl(var(--border)); background: hsl(var(--muted)); font-size: calc(12.5px * var(--fs, 1)); font-weight: 700; }
+.prf-st-n svg { width: 15px; height: 15px; }
+.prf-steps li[data-st="completed"] .prf-st-n { background: hsl(var(--ok-ink)); border-color: transparent; color: hsl(var(--on-st)); }
+.prf-steps li[data-st="in_progress"] .prf-st-n { border-color: hsl(var(--accent-fill)); box-shadow: inset 0 0 0 1px hsl(var(--accent-fill)); background: hsl(var(--card)); }
+.prf-st-b { flex: 1; min-width: 0; }
+.prf-st-b p { margin: 0; }
+.prf-st-t { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-weight: 600; }
+.prf-steps li[data-st="pending"] .prf-st-t { color: hsl(var(--muted-foreground)); font-weight: 500; }
+.prf-st-a { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+.prf-st-i.prf-st-i { flex: 1 1 220px; max-width: 360px; }
+
+.ds-dlg-overlay.prf-ov2 { z-index: 60; }
+.ds-dlg.prf-dlg2 { z-index: 61; width: min(480px, calc(100% - 24px)); }
+
+@media (max-width: 640px) {
+    .prf-body { padding: 14px; }
+    .prf-dh, .prf-df { padding-inline: 14px; }
+    .prf-item-p { align-items: flex-start; text-align: left; }
+}

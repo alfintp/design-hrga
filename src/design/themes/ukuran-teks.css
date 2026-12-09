@@ -1,0 +1,8 @@
+/*
+ * Dimensi: UKURAN TEKS. --fs mengalikan semua ukuran teks (Tailwind text-xs sampai text-4xl, ukuran dasar, judul, kolom isian,
+ * tombol, tabel) dan tinggi kontrol, supaya kontrol ikut proporsional. A sedang (bawaan), B kecil, C besar.
+ */
+:root { --fs: 1; }
+:root[data-fs="A"] { --fs: 1; }
+:root[data-fs="B"] { --fs: 0.93; }
+:root[data-fs="C"] { --fs: 1.12; }

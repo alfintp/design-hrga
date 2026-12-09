@@ -1,0 +1,30 @@
+/*
+ * Dimensi: LABEL STATUS. Dipasang pada <Badge> asli lewat kelas ds-status dan atribut data-status (ok, wait, bad).
+ * Tiga arti tetap: Disetujui (ok), Menunggu (wait), Ditolak (bad). Selalu ada teks. A pil lembut, B solid kecil.
+ */
+.ds-status.ds-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 9px;
+    border: 1px solid transparent;
+    border-radius: var(--r-badge);
+    box-shadow: none;
+    font-size: calc(13px * var(--fs, 1));
+    font-weight: 600;
+    line-height: 1.5;
+}
+.ds-status[data-status="ok"] { background: hsl(var(--ok-bg)); color: hsl(var(--ok-ink)); }
+.ds-status[data-status="wait"] { background: hsl(var(--wait-bg)); color: hsl(var(--wait-ink)); }
+.ds-status[data-status="bad"] { background: hsl(var(--bad-bg)); color: hsl(var(--bad-ink)); }
+
+/* B: solid kecil */
+:root[data-obd="B"] .ds-status[data-status="ok"] { background: hsl(var(--ok-ink)); color: hsl(var(--on-st)); }
+:root[data-obd="B"] .ds-status[data-status="wait"] { background: hsl(var(--wait-ink)); color: hsl(var(--on-st)); }
+:root[data-obd="B"] .ds-status[data-status="bad"] { background: hsl(var(--bad-ink)); color: hsl(var(--on-st)); }
+
+/* Pesan galat dan sukses berbentuk <Alert> asli: warna status lewat data-status agar ikut tema. */
+.ds-alert[data-status="ok"] { background: hsl(var(--ok-bg)); color: hsl(var(--ok-ink)); border-color: hsl(var(--ok-ink)); }
+.ds-alert[data-status="wait"] { background: hsl(var(--wait-bg)); color: hsl(var(--wait-ink)); border-color: hsl(var(--wait-ink)); }
+.ds-alert[data-status="bad"] { background: hsl(var(--bad-bg)); color: hsl(var(--bad-ink)); border-color: hsl(var(--bad-ink)); }
+.ds-alert[data-status] > svg { color: currentColor; }

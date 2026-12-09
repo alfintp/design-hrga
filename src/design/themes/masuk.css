@@ -1,0 +1,63 @@
+/*
+ * HALAMAN MASUK. Tetap (bukan pilihan): dua bagian. Kiri panel merek 4PRO (logo besar dan empat nilai berawalan P),
+ * kanan form dengan logo Ladang Sehat Indonesia di atasnya. Komponen: src/pages/Login.vue.
+ * Layar sempit (820px ke bawah): panel merek menjadi pita ringkas di atas form, form di tengah.
+ */
+.ds-login { position: relative; isolation: isolate; container-type: inline-size; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); background: hsl(var(--background)); color: hsl(var(--foreground)); }
+.ds-login--embedded { min-height: 640px; border: var(--card-bd); border-radius: var(--r-card); overflow: hidden; }
+
+/* Panel kiri */
+.ds-login-brand {
+    position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+    padding: clamp(28px, 5vw, 64px); background: hsl(var(--muted)); color: hsl(var(--foreground)); border-right: 1px solid hsl(var(--border));
+}
+.ds-login-brand > :not(.ds-lb-ring):not(.ds-lb-wm) { position: relative; z-index: 1; }
+.ds-lb-ring { position: absolute; border-radius: 50%; border: 1px solid color-mix(in srgb, hsl(var(--bad-ink)) 24%, transparent); pointer-events: none; }
+/*
+ * Watermark: gambar "lsi" dan lambang berwarna tanpa tulisan, melayang di kanan atas panel kiri. Elemennya anak langsung .ds-login
+ * (bukan di dalam panel kiri yang memotong isinya), jadi tidak pernah terpotong. Kanan gambar 24px di dalam batas panel kiri (5/11 lebar).
+ * Ukuran mengikuti lebar halaman. Di bawah isi kedua panel (isi panel kiri dan kolom form memakai z-index 1).
+ */
+.ds-lb-wm { position: absolute; z-index: 0; top: 56px; right: calc(600% / 11 + 24px); height: clamp(160px, 18cqw, 280px); width: auto; opacity: 0.2; pointer-events: none; }
+.ds-lb-ring--b { width: 360px; height: 360px; left: -130px; bottom: -150px; }
+.ds-lb-logo { --l4-h: clamp(72px, 9vw, 116px); align-self: flex-start; }
+.ds-lb-kicker { margin: 0 0 8px; font-size: calc(12.5px * var(--fs, 1)); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
+.ds-lb-vals { list-style: none; margin: 0; padding: 0; max-width: 420px; }
+.ds-lb-vals li { padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, hsl(var(--foreground)) 14%, transparent); font-family: var(--head); font-weight: 500; font-size: calc(clamp(24px, 2.6vw, 36px) * var(--fs, 1)); line-height: 1.15; }
+.ds-lb-vals li:first-child { border-top: 1px solid color-mix(in srgb, hsl(var(--foreground)) 14%, transparent); }
+.ds-lb-vals b { color: hsl(var(--bad-ink)); font-weight: 800; }
+.ds-lb-short { display: none; margin: 0; }
+.ds-lb-foot { margin: 0; font-size: calc(13.5px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
+
+/* Panel kanan */
+.ds-login-main { position: relative; display: grid; place-items: center; padding: 32px 24px; min-width: 0; }
+.ds-login-ts { position: absolute; top: 16px; right: 16px; z-index: 2; }
+.ds-login-stack { position: relative; z-index: 1; width: min(100%, 400px); display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.ds-login-logo { --bl-h: 80px; }
+.ds-login-card { width: 100%; display: flex; flex-direction: column; gap: 16px; }
+.ds-login-h { margin: 0; font-size: calc(26px * var(--fs, 1)); line-height: 1.25; font-weight: var(--title-w); }
+.ds-login-s { margin: 4px 0 0; color: hsl(var(--muted-foreground)); font-size: calc(14.5px * var(--fs, 1)); }
+.ds-login-err { margin: 0; color: hsl(var(--bad-ink)); font-size: calc(13.5px * var(--fs, 1)); font-weight: 600; }
+.ds-login-pw { position: relative; }
+.ds-login-pw input { padding-right: 48px; }
+.ds-login-eye { position: absolute; right: 0; top: 0; display: grid; place-items: center; width: 44px; height: 100%; min-height: 0; padding: 0; border: 0; border-radius: var(--r-ctl); background: transparent; color: hsl(var(--muted-foreground)); cursor: pointer; }
+.ds-login-eye:hover { color: hsl(var(--foreground)); }
+.ds-login-eye svg { width: 18px; height: 18px; }
+.ds-login-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; }
+.ds-login-link { min-height: 44px; padding: 0 2px; border: 0; background: transparent; color: hsl(var(--accent-ink)); font: inherit; font-size: calc(14px * var(--fs, 1)); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ds-login-demo { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px; border: 1px dashed hsl(var(--input)); border-radius: var(--r-card); background: hsl(var(--muted)); }
+.ds-login-demo p { margin: 0; }
+
+.ds-login-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; color: hsl(var(--foreground)); overflow-wrap: anywhere; }
+
+@media (max-width: 820px) {
+    .ds-login { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    .ds-login-brand { flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; padding: 14px 20px; border-right: 0; border-bottom: 1px solid hsl(var(--border)); }
+    .ds-lb-ring, .ds-lb-wm, .ds-lb-kicker, .ds-lb-vals, .ds-lb-foot { display: none; }
+    .ds-lb-logo { --l4-h: 36px; align-self: center; }
+    .ds-lb-short { display: block; font-size: calc(11.5px * var(--fs, 1)); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: hsl(var(--bad-ink)); }
+    .ds-login-main { align-items: start; padding: 24px 16px 32px; }
+    .ds-login-stack { align-items: center; }
+    .ds-login-logo { --bl-h: 72px; }
+}
+@media (max-width: 520px) { .ds-login-main { padding: 20px 16px 28px; } }

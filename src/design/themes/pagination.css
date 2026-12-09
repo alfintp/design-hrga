@@ -1,0 +1,28 @@
+/*
+ * Dimensi 18: PAGINATION. A nomor lengkap, B ringkas. Komponen: src/components/app/AppPagination.vue.
+ * Halaman aktif ditandai warna aksen dan aria-current. Tombol di ujung nonaktif dan terlihat berbeda.
+ * Layar sempit: baris boleh turun, tombol minimal 44px.
+ */
+.ds-pg { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 10px 14px; }
+.ds-pg-info { margin: 0; font-size: calc(14px * var(--fs, 1)); color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; }
+.ds-pg--vB .ds-pg-info { font-weight: 600; color: hsl(var(--foreground)); }
+.ds-pg-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.ds-pg-size { display: inline-flex; align-items: center; gap: 8px; font-size: calc(14px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
+.ds-pg-size select { width: auto; min-width: 72px; }
+.ds-pg-list { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ds-pg-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: var(--ctl-h); height: var(--ctl-h); padding: 0 12px;
+    border: 1px solid hsl(var(--input)); background: hsl(var(--card)); color: hsl(var(--foreground)); border-radius: var(--r-btn);
+    font: inherit; font-size: calc(14px * var(--fs, 1)); font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.ds-pg-btn svg { width: 16px; height: 16px; }
+.ds-pg-btn:hover:not(:disabled) { background: hsl(var(--muted)); }
+.ds-pg-btn[aria-current="page"] { background: hsl(var(--primary)); border-color: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-weight: 600; }
+.ds-pg-btn[aria-current="page"]:hover { background: color-mix(in srgb, hsl(var(--primary)) 88%, hsl(var(--foreground))); }
+.ds-pg-btn:disabled { background: hsl(var(--background)); border-color: hsl(var(--border)); color: hsl(var(--muted-foreground)); cursor: not-allowed; }
+.ds-pg-gap { display: inline-grid; place-items: center; min-width: 24px; color: hsl(var(--muted-foreground)); }
+@media (max-width: 640px) {
+    .ds-pg { justify-content: center; }
+    .ds-pg-btn { min-width: 44px; height: 44px; }
+    .ds-pg-size select { height: 44px; }
+}

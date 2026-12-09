@@ -1,0 +1,183 @@
+/*
+ * Dimensi 1: TEMA. 4 tema: Light (1, putih berkartu), Dark (1), Warm (2: Gading dan Ladang Lima).
+ * Light dominan putih: warna hanya untuk komponen kecil (aksen, status, grafik). Aksen Light dan Dark biru (keputusan 2026-12-07, setelah
+ * aksen cokelat dicoba dan tidak cocok), grafik berwarna-warni. Warm memakai aksen redup (Gading hijau lumut #4A6B45, Ladang Lima hijau daun #42721C).
+ * --accent-ink (teks aksen) dan --accent-fill (penanda, garis tab, batas kotak centang) bernilai sama dengan aksen di semua tema;
+ * dipertahankan sebagai token supaya aksen terang di tema mana pun bisa dipisah dari aksen untuk teks bila diperlukan.
+ * Ladang Lima memakai krem #FFEED6 dari aplikasi utama sebagai tint (kepala tabel, hover, sidebar terang), kartu #FFFBF5 di atas halaman #FFF6EA, aksen hijau daun #42721C (hue sama dengan hijau daun di logo, beda dari hijau lumut Gading). Sidebar gelapnya tetap cokelat #7D5436 dari aplikasi utama.
+ * Nilai asli hex ada di komentar tiap baris. Format HSL tanpa pembungkus seperti app.css acuan, nama token shadcn:
+ * ink=foreground, paper=background, surface=card, brand=primary, on-brand=primary-foreground, tint=muted/secondary/accent,
+ * line=border, ctl-bd=input. Semua pasangan teks dan batas komponen sudah diperiksa saat dibuat (4,5:1 dan 3:1).
+ */
+
+/* B. Putih berkartu */
+:root[data-th="B"] {
+    --background: 220 20% 97.1%; /* #F6F7F9 halaman */
+    --foreground: 220.9 39.3% 11%; /* #111827 teks */
+    --card: 0 0% 100%; /* #FFFFFF kartu dan permukaan */
+    --card-foreground: 220.9 39.3% 11%; /* #111827 */
+    --popover: 0 0% 100%; /* #FFFFFF */
+    --popover-foreground: 220.9 39.3% 11%; /* #111827 */
+    --primary: 223.1 64.4% 49.6%; /* #2D5BD0 aksen */
+    --primary-foreground: 0 0% 100%; /* #FFFFFF teks di atas aksen */
+    --accent-ink: 223.1 64.4% 49.6%; /* #2D5BD0 aksen untuk teks, sama dengan aksen */
+    --secondary: 220 21.4% 94.5%; /* #EEF0F4 tint netral */
+    --secondary-foreground: 220.9 39.3% 11%; /* #111827 */
+    --muted: 220 21.4% 94.5%; /* #EEF0F4 tint netral */
+    --muted-foreground: 215 13.8% 34.1%; /* #4B5563 teks pendukung */
+    --accent: 220 21.4% 94.5%; /* #EEF0F4 latar hover */
+    --accent-foreground: 220.9 39.3% 11%; /* #111827 */
+    --destructive: 4.2 76.5% 40%; /* #B42318 bad-ink */
+    --destructive-foreground: 0 0% 100%; /* #FFFFFF on-st */
+    --border: 217.5 16.7% 90.6%; /* #E3E6EB garis */
+    --input: 218.2 9.4% 54.1%; /* #7F8795 batas kolom isian, 3:1 */
+    --ring: 223.1 64.4% 49.6%; /* #2D5BD0 fokus */
+    --accent-fill: 223.1 64.4% 49.6%; /* #2D5BD0 penanda aktif */
+    --sb-dark-bg: 215 27.9% 16.9%; /* #1F2937 */
+    --sb-dark-ink: 220 13% 91%; /* #E5E7EB */
+    --sb-dark-muted: 216.4 19.2% 71.4%; /* #A8B3C4 */
+    --sb-light-bg: 0 0% 100%; /* #FFFFFF */
+    --ok-bg: 138.5 39.4% 93.5%; /* #E8F5EC */
+    --ok-ink: 142.8 64.2% 24.1%; /* #166534 */
+    --wait-bg: 48 96.5% 88.8%; /* #FEF3C7 */
+    --wait-ink: 29.8 85.2% 29.2%; /* #8A4A0B */
+    --bad-bg: 0 81% 95.9%; /* #FDECEC */
+    --bad-ink: 4.2 76.5% 40%; /* #B42318 */
+    --on-st: 0 0% 100%; /* #FFFFFF */
+    --chart-1: 219.1 70.5% 52.2%; /* #2F6BDB grafik, 3:1 terhadap kartu dan halaman */
+    --chart-2: 32.1 100% 40%; /* #CC6D00 */
+    --chart-3: 164 72.5% 31.4%; /* #168A6B */
+    --chart-4: 261 69.1% 59.4%; /* #8250DF */
+    --chart-5: 338.1 63.9% 55.5%; /* #D6457A */
+    --chart-6: 41.7 100% 30.2%; /* #9A6B00 */
+    --chart-7: 220 8.9% 46.1%; /* #6B7280 */
+}
+
+/* C. Gelap arang */
+:root[data-th="C"] {
+    --background: 217.5 21.1% 7.5%; /* #0F1217 halaman */
+    --foreground: 217.5 21.1% 92.5%; /* #E8EBF0 teks */
+    --card: 218.2 19.3% 11.2%; /* #171B22 kartu dan permukaan */
+    --card-foreground: 217.5 21.1% 92.5%; /* #E8EBF0 */
+    --popover: 218.2 19.3% 11.2%; /* #171B22 */
+    --popover-foreground: 217.5 21.1% 92.5%; /* #E8EBF0 */
+    --primary: 220.6 88.6% 72.5%; /* #7BA3F7 aksen */
+    --primary-foreground: 220 48.8% 8.4%; /* #0B1220 teks di atas aksen */
+    --accent-ink: 220.6 88.6% 72.5%; /* #7BA3F7 sama dengan aksen */
+    --secondary: 218.8 20% 16.7%; /* #222833 tint netral */
+    --secondary-foreground: 217.5 21.1% 92.5%; /* #E8EBF0 */
+    --muted: 218.8 20% 16.7%; /* #222833 tint netral */
+    --muted-foreground: 217.1 12.9% 68%; /* #A3ABB8 teks pendukung */
+    --accent: 218.8 20% 16.7%; /* #222833 latar hover */
+    --accent-foreground: 217.5 21.1% 92.5%; /* #E8EBF0 */
+    --destructive: 6.4 100% 83.5%; /* #FFB4AB bad-ink */
+    --destructive-foreground: 213.3 29% 6.1%; /* #0B0F14 on-st */
+    --border: 217.5 16% 19.6%; /* #2A303A garis */
+    --input: 217.5 9.8% 48.2%; /* #6F7887 batas kolom isian, 3:1 */
+    --ring: 220.6 88.6% 72.5%; /* #7BA3F7 fokus */
+    --accent-fill: 220.6 88.6% 72.5%; /* #7BA3F7 penanda aktif */
+    --sb-dark-bg: 214.3 24.1% 5.7%; /* #0B0E12 */
+    --sb-dark-ink: 217.5 21.1% 92.5%; /* #E8EBF0 */
+    --sb-dark-muted: 217.1 12.9% 68%; /* #A3ABB8 */
+    --sb-light-bg: 218.2 19.3% 11.2%; /* #171B22 */
+    --ok-bg: 140.8 37.1% 13.7%; /* #16301F */
+    --ok-ink: 139.2 53.4% 71.4%; /* #8FDDA8 */
+    --wait-bg: 41.4 56.8% 14.5%; /* #3A2D10 */
+    --wait-ink: 42.9 81.7% 72.2%; /* #F2D17E */
+    --bad-bg: 1.8 35.4% 18.8%; /* #41201F */
+    --bad-ink: 6.4 100% 83.5%; /* #FFB4AB */
+    --on-st: 213.3 29% 6.1%; /* #0B0F14 */
+    --chart-1: 217.9 100% 70.8%; /* #6AA1FF grafik, 3:1 terhadap kartu dan halaman */
+    --chart-2: 32.4 89.8% 61.6%; /* #F5A445 */
+    --chart-3: 160.3 53.6% 54.3%; /* #4CC9A0 */
+    --chart-4: 264.6 76.9% 74.5%; /* #B58CF0 */
+    --chart-5: 338.5 82.2% 71.4%; /* #F27AA5 */
+    --chart-6: 46.6 73.1% 59.2%; /* #E3C14B */
+    --chart-7: 217.1 12.4% 66.9%; /* #A0A8B5 */
+}
+
+/* D. Krem Gading (krem hangat lembut, aksen hijau lumut) */
+:root[data-th="D"] {
+    --background: 36.9 61.9% 95.9%; /* #FBF6EE halaman */
+    --foreground: 30 11.9% 16.5%; /* #2F2A25 teks */
+    --card: 40 100% 98.2%; /* #FFFCF6 kartu dan permukaan */
+    --card-foreground: 30 11.9% 16.5%; /* #2F2A25 */
+    --popover: 40 100% 98.2%; /* #FFFCF6 */
+    --popover-foreground: 30 11.9% 16.5%; /* #2F2A25 */
+    --primary: 112.1 21.6% 34.5%; /* #4A6B45 aksen */
+    --primary-foreground: 0 0% 100%; /* #FFFFFF teks di atas aksen */
+    --accent-ink: 112.1 21.6% 34.5%; /* #4A6B45 sama dengan aksen */
+    --secondary: 38.2 47.8% 91%; /* #F3EBDD tint netral */
+    --secondary-foreground: 30 11.9% 16.5%; /* #2F2A25 */
+    --muted: 38.2 47.8% 91%; /* #F3EBDD tint netral */
+    --muted-foreground: 34.7 10.2% 36.7%; /* #675F54 teks pendukung */
+    --accent: 38.2 47.8% 91%; /* #F3EBDD latar hover */
+    --accent-foreground: 30 11.9% 16.5%; /* #2F2A25 */
+    --destructive: 5 64% 37.1%; /* #9B2C22 bad-ink */
+    --destructive-foreground: 0 0% 100%; /* #FFFFFF on-st */
+    --border: 39.3 38.7% 85.3%; /* #E8DECB garis */
+    --input: 40.6 12.4% 48.8%; /* #8C826D batas kolom isian, 3:1 */
+    --ring: 112.1 21.6% 34.5%; /* #4A6B45 fokus */
+    --accent-fill: 112.1 21.6% 34.5%; /* #4A6B45 penanda aktif */
+    --sb-dark-bg: 32 14.9% 19.8%; /* #3A332B */
+    --sb-dark-ink: 40 45% 92.2%; /* #F4EEE2 */
+    --sb-dark-muted: 39.3 23.2% 75.5%; /* #CFC5B2 */
+    --sb-light-bg: 38.2 52.4% 91.8%; /* #F5EDDF */
+    --ok-bg: 91.8 33.3% 90%; /* #E5EEDD */
+    --ok-ink: 116.3 36.4% 25.9%; /* #2D5A2A */
+    --wait-bg: 41.7 71.9% 87.5%; /* #F6E8C8 */
+    --wait-ink: 33.9 79.4% 26.7%; /* #7A4B0E */
+    --bad-bg: 9.2 54.2% 90.6%; /* #F4DEDA */
+    --bad-ink: 5 64% 37.1%; /* #9B2C22 */
+    --on-st: 0 0% 100%; /* #FFFFFF */
+    --chart-1: 209.5 29.4% 39.4%; /* #476582 grafik, 3:1 terhadap kartu dan halaman */
+    --chart-2: 24.5 59.3% 45.3%; /* #B8672F */
+    --chart-3: 115.3 17.6% 42.4%; /* #5C7F59 */
+    --chart-4: 278.4 21.4% 45.9%; /* #7C5C8E */
+    --chart-5: 350.8 36.8% 48.4%; /* #A94E5C */
+    --chart-6: 44.4 75.5% 32%; /* #8F6F14 */
+    --chart-7: 42.9 6.8% 40.4%; /* #6E6A60 */
+}
+
+/* E. Ladang Lima (krem #FFEED6 dari aplikasi utama, lapisan dibuat lembut, aksen hijau daun dari logo, sidebar gelap cokelat aplikasi utama) */
+:root[data-th="E"] {
+    --background: 34.3 100% 95.9%; /* #FFF6EA halaman */
+    --foreground: 27.5 30.8% 15.3%; /* #33261B teks */
+    --card: 36 100% 98%; /* #FFFBF5 kartu dan permukaan, sedikit lebih terang dari halaman */
+    --card-foreground: 27.5 30.8% 15.3%; /* #33261B */
+    --popover: 36 100% 98%; /* #FFFBF5 dialog, menu, dan daftar */
+    --popover-foreground: 27.5 30.8% 15.3%; /* #33261B */
+    --primary: 93.5 60.6% 27.8%; /* #42721C aksen, hijau daun segelap-gelapnya dari hijau logo (#77B93E), beda dari hijau lumut Gading */
+    --primary-foreground: 0 0% 100%; /* #FFFFFF teks di atas aksen */
+    --accent-ink: 93.5 60.6% 27.8%; /* #42721C sama dengan aksen */
+    --secondary: 35.1 100% 92%; /* #FFEED6 tint, krem aplikasi utama */
+    --secondary-foreground: 27.5 30.8% 15.3%; /* #33261B */
+    --muted: 35.1 100% 92%; /* #FFEED6 tint: kepala tabel, hover, penanda */
+    --muted-foreground: 31.2 30.9% 31.8%; /* #6A5238 teks pendukung */
+    --accent: 35.1 100% 92%; /* #FFEED6 latar hover */
+    --accent-foreground: 27.5 30.8% 15.3%; /* #33261B */
+    --destructive: 5 64% 37.1%; /* #9B2C22 bad-ink */
+    --destructive-foreground: 0 0% 100%; /* #FFFFFF on-st */
+    --border: 35 61.5% 84.7%; /* #F0DCC0 garis */
+    --input: 30.8 33.3% 44.7%; /* #98734C batas kolom isian, 3:1 juga terhadap baris yang disorot (#FFEED6) */
+    --ring: 93.5 60.6% 27.8%; /* #42721C fokus */
+    --accent-fill: 93.5 60.6% 27.8%; /* #42721C penanda aktif */
+    --sb-dark-bg: 25.4 39.7% 35.1%; /* #7D5436 cokelat sidebar aplikasi utama */
+    --sb-dark-ink: 33.6 100% 95.1%; /* #FFF4E6 */
+    --sb-dark-muted: 33.2 62.7% 85.3%; /* #F1DCC2 */
+    --sb-light-bg: 35.1 100% 92%; /* #FFEED6 */
+    --ok-bg: 91.8 33.3% 90%; /* #E5EEDD */
+    --ok-ink: 116.3 36.4% 25.9%; /* #2D5A2A */
+    --wait-bg: 41.7 71.9% 87.5%; /* #F6E8C8 */
+    --wait-ink: 33.9 79.4% 26.7%; /* #7A4B0E */
+    --bad-bg: 9.2 54.2% 90.6%; /* #F4DEDA */
+    --bad-ink: 5 64% 37.1%; /* #9B2C22 */
+    --on-st: 0 0% 100%; /* #FFFFFF */
+    --chart-1: 209.5 29.4% 39.4%; /* #476582 grafik, 3:1 terhadap kartu dan halaman */
+    --chart-2: 24.5 59.3% 45.3%; /* #B8672F */
+    --chart-3: 115.3 17.6% 42.4%; /* #5C7F59 */
+    --chart-4: 278.4 21.4% 45.9%; /* #7C5C8E */
+    --chart-5: 350.8 36.8% 48.4%; /* #A94E5C */
+    --chart-6: 44.4 75.5% 32%; /* #8F6F14 */
+    --chart-7: 42.9 6.8% 40.4%; /* #6E6A60 */
+}

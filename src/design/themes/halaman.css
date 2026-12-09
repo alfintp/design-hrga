@@ -1,0 +1,87 @@
+/*
+ * Komponen halaman: judul halaman, kartu ringkasan, grafik. Warna dari token (termasuk --chart-1 sampai --chart-7),
+ * semua teks minimal 4,5:1 dan batang atau irisan minimal 3:1 terhadap kartu.
+ */
+.ds-ph { display: flex; flex-direction: column; gap: 6px; }
+.ds-ph-crumb { margin: 0; font-size: calc(13.5px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
+.ds-ph-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; width: fit-content; padding: 0 8px 0 2px; border-radius: var(--r-ctl); color: hsl(var(--muted-foreground)); font-weight: 600; text-decoration: none; }
+.ds-ph-back:hover { color: hsl(var(--foreground)); background: hsl(var(--muted)); }
+.ds-ph-back svg { width: 18px; height: 18px; }
+.ds-ph-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; justify-content: space-between; }
+.ds-ph-t h1 { margin: 0; font-size: var(--title); font-weight: var(--title-w); line-height: 1.25; }
+.ds-ph-t p { margin: 4px 0 0; max-width: 70ch; font-size: calc(14.5px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
+.ds-ph-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.ds-stat { padding: 16px 18px; min-width: 0; }
+.ds-stat-l { display: flex; align-items: center; gap: 8px; margin: 0; font-size: calc(14px * var(--fs, 1)); font-weight: 600; color: hsl(var(--muted-foreground)); }
+.ds-stat-dot { width: 9px; height: 9px; flex: none; border-radius: 999px; background: hsl(var(--muted-foreground)); }
+.ds-stat-dot[data-tone="wait"] { background: hsl(var(--wait-ink)); }
+.ds-stat-dot[data-tone="ok"] { background: hsl(var(--ok-ink)); }
+.ds-stat-dot[data-tone="bad"] { background: hsl(var(--bad-ink)); }
+.ds-stat-n { margin: 4px 0 0; font-family: var(--head); font-size: calc(30px * var(--fs, 1)); font-weight: var(--title-w); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.ds-stat-u { margin-left: 6px; font-family: var(--body); font-size: calc(14px * var(--fs, 1)); font-weight: 500; color: hsl(var(--muted-foreground)); }
+.ds-stat-c { margin: 2px 0 0; font-size: calc(13.5px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
+
+.ds-ch { margin: 0; }
+.ds-ch-cap { margin-top: 10px; font-size: calc(13px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
+
+.ds-cols-plot { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; height: 240px; }
+.ds-col { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; gap: 4px; height: 100%; min-width: 0; }
+.ds-col-v { font-size: calc(13px * var(--fs, 1)); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ds-col-u { font-weight: 400; color: hsl(var(--muted-foreground)); }
+.ds-col-area { display: flex; align-items: flex-end; justify-content: center; width: 100%; min-height: 0; border-bottom: 1px solid hsl(var(--border)); }
+.ds-col-bar { display: block; width: min(100%, 44px); min-height: 2px; border-radius: var(--r-badge) var(--r-badge) 0 0; }
+.ds-col-l { font-size: calc(12.5px * var(--fs, 1)); color: hsl(var(--muted-foreground)); white-space: nowrap; }
+
+.ds-hbars-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.ds-hbar { display: grid; grid-template-columns: minmax(80px, 150px) minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; font-size: calc(14px * var(--fs, 1)); }
+.ds-hbar-l { min-width: 0; overflow-wrap: anywhere; }
+.ds-hbar-track { display: block; height: 12px; border-radius: var(--r-badge); background: hsl(var(--muted)); overflow: hidden; }
+.ds-hbar-fill { display: block; height: 100%; border-radius: var(--r-badge); }
+.ds-hbar-v > span { margin-left: 4px; font-weight: 400; color: hsl(var(--muted-foreground)); }
+.ds-hbar-v { min-width: 3.5em; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.ds-donut { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.ds-donut-wrap { position: relative; width: 168px; height: 168px; flex: none; }
+.ds-donut-svg { width: 100%; height: 100%; }
+.ds-donut-bg { stroke: hsl(var(--muted)); }
+.ds-donut-c { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; text-align: center; }
+.ds-donut-c b { font-family: var(--head); font-size: calc(28px * var(--fs, 1)); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.ds-donut-c span { font-size: calc(13px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
+.ds-donut-leg { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: calc(14px * var(--fs, 1)); min-width: 150px; }
+.ds-donut-leg li { display: flex; align-items: center; gap: 8px; }
+.ds-donut-sw { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.ds-donut-n { flex: 1; }
+.ds-donut-v { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ds-donut .ds-ch-cap { flex-basis: 100%; margin-top: 0; }
+
+@media (max-width: 640px) {
+    .ds-hbar { grid-template-columns: minmax(0, 1fr) auto; }
+    .ds-hbar-track { grid-column: 1 / -1; order: 3; }
+    .ds-stat-n { font-size: calc(26px * var(--fs, 1)); }
+}
+
+/* Panel pencapaian: persen sebagai angka terbesar, target dan aktual sebagai pendukung. */
+.ds-ach { display: grid; grid-template-columns: minmax(150px, auto) minmax(0, 1fr); gap: 12px 28px; align-items: center; padding: 18px 22px; }
+.ds-ach-p { margin: 4px 0 0; font-family: var(--head); font-size: calc(46px * var(--fs, 1)); font-weight: var(--title-w); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.ds-ach-p span { margin-left: 2px; font-size: calc(24px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
+.ds-ach-r { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; min-width: 0; width: 100%; }
+.ds-ach-bar { width: 100%; height: 12px; border-radius: var(--r-badge); background: hsl(var(--muted)); overflow: hidden; }
+.ds-ach-bar span { display: block; height: 100%; border-radius: var(--r-badge); background: hsl(var(--accent-fill)); }
+.ds-per { display: flex; flex-direction: column; gap: 5px; width: min(100%, 260px); align-self: flex-end; }
+.ds-per > label { font-size: calc(14px * var(--fs, 1)); font-weight: 600; }
+
+/* Panel TWR: daftar tiket, tiap baris punya tombol Dismiss. Menumpuk rapi di layar sempit (tanpa tabel yang menyembunyikan tombol). */
+.ds-twr { margin: 0; padding: 0; list-style: none; }
+.ds-twr-row { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 12px 20px; border-top: 1px solid hsl(var(--border)); }
+.ds-twr-main { min-width: 0; }
+.ds-twr-id { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-weight: 600; }
+.ds-twr-job { margin: 2px 0 0; }
+.ds-twr-meta { margin: 0; font-size: calc(13.5px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
+@media (max-width: 640px) {
+    .ds-ach { grid-template-columns: minmax(0, 1fr); }
+    .ds-ach-p { font-size: calc(40px * var(--fs, 1)); }
+    .ds-twr-row { flex-wrap: wrap; }
+    .ds-per { align-self: stretch; width: 100%; }
+}
+.ds-ph-ttl { display: flex; align-items: center; gap: 6px; }

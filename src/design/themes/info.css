@@ -1,0 +1,27 @@
+/*
+ * Penjelasan halaman (tombol "i" di samping judul, komponen PageInfo.vue). Dialog memakai bingkai prf-dlg, jadi bentuknya sama
+ * dengan dialog detail di halaman lain. Alur ditulis sebagai daftar bernomor dengan garis penghubung.
+ */
+/* Area tekan 44x44 (R-03). Lingkaran 32px yang terlihat digambar oleh ::before, jadi area tekannya nyata, bukan hasil elemen semu yang meluber. */
+.pi-btn { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; min-height: 44px; flex: none; margin-inline: -6px; padding: 0; border: 0; background: transparent; color: hsl(var(--muted-foreground)); cursor: pointer; }
+.pi-btn::before { content: ""; position: absolute; inset: 6px; border: 1px solid hsl(var(--border)); border-radius: 999px; background: hsl(var(--card)); }
+.pi-btn svg { position: relative; width: 18px; height: 18px; }
+.pi-btn:hover { color: hsl(var(--foreground)); }
+.pi-btn:hover::before { background: hsl(var(--muted)); }
+.pi-eyebrow { margin: 0 0 2px; font-size: calc(12.5px * var(--fs, 1)); font-weight: 600; letter-spacing: 0.02em; color: hsl(var(--muted-foreground)); }
+.pi-sum { margin: 0; font-size: calc(15px * var(--fs, 1)); line-height: 1.6; color: hsl(var(--foreground)); }
+.pi-who { margin: 8px 0 0; font-size: calc(14px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
+.pi-who b { color: hsl(var(--foreground)); }
+.pi-flow { position: relative; display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.pi-flow li { position: relative; display: flex; gap: 12px; align-items: flex-start; }
+.pi-flow li:not(:last-child)::before { content: ""; position: absolute; left: 13px; top: 30px; bottom: -14px; width: 2px; background: hsl(var(--border)); }
+.pi-n { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 999px; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-size: calc(13px * var(--fs, 1)); font-weight: 700; position: relative; z-index: 1; }
+.pi-flow p { margin: 0; }
+.pi-t { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-weight: 600; }
+.pi-who-chip { padding: 1px 8px; border: 1px solid hsl(var(--border)); border-radius: 999px; background: hsl(var(--muted)); color: hsl(var(--muted-foreground)); font-size: calc(12px * var(--fs, 1)); font-weight: 600; }
+.pi-d { margin-top: 2px; font-size: calc(14px * var(--fs, 1)); color: hsl(var(--muted-foreground)); line-height: 1.55; }
+.pi-alt { margin-top: 6px; padding: 6px 10px; background: hsl(var(--muted)); border-radius: var(--r-ctl); font-size: calc(13.5px * var(--fs, 1)); line-height: 1.5; }
+.pi-status { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: calc(14px * var(--fs, 1)); }
+.pi-status li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.pi-status li > span { color: hsl(var(--muted-foreground)); }
+.pi-df { justify-content: flex-end; }

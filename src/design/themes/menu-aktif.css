@@ -1,0 +1,5 @@
+/*
+ * PENANDA MENU AKTIF (tetap, tanpa pilihan): latar tipis dan garis tepi kiri. Variabel dibaca AppSidebar. Penanda aktif tetap
+ * terlihat saat sidebar diciutkan jadi ikon.
+ */
+:root { --mk-bar: 3px; --mk-bg: var(--s-act); --mk-fg: inherit; --mk-w: 600; }

@@ -1,0 +1,46 @@
+/*
+ * Dimensi 3: BENTUK. --r-card kartu dan panel, --r-ctl kolom isian dan kontrol, --r-btn tombol, --r-badge label status,
+ * --ctl-h tinggi kontrol, --sw tebal garis ikon. Tailwind: rounded-xl dan rounded-lg memakai --r-card, rounded-md memakai
+ * --r-ctl, rounded-sm memakai --r-badge (lihat borderRadius di tailwind.config.js).
+ */
+:root { --r-card: 8px; --r-ctl: 6px; --r-btn: 6px; --r-badge: 4px; --ctl-h: calc(38px * var(--fs, 1)); --sw: 1.75; }
+:root[data-s="A"] { --r-card: 4px;  --r-ctl: 4px;  --r-btn: 4px;  --r-badge: 3px; --ctl-h: calc(36px * var(--fs, 1)); --sw: 2; }
+:root[data-s="B"] { --r-card: 8px;  --r-ctl: 6px;  --r-btn: 6px;  --r-badge: 4px; --ctl-h: calc(38px * var(--fs, 1)); --sw: 1.75; }
+:root[data-s="C"] { --r-card: 14px; --r-ctl: 10px; --r-btn: 10px; --r-badge: 8px; --ctl-h: calc(42px * var(--fs, 1)); --sw: 1.5; }
+
+/* Garis ikon (lucide) mengikuti bentuk. Atribut stroke-width di SVG kalah dari CSS. */
+svg[class*="lucide"] {
+    stroke-width: var(--sw);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Tinggi kontrol. Selektor diberi :root agar menang dari min-height 38/40px di app.css dan dari h-9 milik komponen asli. */
+:root input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]):not([type="color"]):not([type="file"]):not(.ds-cb-input),
+:root select,
+:root :is([data-slot="button"], [data-slot="alert-dialog-trigger"]):not([data-size]),
+:root :is([data-slot="button"], [data-slot="alert-dialog-trigger"])[data-size="default"] {
+    height: var(--ctl-h);
+    min-height: var(--ctl-h);
+}
+:root :is([data-slot="button"], [data-slot="alert-dialog-trigger"]) {
+    border-radius: var(--r-btn);
+}
+
+/* Layar sentuh atau layar sempit: semua kontrol yang bisa ditekan setinggi 44px (R-03), termasuk tombol kecil (size sm dan icon). */
+@media (max-width: 640px), (pointer: coarse) {
+    :root input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]):not([type="color"]):not([type="file"]):not(.ds-cb-input),
+    :root select,
+    :root :is([data-slot="button"], [data-slot="alert-dialog-trigger"]):not([data-size]),
+    :root :is([data-slot="button"], [data-slot="alert-dialog-trigger"])[data-size] {
+        height: max(var(--ctl-h), 44px);
+        min-height: 44px;
+    }
+    :root .prf-seg button { min-height: 44px; }
+    :root .ds-cb-btn { height: calc(100% + 2px); margin-block: -1px; }
+    :root [data-slot="button"][data-size="icon"],
+    :root [data-slot="button"][data-size="icon-sm"] { min-width: 44px; width: 44px; }
+    :root .ds-cb { height: max(var(--ctl-h), 44px); min-height: 44px; }
+    :root .ds-cb-btn { min-width: 44px; }
+    :root .prf-fpp { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+}

@@ -1,0 +1,26 @@
+/*
+ * SCROLLBAR. Bukan dimensi pilihan: ikut tema yang aktif (terang, gelap, krem) dan warna sidebar.
+ * Tipis, tanpa panah dan tanpa jalur (track), batang membulat dan lebih tegas saat disorot.
+ * Batang geser dibuat cukup kontras (sekitar 4:1) terhadap latar.
+ * Chrome, Edge, dan Safari memakai ::-webkit-scrollbar. Firefox memakai scrollbar-color (tanpa efek sorot dan tanpa ujung membulat).
+ * Chrome terbaru mengabaikan ::-webkit-scrollbar bila scrollbar-color ikut diatur, jadi keduanya dipisah lewat @supports.
+ */
+:root {
+    --sc-thumb: color-mix(in srgb, hsl(var(--foreground)) 52%, hsl(var(--background)));
+    --sc-thumb-hover: color-mix(in srgb, hsl(var(--foreground)) 72%, hsl(var(--background)));
+}
+.ds-sb {
+    --sc-thumb: color-mix(in srgb, var(--s-ink) 52%, var(--s-bg));
+    --sc-thumb-hover: color-mix(in srgb, var(--s-ink) 75%, var(--s-bg));
+}
+@supports selector(::-webkit-scrollbar) {
+    *::-webkit-scrollbar { width: 12px; height: 12px; }
+    *::-webkit-scrollbar-track { background: transparent; }
+    *::-webkit-scrollbar-thumb { background: var(--sc-thumb); border: 3px solid transparent; background-clip: padding-box; border-radius: 999px; min-height: 40px; min-width: 40px; }
+    *::-webkit-scrollbar-thumb:hover { background: var(--sc-thumb-hover); background-clip: padding-box; }
+    *::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+    *::-webkit-scrollbar-corner { background: transparent; }
+}
+@supports not selector(::-webkit-scrollbar) {
+    * { scrollbar-width: thin; scrollbar-color: var(--sc-thumb) transparent; }
+}

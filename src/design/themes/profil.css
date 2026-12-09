@@ -1,0 +1,10 @@
+/*
+ * HALAMAN PROFIL (src/pages/Profil.vue): daftar aset yang dibawa. Kolom isian, kartu, dan dialog memakai kelas tk-* dan ds-* yang sudah ada.
+ */
+.pf-assets { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.pf-asset { padding: 12px 14px; border: 1px solid hsl(var(--border)); border-radius: var(--r-ctl); background: hsl(var(--card)); }
+.pf-asset p { margin: 0; }
+.pf-asset-t { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-weight: 600; }
+.pf-asset-code { margin-top: 2px; font-size: calc(12.5px * var(--fs, 1)); font-variant-numeric: tabular-nums; color: hsl(var(--muted-foreground)); }
+.pf-asset-d { margin-top: 4px; font-size: calc(14px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
+.pf-empty { margin: 0; font-size: calc(14px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }

@@ -1,0 +1,16 @@
+/*
+ * Dimensi 7: GRUP MENU. A lipat bebas (awal terbuka), B akordeon, C lipat bebas (awal tertutup), D tanpa lipat.
+ * Perilaku (buka, tutup, akordeon) ada di komponen Sidebar (tahap 3) dan membaca pilihan dari src/design/theme.js.
+ * CSS di sini hanya tampilan tombol grup.
+ */
+.ds-grp-btn {
+    display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 10px 10px 4px;
+    border: 0; background: transparent; color: var(--s-muted); font: inherit; font-size: calc(12.5px * var(--fs, 1)); font-weight: 600;
+    text-align: left; border-radius: var(--r-ctl);
+}
+.ds-grp-btn:hover,
+.ds-grp-btn[data-active="true"] { color: var(--s-ink); }
+.ds-grp-btn .ds-grp-title { flex: 1; }
+.ds-grp-btn .ds-grp-count { font-variant-numeric: tabular-nums; font-weight: 500; }
+.ds-grp-btn[aria-expanded="true"] .ds-grp-count { display: none; }
+.ds-grp-btn[aria-expanded="false"] .ds-grp-chev { transform: rotate(-90deg); }

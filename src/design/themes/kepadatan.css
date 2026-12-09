@@ -1,0 +1,7 @@
+/*
+ * Dimensi 14: KEPADATAN TABEL. A normal, B padat, C lapang. --row-py jarak vertikal sel, --gap jarak antar bagian.
+ */
+:root { --row-py: 10px; --gap: 16px; }
+:root[data-odn="A"] { --row-py: 10px; --gap: 16px; }
+:root[data-odn="B"] { --row-py: 6px;  --gap: 12px; }
+:root[data-odn="C"] { --row-py: 15px; --gap: 22px; }

@@ -1,0 +1,29 @@
+/*
+ * LOGO. Komponen: src/components/app/BrandLogo.vue. Bukan dimensi pilihan.
+ * Latar terang: logo berwarna. Latar gelap: logo satu warna mengikuti warna teks sekitarnya, kecuali yang diberi prop color
+ * (logo di sidebar selalu berwarna, juga saat sidebar gelap, permintaan pengguna 2026-12-07 untuk dicek).
+ * Tinggi diatur lewat --bl-h pada pembungkus. Lebar mengikuti perbandingan gambar.
+ */
+.ds-bl { --bl-ratio: 1.592; display: inline-block; height: var(--bl-h, 48px); aspect-ratio: var(--bl-ratio); flex: none; line-height: 0; }
+.ds-bl--mark { --bl-ratio: 1; }
+.ds-bl-img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ds-bl-mono { display: none; width: 100%; height: 100%; background-color: currentColor; -webkit-mask: var(--bl-src) center / contain no-repeat; mask: var(--bl-src) center / contain no-repeat; }
+
+.ds-bl--mono .ds-bl-img,
+:root[data-t="dark"] .ds-bl-img,
+:root[data-sbt="dark"] .ds-sb .ds-bl-img { display: none; }
+.ds-bl--mono .ds-bl-mono,
+:root[data-t="dark"] .ds-bl-mono,
+:root[data-sbt="dark"] .ds-sb .ds-bl-mono { display: block; }
+/* color: tetap berwarna asli di semua tema dan di sidebar gelap (watermark, logo sidebar). Spesifisitas dinaikkan (html:root) karena aturan sidebar gelap lebih spesifik. */
+html:root .ds-bl.ds-bl--color .ds-bl-img { display: block; }
+html:root .ds-bl.ds-bl--color .ds-bl-mono { display: none; }
+
+/* Logo 4PRO (Logo4Pro.vue). Perbandingan 381 x 156. Di sidebar gelap dipakai satu warna mengikuti warna teks. */
+.ds-l4 { display: inline-block; height: var(--l4-h, 30px); aspect-ratio: 381 / 156; flex: none; line-height: 0; }
+.ds-l4-img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ds-l4-mono { display: none; width: 100%; height: 100%; background-color: currentColor; -webkit-mask: var(--l4-src) center / contain no-repeat; mask: var(--l4-src) center / contain no-repeat; }
+.ds-l4--mono .ds-l4-img,
+:root[data-sbt="dark"] .ds-sb .ds-l4-img { display: none; }
+.ds-l4--mono .ds-l4-mono,
+:root[data-sbt="dark"] .ds-sb .ds-l4-mono { display: block; }

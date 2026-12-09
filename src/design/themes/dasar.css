@@ -1,0 +1,25 @@
+/*
+ * Konstanta dasar yang dibaca komponen: kartu, judul halaman, header, judul tabel. Dulu bagian dari "nuansa" (8 pilihan),
+ * kini satu nilai tetap supaya tampilan bersih dan sama di semua halaman. Warna ditulis hsl(var(--token)) agar ikut tema.
+ */
+:root {
+    --card-bd: 1px solid hsl(var(--border));
+    --card-sh: none;
+    --wrap-bg: hsl(var(--card));
+    --title: calc(22px * var(--fs, 1));
+    --title-w: 600;
+    --hdr-bg: hsl(var(--card));
+    --hdr-ink: hsl(var(--foreground));
+    --hdr-bd: 1px solid hsl(var(--border));
+    --th-bg: hsl(var(--muted));
+    --th-ink: hsl(var(--foreground));
+    --zebra: transparent;
+}
+
+/* Kartu. Kelas ds-card dipakai bersama <Card> asli, yang tidak punya pengait tema. */
+.ds-card {
+    background: var(--wrap-bg);
+    border: var(--card-bd);
+    box-shadow: var(--card-sh);
+    border-radius: var(--r-card);
+}

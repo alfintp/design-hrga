@@ -1,0 +1,19 @@
+/*
+ * Dimensi 10: GAYA TAB. A garis bawah, B segmen (wadah abu, tab terpilih berupa kartu putih).
+ * Komponen: src/components/app/AppTabs.vue (reka-ui Tabs). data-state aktif atau tidak dari reka-ui.
+ */
+.ds-tablist { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid hsl(var(--border)); }
+.ds-tab {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px;
+    border-radius: 0; background: transparent; color: hsl(var(--muted-foreground)); font: inherit; font-weight: 500; cursor: pointer;
+}
+.ds-tab:hover:not([data-state="active"]) { color: hsl(var(--foreground)); }
+.ds-tab[data-state="active"] { color: hsl(var(--foreground)); border-bottom-color: hsl(var(--accent-fill)); font-weight: 600; }
+.ds-tab-n { font-variant-numeric: tabular-nums; font-size: calc(12.5px * var(--fs, 1)); font-weight: 600; padding: 0 6px; border-radius: var(--r-badge); background: hsl(var(--muted)); color: hsl(var(--foreground)); }
+.ds-tabpanel { padding-top: 12px; outline: none; }
+.ds-tabpanel:focus-visible { outline: var(--focus-w) solid hsl(var(--ring)); outline-offset: 2px; }
+
+/* B: segmen */
+:root[data-otab="B"] .ds-tablist { display: inline-flex; gap: 2px; padding: 3px; border: 0; border-radius: calc(var(--r-ctl) + 3px); background: hsl(var(--muted)); }
+:root[data-otab="B"] .ds-tab { min-height: 38px; margin: 0; border: 1px solid transparent; border-radius: var(--r-ctl); }
+:root[data-otab="B"] .ds-tab[data-state="active"] { background: hsl(var(--card)); border-color: hsl(var(--border)); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }

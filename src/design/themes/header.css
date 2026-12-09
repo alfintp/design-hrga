@@ -1,0 +1,113 @@
+/*
+ * HEADER. Tetap (bukan pilihan): menyatu dengan halaman, warna sama dengan latar halaman, hanya dipisah garis tipis di bawah.
+ * Komponen: AppHeader.vue dan AppShell.vue. Komponen membaca --hdr-bg, --hdr-ink, --hdr-bd.
+ */
+:root { --hdr-bg: hsl(var(--background)); --hdr-ink: hsl(var(--foreground)); --hdr-bd: 1px solid hsl(var(--border)); }
+
+.ds-hdr { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 20px; background: var(--hdr-bg); color: var(--hdr-ink); border-bottom: var(--hdr-bd); }
+.ds-icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 1px solid transparent; border-radius: var(--r-ctl); background: transparent; color: inherit; cursor: pointer; }
+.ds-icon-btn:hover { background: hsl(var(--muted)); }
+.ds-icon-btn[aria-pressed="true"] { background: hsl(var(--muted)); }
+.ds-icon-btn svg { width: 20px; height: 20px; }
+.ds-hdr-search { position: relative; flex: 0 1 340px; min-width: 0; }
+.ds-hdr-sp { flex: 1; }
+.ds-hdr-brand { display: flex; align-items: center; gap: 12px; min-width: 0; margin-left: 4px; }
+:root[data-op4="B"] .ds-hdr-brand, :root[data-op4="C"] .ds-hdr-brand { display: none; }
+.ds-hdr-brand .ds-l4 { --l4-h: 30px; }
+.ds-hdr-tag { margin: 0; padding-left: 12px; border-left: 2px solid hsl(var(--bad-ink)); color: hsl(var(--bad-ink)); font-size: calc(12px * var(--fs, 1)); line-height: 1.3; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; }
+.ds-hdr-it { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; flex: none; padding: 0 14px; border: 1px solid hsl(var(--border)); border-radius: var(--r-ctl); background: hsl(var(--muted)); color: inherit; font: inherit; font-size: calc(14px * var(--fs, 1)); font-weight: 600; cursor: pointer; }
+.ds-hdr-it:hover { background: color-mix(in srgb, hsl(var(--muted)) 82%, hsl(var(--foreground))); }
+.ds-hdr-it { position: relative; }
+.ds-hdr-it svg { width: 18px; height: 18px; flex: none; }
+.ds-hdr-it-n { position: absolute; top: -7px; right: -7px; display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: hsl(var(--bad-ink)); color: hsl(var(--on-st)); font-size: calc(12px * var(--fs, 1)); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ds-pop--menu { width: 230px; padding: 6px; }
+.ds-pop-item { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: var(--r-ctl); color: hsl(var(--foreground)); font-weight: 600; text-decoration: none; }
+.ds-pop-item:hover { background: hsl(var(--muted)); }
+
+/* Pilihan tema untuk pengguna (ThemeSwitch.vue): ikon di header dan halaman masuk, isi pilihan muncul saat diklik */
+.ds-ts-pop { width: 280px; }
+.ds-ts-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+.ds-ts-sub { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid hsl(var(--border)); }
+.ds-ts-opt { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 56px; padding: 6px; border: 1px solid hsl(var(--input)); border-radius: var(--r-ctl); background: transparent; color: hsl(var(--foreground)); font: inherit; font-size: calc(13.5px * var(--fs, 1)); font-weight: 600; cursor: pointer; }
+.ds-ts-opt svg { width: 20px; height: 20px; }
+.ds-ts-aa { line-height: 1; font-weight: 700; }
+.ds-ts-opt--sm { flex-direction: row; min-height: 44px; }
+.ds-ts-opt:hover { background: hsl(var(--muted)); }
+.ds-ts-opt[aria-pressed="true"] { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); border-color: hsl(var(--primary)); }
+.ds-who { display: flex; align-items: center; gap: 10px; padding-left: 6px; }
+.ds-avatar { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: var(--r-ctl); background: hsl(var(--muted)); color: hsl(var(--foreground)); font-weight: 600; font-size: calc(13px * var(--fs, 1)); }
+.ds-who-t b { display: block; white-space: nowrap; line-height: 1.25; font-weight: 600; font-size: calc(14px * var(--fs, 1)); }
+.ds-who-t small { display: block; line-height: 1.2; font-size: calc(12.5px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
+.ds-pop { z-index: 70; width: 300px; max-width: calc(100vw - 24px); padding: 14px; background: hsl(var(--popover)); color: hsl(var(--popover-foreground)); border: 1px solid hsl(var(--border)); border-radius: var(--r-card); box-shadow: 0 10px 30px rgb(0 0 0 / 0.18); }
+.ds-pop-title { margin: 0 0 4px; font-family: var(--head); font-weight: var(--head-w); font-size: calc(15px * var(--fs, 1)); }
+.ds-pop-text { margin: 0; color: hsl(var(--muted-foreground)); font-size: calc(14px * var(--fs, 1)); }
+
+/* Penampung container query harus pembungkus: aturan @container tidak bisa menata elemen penampungnya sendiri. */
+.ds-shell-wrap { container-type: inline-size; container-name: shell; }
+.ds-shell { display: grid; grid-template-columns: calc(244px * var(--fs, 1)) minmax(0, 1fr); min-height: 560px; background: hsl(var(--background)); color: hsl(var(--foreground)); }
+.ds-shell[data-rail="true"] { grid-template-columns: calc(68px * var(--fs, 1)) minmax(0, 1fr); }
+.ds-shell-main { min-width: 0; display: flex; flex-direction: column; }
+.ds-shell-page { padding: 22px 24px 28px; display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
+.ds-only-narrow { display: none; }
+.ds-sheet-bg { position: fixed; inset: 0; z-index: 40; background: rgb(0 0 0 / 0.45); }
+.ds-sheet { position: fixed; z-index: 41; left: 0; top: 0; bottom: 0; width: min(86%, 300px); outline: none; }
+@container shell (max-width: 1360px) {
+    .ds-hdr-tag { display: none; }
+}
+@container shell (max-width: 980px) {
+    .ds-who-btn .ds-who-t { display: none; }
+    .ds-hdr-it { width: 44px; padding: 0; justify-content: center; }
+    .ds-hdr-it-t { display: none; }
+}
+@container shell (max-width: 640px) {
+    .ds-hdr-brand { display: none; }
+}
+@container shell (max-width: 760px) {
+    .ds-shell, .ds-shell[data-rail="true"] { grid-template-columns: minmax(0, 1fr); }
+    .ds-shell-sb { display: none; }
+    .ds-only-narrow { display: inline-grid; }
+    .ds-only-wide { display: none; }
+    .ds-hdr { padding: 8px 12px; }
+    .ds-shell-page { padding: 16px 12px 24px; }
+    .ds-hdr-sp { display: none; }
+    .ds-hdr-search { flex: 1 1 auto; }
+}
+
+/* Halaman penuh: kerangka setinggi layar, sidebar menempel saat isi menggulir. */
+.ds-shell--full { min-height: 100dvh; }
+.ds-shell--full .ds-shell-sb { position: sticky; top: 0; height: 100dvh; align-self: start; }
+.ds-shell--full .ds-hdr { position: sticky; top: 0; z-index: 20; background: var(--hdr-bg); }
+.ds-shell--full .ds-shell-page { max-width: 1280px; width: 100%; margin-inline: auto; }
+
+/*
+ * Cari menu (MenuSearch): kolom di header, daftar muncul langsung di bawahnya. Ctrl+K memfokuskan dan membuka daftar.
+ * Bingkai fokus ada di bingkai luar, bukan di kolom ketik.
+ */
+.ds-ms {
+    position: relative; display: flex; align-items: center; gap: 8px; width: 100%; height: var(--ctl-h); min-height: var(--ctl-h); padding: 0 10px;
+    border: 1px solid hsl(var(--input)); border-radius: var(--r-ctl); background: hsl(var(--card)); color: hsl(var(--foreground));
+}
+.ds-ms:focus-within { outline: var(--focus-w) solid hsl(var(--ring)); outline-offset: 2px; border-color: hsl(var(--ring)); }
+.ds-ms-ic { width: 18px; height: 18px; flex: none; color: hsl(var(--muted-foreground)); }
+:root .ds-ms input.ds-ms-input, :root .ds-ms input.ds-ms-input:focus {
+    flex: 1; min-width: 0; height: 100%; min-height: 0; padding: 0; margin: 0; border: 0 !important; border-radius: 0; background: transparent; box-shadow: none;
+    font: inherit; font-size: calc(14px * var(--fs, 1)); color: inherit;
+}
+.ds-ms input.ds-ms-input:focus-visible { outline: none !important; }
+.ds-ms-kbd { flex: none; padding: 1px 6px; border: 1px solid hsl(var(--input)); border-radius: var(--r-badge); font: inherit; font-size: calc(12px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
+.ds-ms:focus-within .ds-ms-kbd { display: none; }
+.ds-dd-pop.ds-ms-pop { min-width: max(var(--reka-combobox-trigger-width, 0px), 340px); max-height: min(480px, calc(100dvh - 90px)); }
+.ds-ms-gl { padding: 8px 10px 4px; font-size: calc(12px * var(--fs, 1)); font-weight: 600; color: hsl(var(--muted-foreground)); }
+.ds-dd-item.ds-ms-item { justify-content: flex-start; gap: 10px; }
+.ds-ms-itic { width: 18px; height: 18px; flex: none; color: hsl(var(--muted-foreground)); }
+.ds-ms-item[data-highlighted] { background: hsl(var(--muted)); }
+.ds-ms-hint { margin: 6px 0 0; padding: 8px 10px 4px; border-top: 1px solid hsl(var(--border)); font-size: calc(12.5px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
+@media (max-width: 640px) { .ds-ms-kbd { display: none; } .ds-ms-pop { min-width: var(--reka-combobox-trigger-width, 280px); } }
+
+/* Menu pengguna di header: tombol avatar dengan panel berisi nama, tautan Profil, tema, ukuran teks, dan tombol Keluar (menuju halaman masuk). */
+.ds-who-btn { padding: 4px 8px; min-height: 44px; border: 0; border-radius: var(--r-ctl); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ds-who-btn:hover { background: hsl(var(--muted)); }
+.ds-who-t { display: block; }
+.ds-pop-sec { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid hsl(var(--border)); font-size: calc(12.5px * var(--fs, 1)); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
+.ds-pop-profil { margin: 10px -6px 0; }
+.ds-pop-out { width: 100%; margin-top: 16px; }
