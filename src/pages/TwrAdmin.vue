@@ -39,23 +39,28 @@ const inDept = (r) => r.dest === dept.value;
 const cnt = computed(() => {
     const l = twrStore.list.filter(inDept);
     const c = (s) => l.filter((r) => statusOf(r) === s).length;
-    return { pending: c("pending"), processed: c("processed"), completed: c("completed"), unread: l.filter((r) => !r.read).length };
+    return { pending: c("pending"), processed: c("processed") + c("completed"), completed: c("completed"), unread: l.filter((r) => !r.read).length };
 });
 const tabs = computed(() => [
-    { value: "pending", label: "Menunggu tindakan", count: cnt.value.pending },
-    { value: "processed", label: "Diproses", count: cnt.value.processed },
-    { value: "completed", label: "Selesai", count: cnt.value.completed },
+    { value: "pending", label: "Menunggu Tindakan", count: cnt.value.pending },
+    { value: "processed", label: "Sudah Diproses", count: cnt.value.processed },
 ]);
-const anyFilter = computed(() => !!(from.value || to.value || q.value));
+const fstat = ref("all");
+const statOpts = [{ value: "belum_ditindak", label: "Belum Ditindak" }, { value: "sedang_diproses", label: "Sedang Diproses" }, { value: "dikerjakan", label: "Dikerjakan" }, { value: "selesai", label: "Selesai" }];
+const statOf = (r) => (statusOf(r) === "pending" ? "belum_ditindak" : statusOf(r) === "completed" ? "selesai" : r.plans.some((p) => p.status === "doing" || p.status === "awaiting") ? "dikerjakan" : "sedang_diproses");
+const statLabel = (r) => statOpts.find((o) => o.value === statOf(r)).label;
+const statTone = (r) => ({ belum_ditindak: "wait", sedang_diproses: "info", dikerjakan: "info", selesai: "ok" })[statOf(r)];
+const anyFilter = computed(() => !!(from.value || to.value || q.value || (tab.value === "processed" && fstat.value !== "all")));
 const rows = computed(() =>
     twrStore.list
-        .filter((r) => inDept(r) && statusOf(r) === tab.value)
+        .filter((r) => inDept(r) && (tab.value === "pending" ? statusOf(r) === "pending" : statusOf(r) !== "pending"))
+        .filter((r) => tab.value === "pending" || fstat.value === "all" || statOf(r) === fstat.value)
         .filter((r) => (!from.value || ymd(r.at) >= from.value) && (!to.value || ymd(r.at) <= to.value))
         .filter((r) => !q.value.trim() || (r.fasilitas + " " + r.reporter + " " + r.area + " " + r.id).toLowerCase().includes(q.value.trim().toLowerCase()))
 );
 const visible = computed(() => rows.value.slice((page.value - 1) * pageSize.value, page.value * pageSize.value));
-watch([tab, dept, from, to, q, pageSize], () => (page.value = 1));
-const resetFilter = () => ((from.value = ""), (to.value = ""), (q.value = ""));
+watch([tab, dept, from, to, q, fstat, pageSize], () => (page.value = 1));
+const resetFilter = () => ((from.value = ""), (to.value = ""), (q.value = ""), (fstat.value = "all"));
 const tind = (v) => TINDAKAN.find((t) => t.value === v)?.label || "-";
 
 /* ===== proses laporan ===== */
@@ -125,13 +130,13 @@ const bacaCepat = (r) => {
 
 <template>
     <div class="flex flex-col" :style="{ gap: 'calc(var(--gap) + 4px)' }">
-        <PageHeader :crumb="(dept === 'PROTECH' ? 'PROTECH' : 'General Affairs') + ' / Admin TWR'" title="Admin TWR" description="Baca, proses, dan selesaikan laporan kerusakan fasilitas. Semua data di halaman ini adalah data contoh.">
+        <PageHeader :crumb="(dept === 'PROTECH' ? 'PROTECH' : 'General Affairs') + ' / Admin TWR'" title="Admin Technical Work Request" description="Kelola dan tindaklanjuti Technical Work Request dari divisi terkait. Semua data di halaman ini adalah data contoh.">
             <template #actions><Button type="button" variant="outline" @click="unduh"><Download aria-hidden="true" />Unduh Excel</Button></template>
         </PageHeader>
 
         <div class="prf-top">
             <div class="prf-seg" role="group" aria-label="Departemen tujuan">
-                <button v-for="(l, v) in DEST" :key="v" type="button" :aria-pressed="dept === v" @click="dept = v">{{ l }}</button>
+                <button v-for="(l, v) in DEST" :key="v" type="button" :aria-pressed="dept === v" @click="dept = v">TWR {{ l === "HRGA" ? "GA" : l }}</button>
             </div>
             <p class="prf-chips" role="status"><Badge v-if="cnt.unread" variant="outline" class="ds-status" data-status="wait">{{ cnt.unread }} belum dibaca</Badge></p>
         </div>
@@ -143,8 +148,9 @@ const bacaCepat = (r) => {
                         <div class="ds-flt-row">
                             <div class="ds-flt-field"><Label for="tw-from">Dari tanggal</Label><AppDateInput id="tw-from" v-model="from" /></div>
                             <div class="ds-flt-field"><Label for="tw-to">Sampai tanggal</Label><AppDateInput id="tw-to" v-model="to" /></div>
-                            <div class="ds-flt-field ds-flt-q"><Label for="tw-aq">Cari pelapor, fasilitas, atau area</Label><div class="ds-flt-search"><Search aria-hidden="true" /><Input id="tw-aq" v-model="q" type="search" placeholder="Contoh: AC ruang meeting" /></div></div>
-                            <Button type="button" variant="outline" class="ds-flt-reset" :disabled="!anyFilter" @click="resetFilter"><RotateCcw aria-hidden="true" />Setel ulang</Button>
+                            <div v-if="tab === 'processed'" class="ds-flt-field"><Label for="tw-st">Status</Label><AppSelect id="tw-st" v-model="fstat" :options="statOpts" empty-label="Semua Status" /></div>
+                            <div class="ds-flt-field ds-flt-q"><Label for="tw-aq">Cari pelapor, fasilitas, atau area</Label><div class="ds-flt-search"><Search aria-hidden="true" /><Input id="tw-aq" v-model="q" type="search" placeholder="Cari nama pelapor, fasilitas, area..." /></div></div>
+                            <Button type="button" variant="outline" class="ds-flt-reset" :disabled="!anyFilter" @click="resetFilter"><RotateCcw aria-hidden="true" />Reset Filter</Button>
                         </div>
                         <p class="ds-flt-sum" role="status">{{ rows.length }} laporan cocok (data contoh)</p>
                     </div>
@@ -154,27 +160,27 @@ const bacaCepat = (r) => {
                         <template v-else>
                             <div class="tk-tbl">
                                 <Table class="min-w-[880px]">
-                                    <TableCaption class="sr-only">Daftar laporan {{ DEST[dept] }} berstatus {{ STATUS[tab].label }}. Data contoh.</TableCaption>
+                                    <TableCaption class="sr-only">Daftar laporan {{ DEST[dept] }} pada tab {{ tab === "pending" ? "Menunggu Tindakan" : "Sudah Diproses" }}. Data contoh.</TableCaption>
                                     <TableHeader>
                                         <TableRow>
-                                            <TableHead scope="col">Fasilitas</TableHead><TableHead scope="col">Pelapor</TableHead><TableHead scope="col">Lokasi</TableHead>
-                                            <template v-if="tab === 'pending'"><TableHead scope="col">Jenis kerusakan</TableHead><TableHead scope="col">Dibaca</TableHead></template>
-                                            <template v-else><TableHead scope="col">Tindakan</TableHead><TableHead scope="col">Rencana kerja</TableHead></template>
+                                            <TableHead scope="col">Fasilitas & Pelapor</TableHead><TableHead scope="col">Lokasi & Kategori</TableHead>
+                                            <template v-if="tab === 'pending'"><TableHead scope="col">Kerusakan</TableHead><TableHead scope="col">Tanggal</TableHead></template>
+                                            <template v-else><TableHead scope="col">Tindakan & Delegasi</TableHead><TableHead scope="col">Status & Plan</TableHead><TableHead scope="col">Status</TableHead></template>
                                             <TableHead scope="col" class="text-right">Aksi</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
                                         <TableRow v-for="r in visible" :key="r.id">
-                                            <TableCell><p class="font-semibold">{{ r.fasilitas }}</p><p class="tk-sub">{{ r.id }} / {{ dayOf(r.at) }}</p></TableCell>
-                                            <TableCell>{{ r.reporter }}<p class="tk-sub">{{ r.division }}</p></TableCell>
-                                            <TableCell>{{ r.plant }}<p class="tk-sub">{{ r.area }}</p></TableCell>
+                                            <TableCell><p class="font-semibold">{{ r.fasilitas }}</p><p class="tk-sub">{{ r.reporter }}, {{ r.division }}</p></TableCell>
+                                            <TableCell>{{ r.plant }} - {{ r.area }}<p class="tk-sub">{{ r.kategori }}</p></TableCell>
                                             <template v-if="tab === 'pending'">
-                                                <TableCell>{{ r.jenis }}<p class="tk-sub">{{ r.kategori }}</p></TableCell>
-                                                <TableCell><Badge variant="outline" class="ds-status" :data-status="r.read ? 'ok' : 'wait'">{{ r.read ? "Sudah dibaca" : "Belum dibaca" }}</Badge></TableCell>
+                                                <TableCell>{{ r.jenis }}<p v-if="!r.read" class="tk-sub">Belum dibaca</p></TableCell>
+                                                <TableCell class="whitespace-nowrap">{{ dayOf(r.at) }}</TableCell>
                                             </template>
                                             <template v-else>
                                                 <TableCell>{{ tind(r.tindakan) }}<p v-if="r.delegasi || r.vendor" class="tk-sub">{{ r.delegasi || r.vendor }}</p></TableCell>
                                                 <TableCell class="tabular-nums">{{ planCount(r).done }} dari {{ planCount(r).total }} selesai<p v-if="r.plans.some((p) => p.status === 'awaiting')" class="tk-sub">Menunggu konfirmasi pelapor</p></TableCell>
+                                                <TableCell><Badge variant="outline" class="ds-status" :data-status="statTone(r)">{{ statLabel(r) }}</Badge></TableCell>
                                             </template>
                                             <TableCell class="text-right">
                                                 <div class="kp-act">

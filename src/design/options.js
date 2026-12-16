@@ -7,10 +7,10 @@
  */
 export const OPT = {
     th: [
-        { k: "B", n: "Light putih berkartu", g: "Light", sw: ["#F6F7F9", "#2D5BD0"], d: "Halaman abu sangat muda dengan kartu putih, jadi blok isi terpisah jelas. Tetap dominan putih. Warna hanya muncul di komponen kecil (tombol utama, status, grafik)." },
-        { k: "C", n: "Dark arang", g: "Dark", sw: ["#0F1217", "#7BA3F7"], d: "Arang kebiruan, bukan hitam murni, supaya mata tidak lelah. Aksen biru muda dan warna grafik diterangkan." },
-        { k: "D", n: "Gading", g: "Warm", sw: ["#FBF6EE", "#4A6B45"], d: "Krem hangat dan lembut, dengan aksen hijau lumut. Terasa seperti kertas, tidak terlalu kuning." },
-        { k: "E", n: "Ladang Lima", g: "Warm", sw: ["#FFEED6", "#42721C"], d: "Warna aplikasi utama: krem #FFEED6 dipakai sebagai tint (kepala tabel, hover, sidebar terang) di atas kartu dan halaman krem muda, dengan aksen hijau daun dari logo. Sidebar gelapnya cokelat seperti aplikasi utama." },
+        { k: "B", n: "Light putih berkartu", g: "Light", sw: ["#F6F7F9", "#3A5CB8"], d: "Halaman abu sangat muda dengan kartu putih, jadi blok isi terpisah jelas. Tetap dominan putih. Warna hanya muncul di komponen kecil (tombol utama, status, grafik)." },
+        { k: "C", n: "Dark arang", g: "Dark", sw: ["#12161C", "#84A6EA"], d: "Arang kebiruan, bukan hitam murni, supaya mata tidak lelah. Teks abu terang (bukan putih), aksen biru muda dan warna grafik diredam supaya tidak menyilaukan." },
+        { k: "D", n: "Custom", g: "Warm", sw: ["#FFFCFB", "#42721C"], d: "Dibuat nyaman untuk dilihat lama: latar dan aksen hijau sama dengan Ladang Lima, teks cokelat lembut, kejenuhan rendah. Oren dari logo untuk status Menunggu." },
+        { k: "E", n: "ladangsehat.id", g: "Warm", sw: ["#FFEED6", "#3D6B3A"], d: "Warna pokok aplikasi utama: teks cokelat #4A3020, sidebar cokelat #8B5E3C, krem #FFEED6 sebagai tint, dan hijau #3D6B3A sebagai aksen." },
     ],
     f: [
         { k: "A", n: "Inter", d: "Paling dikenal di aplikasi kerja. Angka rata (tabular) untuk tabel dan nomor dokumen, terbaca jelas di ukuran kecil." },

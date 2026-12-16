@@ -2,3 +2,5 @@ reference/
 node_modules/
 dist/
 *.log
+nul
+npm-cache/

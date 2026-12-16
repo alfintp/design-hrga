@@ -7,12 +7,19 @@
 import { reactive } from "vue";
 
 export const DEST = { GA: "HRGA", PROTECH: "PROTECH" };
-export const KATEGORI = ["Listrik", "Pendingin ruangan (AC)", "Perpipaan dan air", "Bangunan dan atap", "Mesin dan peralatan", "Perabot dan interior"];
-export const PLANT = ["Plant A", "Plant B", "Kantor pusat", "Gudang"];
-export const AREA = ["Ruang meeting", "Area produksi", "Kantin", "Toilet", "Lobi dan resepsionis", "Gudang bahan", "Parkiran"];
-export const JENIS_KERUSAKAN = ["Rusak ringan", "Rusak sedang", "Rusak berat", "Tidak berfungsi", "Bocor", "Perlu penggantian"];
+export const KATEGORI_BY = { GA: ["Building", "Fasilitas"], PROTECH: ["Mesin / Alat"] };
+export const KATEGORI = ["Building", "Fasilitas", "Mesin / Alat"];
+export const PLANT = ["Surabaya SIER", "Surabaya KTT", "Pasuruan", "Jakarta", "Bali"];
+export const AREA_BY = {
+    "Surabaya SIER": ["Meeting", "Tamu", "Marketing/ Host Live", "Sales/ Marketing (Lt.2)", "FAT", "HRGA", "Direktur", "Mushollah (Lt.2)", "Dapur (Lt.2)", "R. Purchase & Warehouse", "R.Istirahat (Depan)", "Mushollah (Lt.1)", "Lorong Produksi", "Loker 1", "Loker 2", "G. Spearpat (Protecd)", "Bumbu", "Quality Control", "Packing Sekunder", "Antara", "Packing Primer 1", "Packing Primer 2", "Pendingin Cookies", "Oven", "Cetak Cookies", "Formulasi", "G. Pendingin 1", "G. Pendingin 2", "G. Bahan Kemas", "G. Bahan Baku", "Sanitasi", "Produksi Mie/ Pasta", "Rice Crunch", "Pendingin Mie", "formulasi mie", "mixing & cetak mie", "pengering mie", "packing primer cookies", "Packing Mie", "G. Finish Good", "Workshop", "Halaman & Parkir", "Office Produksi"],
+    "Surabaya KTT": ["Gudang e-comerce", "Office E-comerce", "Office RND", "Ruang grendland", "Ruang direktur", "Dapur (Lt.1)", "Dapur (Lt.2)", "Wastafel"],
+    Pasuruan: ["Halaman Depan", "parkir", "dapur", "area istirahat", "Conveyor 27", "Area Loading", "Area Depan Ruang meeting", "Staff", "Workshop", "Pengupasan", "Penepungan", "Perendaman", "Silo", "Premix Sweet", "Premix Asin", "Formulasi", "Cetak Pasta", "Tepung", "G. Barang Jadi", "G. Bahan Baku", "G. Bahan Kemas", "G. Waste", "Area Cooding", "Loker", "G. Bahan Baku (Dingin)", "G. Barang Jadi Tepung", "Ruang QC", "Area Admin"],
+    Bali: ["Parkir & Halaman", "Staff", "G Besar", "G ECM", "Dapur"],
+    Jakarta: ["Parkir & Halaman", "Staff", "G. Packing", "G Besar", "Dapur", "R. Bahan Kemas"],
+};
+export const JENIS_KERUSAKAN = ["Kerusakan Ringan", "Kerusakan Sedang", "Kerusakan Berat", "Tidak Berfungsi", "Aus / Usang"];
 export const JENIS_PEKERJAAN = ["Perbaikan", "Penggantian komponen", "Pembersihan", "Pengecekan", "Pemesanan material", "Pengecatan"];
-export const STATUS = { pending: { label: "Menunggu", tone: "wait" }, processed: { label: "Diproses", tone: "info" }, completed: { label: "Selesai", tone: "ok" } };
+export const STATUS = { pending: { label: "Menunggu", tone: "wait" }, processed: { label: "Sedang Diproses", tone: "info" }, vendor_not_completed: { label: "Belum Selesai (Vendor)", tone: "info" }, completed: { label: "Selesai", tone: "ok" } };
 export const PLAN_STATUS = { todo: { label: "Belum dikerjakan", tone: "info" }, doing: { label: "Dikerjakan", tone: "wait" }, awaiting: { label: "Menunggu konfirmasi pelapor", tone: "wait" }, done: { label: "Selesai", tone: "ok" } };
 export const TINDAKAN = [
     { value: "sendiri", label: "Dikerjakan tim sendiri", hint: "Dikerjakan petugas internal" },
@@ -37,19 +44,19 @@ const R = (o) => ({
 
 export const twrStore = reactive({
     list: [
-        R({ fasilitas: "AC Ruang Meeting Lt.2", at: ago(0), kategori: "Pendingin ruangan (AC)", plant: "Kantor pusat", area: "Ruang meeting", jenis: "Tidak berfungsi", keterangan: "AC tidak mengeluarkan udara dingin sejak pagi dan terdengar bunyi berdengung.", dest: "GA" }),
-        R({ fasilitas: "Lampu area packing", at: ago(1), kategori: "Listrik", plant: "Plant A", area: "Area produksi", jenis: "Perlu penggantian", keterangan: "Tiga lampu TL mati sehingga area packing gelap.", dest: "PROTECH", reporter: "Pemohon contoh B", division: "Produksi" }),
-        R({ fasilitas: "Keran wastafel kantin", at: ago(2), kategori: "Perpipaan dan air", plant: "Kantor pusat", area: "Kantin", jenis: "Bocor", keterangan: "Keran bocor terus dan lantai licin.", dest: "GA", read: true }),
-        R({ fasilitas: "Atap gudang bahan", at: ago(3), kategori: "Bangunan dan atap", plant: "Gudang", area: "Gudang bahan", jenis: "Bocor", keterangan: "Atap bocor saat hujan, bahan kemasan terkena air.", dest: "PROTECH", reporter: "Pemohon contoh C", division: "Warehouse", read: true,
-            tindakan: "vendor", vendor: "Vendor atap contoh", adminNote: "Menunggu survei vendor.", plans: [plan("Pengecekan", "2026-12-09", "Survei lokasi oleh vendor", "doing"), plan("Perbaikan", "2026-12-14", "Penambalan dan pelapisan ulang", "todo", true)] }),
-        R({ fasilitas: "Pintu toilet lantai 1", at: ago(4), kategori: "Perabot dan interior", plant: "Kantor pusat", area: "Toilet", jenis: "Rusak sedang", keterangan: "Engsel pintu patah, pintu tidak bisa dikunci.", dest: "GA", read: true,
+        R({ fasilitas: "AC Ruang Meeting Lt.2", at: ago(0), kategori: "Fasilitas", plant: "Surabaya SIER", area: "Meeting", jenis: "Tidak Berfungsi", keterangan: "AC tidak mengeluarkan udara dingin sejak pagi dan terdengar bunyi berdengung.", dest: "GA" }),
+        R({ fasilitas: "Lampu area packing", at: ago(1), kategori: "Mesin / Alat", plant: "Surabaya SIER", area: "Packing Primer 1", jenis: "Aus / Usang", keterangan: "Tiga lampu TL mati sehingga area packing gelap.", dest: "PROTECH", reporter: "Pemohon contoh B", division: "Produksi" }),
+        R({ fasilitas: "Keran wastafel kantin", at: ago(2), kategori: "Building", plant: "Surabaya SIER", area: "Dapur (Lt.2)", jenis: "Kerusakan Sedang", keterangan: "Keran bocor terus dan lantai licin.", dest: "GA", read: true }),
+        R({ fasilitas: "Conveyor gudang bahan baku", at: ago(3), kategori: "Mesin / Alat", plant: "Pasuruan", area: "Conveyor 27", jenis: "Kerusakan Berat", keterangan: "Rantai conveyor putus, bahan baku tidak bisa naik ke lantai atas.", dest: "PROTECH", reporter: "Pemohon contoh C", division: "Warehouse", read: true,
+            tindakan: "vendor", vendor: "Vendor conveyor contoh", adminNote: "Menunggu survei vendor.", plans: [plan("Pengecekan", "2026-12-09", "Survei lokasi oleh vendor", "doing"), plan("Perbaikan", "2026-12-14", "Penggantian rantai dan setel ulang", "todo", true)] }),
+        R({ fasilitas: "Pintu ruang HRGA", at: ago(4), kategori: "Building", plant: "Surabaya SIER", area: "HRGA", jenis: "Kerusakan Sedang", keterangan: "Engsel pintu patah, pintu tidak bisa dikunci.", dest: "GA", read: true,
             tindakan: "sendiri", adminNote: "Dikerjakan tim sendiri.", plans: [plan("Penggantian komponen", "2026-12-08", "Ganti engsel dan gerendel", "awaiting", true, "Engsel dan gerendel sudah diganti, pintu bisa dikunci.")] }),
-        R({ fasilitas: "Mesin pengemas sekunder", at: ago(6), kategori: "Mesin dan peralatan", plant: "Plant B", area: "Area produksi", jenis: "Tidak berfungsi", keterangan: "Sensor mesin tidak terbaca sehingga pengemasan berhenti.", dest: "PROTECH", reporter: "Pemohon contoh D", division: "Produksi", read: true,
+        R({ fasilitas: "Mesin pengemas sekunder", at: ago(6), kategori: "Mesin / Alat", plant: "Surabaya SIER", area: "Packing Sekunder", jenis: "Tidak Berfungsi", keterangan: "Sensor mesin tidak terbaca sehingga pengemasan berhenti.", dest: "PROTECH", reporter: "Pemohon contoh D", division: "Produksi", read: true,
             tindakan: "delegasi", delegasi: "Petugas teknik contoh B", plans: [plan("Pengecekan", "2026-12-03", "Cek sensor dan kabel", "done", false, "Kabel sensor longgar."), plan("Perbaikan", "2026-12-05", "Pasang ulang kabel", "done", false, "Sudah normal.")] }),
-        R({ fasilitas: "Kursi ruang tunggu", at: ago(8), kategori: "Perabot dan interior", plant: "Kantor pusat", area: "Lobi dan resepsionis", jenis: "Rusak ringan", keterangan: "Dua kursi goyang karena baut longgar.", dest: "GA", read: true,
+        R({ fasilitas: "Kursi ruang tunggu", at: ago(8), kategori: "Fasilitas", plant: "Surabaya SIER", area: "Tamu", jenis: "Kerusakan Ringan", keterangan: "Dua kursi goyang karena baut longgar.", dest: "GA", read: true,
             tindakan: "sendiri", plans: [plan("Perbaikan", "2026-11-30", "Kencangkan baut", "done", true, "Baut sudah dikencangkan.")] }),
-        R({ fasilitas: "Lampu parkiran belakang", at: ago(9), kategori: "Listrik", plant: "Kantor pusat", area: "Parkiran", jenis: "Perlu penggantian", keterangan: "Lampu sorot mati, area parkir belakang gelap pada malam hari.", dest: "PROTECH", reporter: "Pemohon contoh E", division: "Security", read: true,
-            tindakan: "sendiri", plans: [plan("Penggantian komponen", "2026-11-29", "Ganti lampu sorot", "done", false, "Diganti dengan lampu LED.")] }),
+        R({ fasilitas: "Genset cadangan", at: ago(9), kategori: "Mesin / Alat", plant: "Surabaya SIER", area: "Halaman & Parkir", jenis: "Aus / Usang", keterangan: "Genset tidak menyala saat uji mingguan, starter sudah aus.", dest: "PROTECH", reporter: "Pemohon contoh E", division: "Security", read: true,
+            tindakan: "sendiri", plans: [plan("Penggantian komponen", "2026-11-29", "Ganti starter genset", "done", false, "Diganti dengan starter baru.")] }),
     ],
 });
 

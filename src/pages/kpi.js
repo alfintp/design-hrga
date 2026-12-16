@@ -81,10 +81,6 @@ export const kpiStore = reactive({
 });
 
 export const newComponents = () => [C("", "", 0, "", "%", ""), C("", "", 0, "", "%", "")];
-export function scoreOf(k, tab) {
-    if (tab === "my") return k.status === "approved" ? total(k.leaderComps || k.peerComps || k.komponen) : null;
-    return total(k.leaderComps || k.peerComps || k.komponen);
-}
 export function simpanKpi(tab, f, status) {
     const list = kpiStore[tab];
     const comps = f.komponen.map((c) => ({ ...c }));

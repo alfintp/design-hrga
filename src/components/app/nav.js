@@ -181,9 +181,10 @@ export const NAV = [
     ]),
 ];
 
-// Grup yang halamannya belum dibuat di lab (membuka halaman Placeholder). Sidebar dan pencarian menu menandainya "Segera".
+// Grup yang halamannya belum dibuat di lab. Disembunyikan dari sidebar dan pencarian menu sampai halamannya ada.
+// Untuk menampilkannya lagi, hapus baris splice di bawah. Tanpa halaman, menunya membuka Placeholder.
 const BELUM_ADA = ["Timbangan Digital", "Accurate Online"];
-NAV.filter((g) => BELUM_ADA.includes(g.label)).forEach((g) => g.items.forEach((it) => (it.soon = true)));
+for (let i = NAV.length - 1; i >= 0; i--) if (BELUM_ADA.includes(NAV[i].label)) NAV.splice(i, 1);
 
 export function groupOf(id) {
     let r = null;

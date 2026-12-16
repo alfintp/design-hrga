@@ -1,6 +1,6 @@
 <script setup>
 import { computed, nextTick, ref } from "vue";
-import { CircleAlert, CircleCheck, Eye, EyeOff, Info } from "lucide-vue-next";
+import { CircleCheck, Eye, EyeOff } from "lucide-vue-next";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,39 +13,37 @@ import ThemeSwitch from "@/components/app/ThemeSwitch.vue";
 import { navigate } from "@/shims/router-state.js";
 
 /*
- * Halaman masuk dua bagian: kiri panel merek 4PRO, kanan form (logo Ladang Sehat Indonesia di atas form). Di layar sempit panel merek
- * menjadi pita ringkas di atas form. Watermark berupa gambar "lsi" dan lambang berwarna (tanpa tulisan Ladang Sehat Indonesia), melayang di kanan atas panel kiri dan satu lingkaran
- * dekoratif. Pojok kanan atas ada pilihan tema untuk pengguna (satu ikon, klik untuk memilih Light, Dark, Warm). Tidak ada server: hanya akun contoh yang diterima (ditampilkan di halaman). Kata sandi bisa ditampilkan,
- * galat per kolom dan galat akun dibacakan, fokus pindah ke kolom yang perlu diperbaiki. embedded: dipakai di pratinjau lab
- * (tidak berpindah halaman saat berhasil, memakai tingkat judul h2).
+ * Halaman masuk dua bagian: kiri panel merek 4PRO, kanan form (logo Ladang Sehat Indonesia di atas form). Panel kiri kembali ke susunan awal:
+ * logo 4PRO di atas, empat nilai berawalan P bertumpuk di tengah dengan garis pemisah, dan watermark
+ * lambang "lsi" yang samar di kanan atas. Tulisan lain di panel kiri dihapus. Huruf P memakai merah logo 4PRO (--l4-red).
+ * Di layar sempit panel menjadi pita ringkas di atas form.
+ * Pojok kanan atas ada pilihan tema (satu ikon, Light, Dark, Warm). Tidak ada server: akun apa pun yang diisi diterima, selama
+ * kedua kolom tidak kosong. Kata sandi bisa ditampilkan, galat per kolom dibacakan, fokus pindah ke kolom yang perlu diperbaiki.
+ * Sapaan di bawah judul mengikuti jam, nama perusahaan ada di dasar form. embedded: dipakai di pratinjau lab (tidak berpindah
+ * halaman saat berhasil, memakai tingkat judul h2).
  */
 const props = defineProps({ embedded: { type: Boolean, default: false } });
-const DEMO = { email: "pengguna@contoh.test", password: "contoh123" };
 
 const email = ref("");
 const password = ref("");
 const remember = ref(false);
 const show = ref(false);
 const loading = ref(false);
-const forgot = ref(false);
 const done = ref(false);
-const failed = ref("");
 const emailErr = ref("");
 const passErr = ref("");
 const emailEl = ref(null);
 const passEl = ref(null);
 const heading = computed(() => (props.embedded ? "h2" : "h1"));
 const root = computed(() => (props.embedded ? "div" : "main"));
+// Sapaan mengikuti jam perangkat: pagi 04 sampai 10, siang 11 sampai 14, sore 15 sampai 17, selebihnya malam.
+const salam = computed(() => {
+    const j = new Date().getHours();
+    return j >= 4 && j < 11 ? "pagi" : j >= 11 && j < 15 ? "siang" : j >= 15 && j < 18 ? "sore" : "malam";
+});
 
-function fill() {
-    email.value = DEMO.email;
-    password.value = DEMO.password;
-    failed.value = "";
-    emailErr.value = passErr.value = "";
-}
 async function submit() {
     done.value = false;
-    failed.value = "";
     emailErr.value = email.value.trim() ? "" : "Email atau nama pengguna belum diisi.";
     passErr.value = password.value ? "" : "Kata sandi belum diisi.";
     if (emailErr.value || passErr.value) {
@@ -56,15 +54,8 @@ async function submit() {
     loading.value = true;
     setTimeout(async () => {
         loading.value = false;
-        if (email.value.trim().toLowerCase() === DEMO.email && password.value === DEMO.password) {
-            if (props.embedded) done.value = true;
-            else navigate("/halaman/dash");
-            return;
-        }
-        failed.value = "Email atau kata sandi tidak cocok. Periksa lalu coba lagi.";
-        password.value = "";
-        await nextTick();
-        passEl.value?.$el?.focus?.();
+        if (props.embedded) done.value = true;
+        else navigate("/halaman/dash");
     }, 600);
 }
 </script>
@@ -72,10 +63,8 @@ async function submit() {
 <template>
     <component :is="root" class="ds-login" :class="{ 'ds-login--embedded': embedded }">
         <aside class="ds-login-brand" aria-label="Merek 4PRO">
-            <span class="ds-lb-ring ds-lb-ring--b" aria-hidden="true"></span>
             <Logo4Pro class="ds-lb-logo" />
             <div class="ds-lb-body">
-                <p class="ds-lb-kicker">Cara kerja kami</p>
                 <ul class="ds-lb-vals" aria-label="Nilai 4PRO">
                     <li><b>P</b>rofesional</li>
                     <li><b>P</b>roactive</li>
@@ -84,7 +73,6 @@ async function submit() {
                 </ul>
                 <p class="ds-lb-short">Profesional, Proactive, Productive, Progressive</p>
             </div>
-            <p class="ds-lb-foot">Lab desain: tampilan contoh, tanpa data asli.</p>
         </aside>
 
         <img class="ds-lb-wm" :src="logoWatermark" alt="" aria-hidden="true" decoding="async" />
@@ -96,23 +84,13 @@ async function submit() {
             <form class="ds-login-card" novalidate @submit.prevent="submit">
                 <div>
                     <component :is="heading" :id="embedded ? undefined : 'judul-halaman'" :tabindex="embedded ? undefined : -1" class="ds-login-h">Masuk ke HRGA</component>
-                    <p class="ds-login-s">Gunakan akun kantor Anda.</p>
+                    <p class="ds-login-s">Selamat {{ salam }}. Gunakan akun kantor Anda.</p>
                 </div>
 
-                <Alert v-if="failed" variant="destructive" class="ds-alert" data-status="bad">
-                    <CircleAlert class="h-4 w-4" aria-hidden="true" />
-                    <AlertTitle>Tidak bisa masuk</AlertTitle>
-                    <AlertDescription>{{ failed }}</AlertDescription>
-                </Alert>
                 <Alert v-if="done" class="ds-alert" variant="success" data-status="ok" role="status">
-                    <CircleCheck class="h-4 w-4" aria-hidden="true" />
+                    <CircleCheck class="w-4 h-4" aria-hidden="true" />
                     <AlertTitle>Berhasil masuk (contoh)</AlertTitle>
                     <AlertDescription>Di aplikasi, halaman berpindah ke Dashboard. Pratinjau ini tidak berpindah halaman.</AlertDescription>
-                </Alert>
-                <Alert v-if="forgot" class="ds-alert" data-status="wait" role="status">
-                    <Info class="h-4 w-4" aria-hidden="true" />
-                    <AlertTitle>Lupa kata sandi</AlertTitle>
-                    <AlertDescription>Hubungi admin HRGA untuk mengatur ulang kata sandi. Kata sandi tidak bisa diatur ulang dari halaman ini.</AlertDescription>
                 </Alert>
 
                 <div class="flex flex-col gap-1.5">
@@ -133,21 +111,15 @@ async function submit() {
                 </div>
 
                 <div class="ds-login-row">
-                    <label class="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+                    <label class="flex items-center gap-3 text-sm cursor-pointer min-h-11">
                         <Checkbox id="lg-ingat" :checked="remember" @update:checked="remember = $event" />
                         <span>Ingat saya di perangkat ini</span>
                     </label>
-                    <button type="button" class="ds-login-link" :aria-expanded="forgot" @click="forgot = !forgot">Lupa kata sandi?</button>
                 </div>
 
                 <Button type="submit" variant="default" class="w-full" :disabled="loading">{{ loading ? "Memproses..." : "Masuk" }}</Button>
-
-                <div class="ds-login-demo">
-                    <p class="text-sm"><strong>Akun contoh untuk mencoba</strong></p>
-                    <p class="text-sm text-muted-foreground">Email <span class="ds-login-code">{{ DEMO.email }}</span>, kata sandi <span class="ds-login-code">{{ DEMO.password }}</span>. Akun lain ditolak supaya tampilan galat bisa dicoba.</p>
-                    <Button type="button" variant="outline" size="sm" @click="fill">Isi otomatis</Button>
-                </div>
             </form>
+            <p class="ds-login-co">PT Ladang Sehat Indonesia</p>
             </div>
         </div>
     </component>

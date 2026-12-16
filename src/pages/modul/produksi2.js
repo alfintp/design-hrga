@@ -1,51 +1,51 @@
 /*
- * Produksi SBY dan PSN, halaman tambahan. Checksheet Produksi (Production/ProductionCheck.vue di aplikasi asli) dan Production
- * Approvals (Production/ProductionApprovals.vue) memakai satu data per lokasi: operator mengisi dan submit checksheet, supervisor
- * menyetujui, menolak, atau meminta revisi. Kolom mengikuti halaman asli. Data contoh.
+ * Produksi SBY dan PSN: Production Approvals (Production/ProductionApprovals.vue di aplikasi asli). Supervisor menyetujui, menolak,
+ * atau meminta revisi checksheet yang disubmit operator. Barisnya diambil dari riwayat di produksi-check.js, jadi checksheet yang
+ * disubmit lewat halaman isian langsung muncul di sini. Rincian parameter di dialog adalah data contoh.
  */
-import { Download } from "lucide-vue-next";
-import { R, ago, dayOf, dt, eq, opt, pad } from "./util.js";
+import { CLEAN_ITEMS, PARAMS, STATUS, history } from "../produksi-check.js";
+import { dayOf, dt, eq, opt } from "./util.js";
 
-const FORMS = { SBY: ["Checksheet Cetak Cookies", "Checksheet Oven", "Checksheet Mixing Cookies", "Cleaning Harian Area Oven", "Packing Cookies", "Form Waste Produksi"], PSN: ["Checksheet Cetak Mie", "Checksheet Pengeringan", "Checksheet Mixing Pasta", "Cleaning Harian Area Packing", "Packing Tepung Mocaf", "Form Waste Produksi"] };
-const OPR = ["Operator contoh A", "Operator contoh B", "Operator contoh C", "Operator contoh D"];
-const CS = { draft: { label: "Draft", tone: "info" }, submitted: { label: "Submitted", tone: "wait" }, revision: { label: "Revisi diminta", tone: "info" }, approved: { label: "Approved", tone: "ok" }, rejected: { label: "Ditolak", tone: "bad" } };
-const ck = (loc, i, status, o = {}) => ({ id: loc + "c" + i, no: i, form: FORMS[loc][i % 6], tgl: ago(i % 7), shift: (i % 3) + 1, by: OPR[i % 4], status, sub: status === "draft" ? null : ago(i % 7, 16), appr: status === "approved" ? ago(i % 7, 18) : null, diproses: o.diproses || "", at: o.at || null, note: o.note || "", minta: o.minta || "" });
-const mk = (loc) => R([ck(loc, 1, "submitted"), ck(loc, 2, "submitted"), ck(loc, 3, "submitted"), ck(loc, 4, "submitted"), ck(loc, 5, "draft"), ck(loc, 6, "approved", { diproses: "Supervisor contoh", at: ago(2) }), ck(loc, 7, "approved", { diproses: "Supervisor contoh", at: ago(3) }), ck(loc, 8, "revision", { note: "Lengkapi jam mulai dan selesai.", minta: "Supervisor contoh" }), ck(loc, 9, "rejected", { note: "Data suhu tidak sesuai standar.", diproses: "Supervisor contoh", at: ago(5) }), ck(loc, 10, "approved", { diproses: "Supervisor contoh", at: ago(5) })]);
-const stores = { SBY: mk("SBY"), PSN: mk("PSN") };
 const LN = (loc) => (loc === "SBY" ? "Produksi SBY" : "Produksi PSN");
+const WHO = "Supervisor contoh";
 
-export const checksheet = (loc) => ({
-    crumb: LN(loc) + " / Checksheet Produksi", title: "Checksheet Produksi " + (loc === "SBY" ? "Surabaya" : "Pasuruan"), description: "Isi checksheet produksi per form, submit untuk disetujui supervisor, dan pantau riwayat datanya.", unit: "checksheet", rowLabel: (c) => c.form + " " + dayOf(c.tgl),
-    rows: stores[loc], minWidth: 980,
-    headActions: [{ label: "Unduh Laporan (ZIP)", icon: Download, run: () => ({ title: "Unduhan disimulasikan", desc: "Berkas ZIP tidak dibuat di lab." }) }],
-    stats: (r) => [{ label: "Draft", value: r.filter((c) => c.status === "draft").length }, { label: "Submitted", value: r.filter((c) => c.status === "submitted").length, tone: "wait" }, { label: "Approved", value: r.filter((c) => c.status === "approved").length, tone: "ok" }, { label: "Perlu revisi", value: r.filter((c) => c.status === "revision").length }],
-    tabs: [{ value: "form", label: "Form Checksheet", match: (c) => c.status === "draft" || c.status === "revision" }, { value: "riwayat", label: "Riwayat Data", match: () => true }], tabsLabel: "Tampilan checksheet",
-    search: { label: "Cari form atau pembuat", placeholder: "Contoh: oven", text: (c) => c.form + " " + c.by },
-    filters: [{ key: "st", label: "Status", empty: "Semua status", options: Object.entries(CS).map(([value, v]) => ({ value, label: v.label })), test: eq("status") }, { key: "form", label: "Jenis form", empty: "Semua form", options: opt(FORMS[loc]), test: eq("form") }],
-    cols: [{ label: "No", num: true, cell: (c) => c.no }, { label: "Tanggal", nowrap: true, cell: (c) => dayOf(c.tgl) }, { label: "Jenis Form", cell: (c) => c.form, link: true, bold: true }, { label: "Shift", cell: (c) => c.shift }, { label: "Dibuat Oleh", cell: (c) => c.by }, { label: "Status", badge: (c) => CS[c.status] }, { label: "Submitted", nowrap: true, cell: (c) => (c.sub ? dt(c.sub) : "-") }, { label: "Approved", nowrap: true, cell: (c) => (c.appr ? dt(c.appr) : "-") }],
-    detail: {
-        title: (c) => c.form, meta: (c) => `${dayOf(c.tgl)} / Shift ${c.shift} / ${c.by}`, badges: (c) => [CS[c.status]],
-        sections: [{ kind: "dl", items: (c) => [["Jenis form", c.form], ["Tanggal", dayOf(c.tgl)], ["Shift", c.shift], ["Dibuat oleh", c.by], ["Submitted", c.sub ? dt(c.sub) : "Belum"], ["Approved", c.appr ? dt(c.appr) : "Belum"]] }, { kind: "note", tone: "wait", text: (c) => `Catatan revisi dari ${c.minta}: ${c.note}`, show: (c) => c.status === "revision" }, { kind: "note", tone: "wait", text: (c) => "Ditolak: " + c.note, show: (c) => c.status === "rejected" }],
-        actions: (c) => [["draft", "revision"].includes(c.status) && { key: "submit", label: c.status === "draft" ? "Submit checksheet" : "Submit ulang", title: "Submit " + c.form + "?", desc: "Checksheet dikirim ke supervisor dan tidak bisa diubah selama diproses.", note: "none", confirm: "Ya, submit", run: (x) => { x.status = "submitted"; x.sub = new Date(); return { title: x.form + " disubmit", desc: "Menunggu supervisor." }; } }, c.status === "draft" && { key: "hapus", label: "Hapus", variant: "destructive", title: "Hapus draft?", desc: "Draft tidak bisa dikembalikan.", note: "none", confirm: "Hapus", kind: "wait", run: (x) => { stores[loc].splice(stores[loc].indexOf(x), 1); return { title: "Draft dihapus", desc: x.form }; } }],
-    },
-    create: { button: "Isi form checksheet", title: "Isi form checksheet", submit: "Simpan sebagai draft", fields: [{ k: "form", label: "Jenis form", type: "select", options: FORMS[loc], req: true }, { k: "tgl", label: "Tanggal", type: "date", req: true }, { k: "shift", label: "Shift", type: "select", options: ["1", "2", "3"], req: true }], make: (v) => ({ ...ck(loc, stores[loc].length + 1, "draft"), form: v.form, tgl: new Date(v.tgl + "T08:00:00"), shift: Number(v.shift), by: "Pemohon contoh A" }), toast: (r) => ({ title: "Draft " + r.form + " dibuat", desc: "Lengkapi isi form lalu submit." }) },
-});
 const cols = {
-    pending: [{ label: "Tanggal", nowrap: true, cell: (c) => dayOf(c.tgl) }, { label: "Shift", cell: (c) => c.shift }, { label: "Diinput Oleh", cell: (c) => c.by }, { label: "Form Type", cell: (c) => c.form, link: true, bold: true }, { label: "Submitted", nowrap: true, cell: (c) => dt(c.sub) }],
+    pending: [{ label: "Tanggal", nowrap: true, cell: (c) => dayOf(c.tgl), sub: (c) => c.tgl.toLocaleDateString("id-ID", { weekday: "long" }) }, { label: "Shift", cell: (c) => c.shift }, { label: "Diinput Oleh", cell: (c) => c.by, sub: () => "Staff" }, { label: "Form Type", cell: (c) => c.form, link: true, bold: true }, { label: "Submitted", nowrap: true, cell: (c) => (c.sub ? dayOf(c.sub) : "-"), sub: (c) => (c.sub ? c.sub.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) : "") }],
     rev: [{ label: "Tanggal", nowrap: true, cell: (c) => dayOf(c.tgl) }, { label: "Operator", cell: (c) => c.by }, { label: "Form", cell: (c) => c.form, link: true, bold: true }, { label: "Catatan Revisi", cell: (c) => c.note }, { label: "Diminta Oleh", cell: (c) => c.minta }],
-    hist: [{ label: "Tanggal", nowrap: true, cell: (c) => dayOf(c.tgl) }, { label: "Operator", cell: (c) => c.by }, { label: "Form", cell: (c) => c.form, link: true, bold: true }, { label: "Status", badge: (c) => CS[c.status] }, { label: "Diproses Oleh", cell: (c) => c.diproses || "-" }, { label: "Tanggal Proses", nowrap: true, cell: (c) => (c.at ? dayOf(c.at) : "-") }],
+    oprev: [{ label: "Tanggal", nowrap: true, cell: (c) => dayOf(c.tgl) }, { label: "Shift", cell: (c) => c.shift }, { label: "Operator", cell: (c) => c.by }, { label: "Form", cell: (c) => c.form, link: true, bold: true }, { label: "Catatan Revisi", cell: (c) => c.note || "-" }, { label: "Submitted", nowrap: true, cell: (c) => (c.sub ? dayOf(c.sub) : "-"), sub: (c) => (c.sub ? c.sub.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) : "") }],
+    hist: [{ label: "Tanggal", nowrap: true, cell: (c) => dayOf(c.tgl) }, { label: "Operator", cell: (c) => c.by }, { label: "Form", cell: (c) => c.form, link: true, bold: true }, { label: "Status", badge: (c) => STATUS[c.status] }, { label: "Diproses Oleh", cell: (c) => c.diproses || "-" }, { label: "Tanggal Proses", nowrap: true, cell: (c) => (c.at ? dayOf(c.at) : "-") }],
 };
+
+// Satu tabel rincian per bentuk isian, sama dengan bentuk di halaman isian checksheet.
+const rincian = (kind, title, head, rows, minWidth = 520) => ({ kind: "table", title, head, minWidth, rows, show: (c) => (c.kind || "data") === kind });
+const detailTables = [
+    rincian("material", "Data material", ["Kode", "Bahan", "Kode batch internal", "Expired date"], () => [["K-01", "Bahan contoh 1", "IB-001", "31 Mei 2027"], ["K-02", "Bahan contoh 2", "IB-002", "30 Jun 2027"]]),
+    rincian("proses", "Parameter proses", ["Parameter", "Hasil", "Keterangan"], () => PARAMS.map((p, i) => [p, ["178", "12", "45", "Baik", "11,5"][i], "-"]), 480),
+    rincian("cleaning", "Checklist cleaning", ["Butir", "Hasil"], () => CLEAN_ITEMS.harian.map((t) => [t, "Sesuai"]), 480),
+    rincian("data", "Data per jam", ["Jam", "Jumlah (kg)", "Keterangan"], () => [["08:00", "120", "-"], ["09:00", "118", "-"], ["10:00", "122", "-"]], 480),
+];
+
 export const prodApproval = (loc) => ({
-    crumb: LN(loc) + " / Production Approvals", title: "Production Approvals " + (loc === "SBY" ? "Surabaya" : "Pasuruan"), description: "Setujui, tolak, atau minta revisi checksheet produksi yang disubmit operator.", unit: "checksheet", rowLabel: (c) => c.form + " " + dayOf(c.tgl),
-    rows: stores[loc], minWidth: 940,
-    stats: (r) => [{ label: "Menunggu approval", value: r.filter((c) => c.status === "submitted").length, tone: "wait" }, { label: "Diminta revisi", value: r.filter((c) => c.status === "revision").length }, { label: "Sudah diproses", value: r.filter((c) => ["approved", "rejected"].includes(c.status)).length, tone: "ok" }],
-    tabs: [{ value: "p", label: "Menunggu approval", match: (c) => c.status === "submitted", cols: cols.pending }, { value: "r", label: "Revisi", match: (c) => c.status === "revision", cols: cols.rev }, { value: "h", label: "Riwayat", match: (c) => ["approved", "rejected"].includes(c.status), cols: cols.hist }], tabsLabel: "Status checksheet",
-    search: { label: "Cari form atau operator", placeholder: "Contoh: oven", text: (c) => c.form + " " + c.by },
-    filters: [{ key: "form", label: "Jenis form", empty: "Semua form", options: opt(FORMS[loc]), test: eq("form") }],
-    cols: cols.pending, rowPrimary: (c) => c.status === "submitted", rowVerb: (c) => (c.status === "submitted" ? "Tinjau" : "Lihat"),
+    crumb: LN(loc) + " / Production Approvals", title: "Production Approvals", description: "Setujui, tolak, atau minta revisi checksheet produksi yang disubmit operator.", unit: "checksheet", rowLabel: (c) => c.form + " " + dayOf(c.tgl),
+    rows: history[loc], minWidth: 940,
+    stats: (r) => [{ label: "Pending Approval", value: r.filter((c) => c.status === "submitted").length, tone: "wait" }, { label: "Approved (Bulan Ini)", value: r.filter((c) => c.status === "approved").length, tone: "ok" }, { label: "Rejected (Bulan Ini)", value: r.filter((c) => c.status === "rejected").length, tone: "bad" }, { label: "Revisi (Bulan Ini)", value: r.filter((c) => c.status === "revision").length }],
+    tabs: [{ value: "p", label: "Pending Approval", match: (c) => c.status === "submitted", cols: cols.pending }, { value: "r", label: "Revisi Report", match: (c) => c.status === "revision", cols: cols.rev }, { value: "o", label: "Revisi Operator", match: (c) => c.status === "oprev", cols: cols.oprev }, { value: "a", label: "Approve", match: (c) => c.status === "approved", cols: cols.hist }, { value: "h", label: "Riwayat Laporan", match: (c) => ["approved", "rejected"].includes(c.status), cols: cols.hist }], tabsLabel: "Status checksheet",
+    search: { label: "Cari nama, tanggal", placeholder: "Cari nama, tanggal...", text: (c) => c.form + " " + c.by + " " + dayOf(c.tgl) },
+    filters: [{ key: "form", label: "Form Type", empty: "Semua", chips: true, options: opt([...new Set(history[loc].map((c) => c.form))].sort()), test: eq("form") }],
+    cols: cols.pending, rowPrimary: (c) => c.status === "submitted" || c.status === "oprev", rowVerb: (c) => (c.status === "submitted" || c.status === "oprev" ? "Tinjau" : "Lihat"),
+    // aturan batas waktu approval, teksnya sama dengan Production/ProductionSummaryService::getApprovalRules di aplikasi asli
+    rules: { tab: "p", title: "Informasi Batas Waktu Approval", items: [
+        { k: "Shift 1", v: "Senin - Jumat: Maksimal keesokan harinya pukul 17:00 WIB. Sabtu & Minggu: Maksimal Senin pukul 17:00 WIB." },
+        { k: "Shift 2 & 3", v: "Senin - Jumat: Maksimal keesokan harinya pukul 15:00 WIB. Sabtu: Maksimal Selasa pukul 15:00 WIB. Minggu: Maksimal Senin pukul 15:00 WIB." },
+        { k: "Laporan Harian / Tanpa Shift", v: "Maksimal keesokan harinya pukul 15:00 WIB (Jam 3 Sore)." },
+        { k: "Pengecualian Libur", v: "Jika batas waktu approval jatuh pada hari Libur Nasional atau hari Minggu, maka batas waktu otomatis diperpanjang ke hari kerja berikutnya pada jam yang sama." },
+    ] },
+    // Approve massal: form bulanan tidak bisa, aslinya harus diapprove per bulan dari dalam form
+    bulk: { tab: "p", noun: "checksheet", can: (c) => c.status === "submitted" && !/bulanan/i.test(c.form), action: { key: "bulkok", label: "Approve", title: "Bulk Approve", desc: "Checksheet yang dipilih dinyatakan disetujui.", confirm: "Ya, Approve Semua", run: (list) => { list.forEach((x) => { x.status = "approved"; x.appr = new Date(); x.diproses = WHO; x.at = new Date(); }); return { title: "Checksheet disetujui", desc: list.length + " checksheet disetujui sekaligus." }; } } },
     detail: {
-        title: (c) => c.form, meta: (c) => `${dayOf(c.tgl)} / Shift ${c.shift} / ${c.by}`, badges: (c) => [CS[c.status]],
-        sections: [{ kind: "dl", items: (c) => [["Form", c.form], ["Diinput oleh", c.by], ["Tanggal", dayOf(c.tgl)], ["Shift", c.shift], ["Submitted", c.sub ? dt(c.sub) : "-"]] }, { kind: "table", title: "Parameter pemeriksaan", head: ["Parameter", "Hasil", "Standar", "Keterangan"], minWidth: 520, rows: () => [["Suhu mesin", "178 C", "175 - 185 C", "Sesuai"], ["Waktu proses", "12 menit", "12 menit", "Sesuai"], ["Kebersihan area", "Baik", "Bersih", "Sesuai"]] }, { kind: "note", tone: "wait", text: (c) => c.note, show: (c) => !!c.note }],
-        actions: (c) => c.status !== "submitted" ? [] : [{ key: "rev", label: "Request revisi", variant: "outline", title: "Minta revisi checksheet?", desc: "Checksheet kembali ke operator.", note: "required", noteLabel: "Catatan revisi", confirm: "Minta revisi", kind: "wait", run: (x, n) => { x.status = "revision"; x.note = n; x.minta = "Pemohon contoh A"; return { title: "Revisi diminta", desc: n }; } }, { key: "rej", label: "Reject", variant: "destructive", title: "Reject checksheet?", desc: "Checksheet ditolak.", note: "required", noteLabel: "Alasan reject", confirm: "Reject", kind: "bad", run: (x, n) => { x.status = "rejected"; x.note = n; x.diproses = "Pemohon contoh A"; x.at = new Date(); return { title: "Checksheet ditolak", desc: n }; } }, { key: "ok", label: "Approve", title: "Approve checksheet?", desc: "Checksheet dinyatakan disetujui.", note: "optional", confirm: "Approve", run: (x) => { x.status = "approved"; x.appr = new Date(); x.diproses = "Pemohon contoh A"; x.at = new Date(); return { title: "Checksheet disetujui", desc: x.form }; } }],
+        page: true,
+        title: (c) => c.form, meta: (c) => `${dayOf(c.tgl)} / Shift ${c.shift} / ${c.by}`, badges: (c) => [STATUS[c.status]],
+        sections: [{ kind: "dl", items: (c) => [["Form", c.form], ["Diinput oleh", c.by], ["Tanggal", dayOf(c.tgl)], ["Shift", c.shift], ["Submitted", c.sub ? dt(c.sub) : "-"]] }, ...detailTables, { kind: "note", tone: "wait", text: (c) => c.note, show: (c) => !!c.note }],
+        actions: (c) => !["submitted", "oprev"].includes(c.status) ? [] : [c.status === "submitted" && { key: "rev", label: "Request revisi", variant: "outline", title: "Minta revisi checksheet?", desc: "Checksheet kembali ke operator.", note: "required", noteLabel: "Catatan revisi", confirm: "Minta revisi", kind: "wait", run: (x, n) => { x.status = "revision"; x.note = n; x.minta = WHO; x.mintaAt = new Date(); return { title: "Revisi diminta", desc: n }; } }, { key: "rej", label: "Reject", variant: "destructive", title: "Reject checksheet?", desc: "Checksheet ditolak.", note: "required", noteLabel: "Alasan reject", confirm: "Reject", kind: "bad", run: (x, n) => { x.status = "rejected"; x.note = n; x.diproses = WHO; x.at = new Date(); return { title: "Checksheet ditolak", desc: n }; } }, { key: "ok", label: "Approve", title: "Approve checksheet?", desc: "Checksheet dinyatakan disetujui.", note: "optional", confirm: "Approve", run: (x) => { x.status = "approved"; x.appr = new Date(); x.diproses = WHO; x.at = new Date(); return { title: "Checksheet disetujui", desc: x.form }; } }],
     },
 });

@@ -3,7 +3,6 @@ import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { PanelLeft, PanelRight, SlidersHorizontal, X } from "lucide-vue-next";
 import { hrefFor } from "@/shims/router-state.js";
 import { resetComponents, resetTheme } from "@/design/theme.js";
-import { dataState } from "@/components/app/useDataState.js";
 import { COMPONENTS } from "./registry.js";
 import LabPicker from "./LabPicker.vue";
 import ThemePicker from "./ThemePicker.vue";
@@ -14,7 +13,6 @@ import UjiDialogToast from "./UjiDialogToast.vue";
  * pada halaman utuh. Tidak memblokir halaman (bukan modal): Escape menutup dan fokus kembali ke tombol. Netral (warna tetap).
  * Bagian Dialog dan Toast punya tombol uji (UjiDialogToast) untuk memunculkan dialog dan toast langsung dari panel.
  */
-const STATES = [{ k: "ready", n: "Normal" }, { k: "loading", n: "Memuat" }, { k: "error", n: "Gagal" }];
 const open = ref(false);
 const btn = ref(null);
 const head = ref(null);
@@ -81,12 +79,6 @@ onBeforeUnmount(() => {
             <UjiDialogToast v-if="s.id === 'dialog'" mode="dialog" @buka="toggle(false)" />
             <UjiDialogToast v-else-if="s.id === 'toast'" mode="toast" />
         </details>
-        <section class="od-sec" aria-label="Uji state data">
-            <p class="od-st">Uji state data (halaman berdaftar)</p>
-            <div class="od-seg" role="group" aria-label="Kondisi data">
-                <button v-for="s in STATES" :key="s.k" type="button" class="od-btn" :aria-pressed="dataState.v === s.k" @click="dataState.v = s.k">{{ s.n }}</button>
-            </div>
-        </section>
         <div class="od-reset">
             <button type="button" class="od-btn" @click="resetComponents">Setel ulang komponen</button>
             <button type="button" class="od-btn" @click="resetTheme">Setel ulang semua</button>
@@ -131,6 +123,5 @@ onBeforeUnmount(() => {
 .od-reset { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid #cfd3d9; }
 .od-btn { min-height: 44px; padding: 0 14px; border: 1px solid #1b1f24; background: #fff; color: #1b1f24; border-radius: 6px; font-weight: 500; cursor: pointer; }
 .od-btn:hover { background: #e4e7eb; }
-.od-seg { display: flex; flex-wrap: wrap; gap: 6px; }
 .od-btn[aria-pressed="true"] { background: #1b1f24; color: #fff; }
 </style>

@@ -116,7 +116,7 @@ const groups = computed(() =>
         </nav>
         <div class="ds-sb-4pro">
             <Logo4Pro />
-            <p class="ds-sb-4t">Profesional, Proactive<br />Productive, Progressive</p>
+            <p class="ds-sb-4t"><span>Profesional, Proactive</span><span>Productive, Progressive</span></p>
         </div>
     </aside>
 </template>

@@ -25,7 +25,7 @@ const dari = ref("2026-11-01");
 const sampai = ref("2026-12-07");
 const applied = ref({ plant: fixed.value, dari: dari.value, sampai: sampai.value });
 const plantOpts = [{ value: "SBY", label: "Surabaya (SBY)" }, { value: "PSN", label: "Pasuruan (PSN)" }];
-const SKU = [["Cookies cokelat 500 gram", "Cookies", "SBY", 18400, 17920], ["Cookies keju 250 gram", "Cookies", "SBY", 14200, 12880], ["Cookies matcha 250 gram", "Cookies", "SBY", 9800, 9760], ["Rice crunch 100 gram", "Lainnya", "SBY", 7600, 6910], ["Mie kering 200 gram", "Mie", "PSN", 21600, 20840], ["Mie kuah instan", "Mie", "PSN", 12400, 10980], ["Pasta spaghetti 500 gram", "Pasta", "PSN", 11200, 10360], ["Tepung mocaf 1 kg", "Tepung", "PSN", 13800, 13590]];
+const SKU = [["Cookies cokelat 500 gram", "Cookies", "SBY", 18400, 17920], ["Cookies keju 250 gram", "Cookies", "SBY", 14200, 12880], ["Cookies matcha 250 gram", "Cookies", "SBY", 9800, 9760], ["Rice crunch 100 gram", "Premix", "SBY", 7600, 6910], ["Mie kering 200 gram", "Noodle", "PSN", 21600, 20840], ["Mie kuah instan", "Noodle", "PSN", 12400, 10980], ["Pasta spaghetti 500 gram", "Pasta", "PSN", 11200, 10360], ["Tepung mocaf 1 kg", "Cassava Flour", "PSN", 13800, 13590]];
 const f = computed(() => 1 + 0 * applied.value.dari.length);
 const rows = computed(() => SKU.filter((s) => !applied.value.plant || s[2] === applied.value.plant).map(([nama, kat, pl, t, a]) => ({ nama, kat, pl, target: t, aktual: a })));
 const sum = (arr, k) => arr.reduce((s, r) => s + r[k], 0);
@@ -44,15 +44,15 @@ const crumb = computed(() => (fixed.value === "SBY" ? "Produksi SBY" : fixed.val
 
 <template>
     <div class="flex flex-col" :style="{ gap: 'calc(var(--gap) + 4px)' }">
-        <PageHeader :crumb="crumb" title="Actual vs Target" description="Pencapaian produksi terhadap target PPIC per minggu, kategori, dan SKU. Semua data di halaman ini adalah data contoh." />
+        <PageHeader :crumb="crumb" title="Dashboard Produksi: Actual vs Target" description="Perbandingan target produksi (PPIC) dengan aktual (Produktivitas & Efisiensi), per minggu, kategori, dan SKU. Semua data di halaman ini adalah data contoh." />
         <section class="ds-card erp-f" aria-label="Filter">
             <div class="erp-f-r">
-                <div v-if="!fixed" class="tk-fld"><Label for="av-p">Plant</Label><AppSelect id="av-p" v-model="plant" :options="plantOpts" empty-label="Semua plant" /></div>
-                <div class="tk-fld"><Label for="av-d">Dari tanggal</Label><AppDateInput id="av-d" v-model="dari" /></div>
-                <div class="tk-fld"><Label for="av-s">Sampai tanggal</Label><AppDateInput id="av-s" v-model="sampai" /></div>
+                <div v-if="!fixed" class="tk-fld"><Label for="av-p">Plant</Label><AppSelect id="av-p" v-model="plant" :options="plantOpts" empty-label="Semua Plant" /></div>
+                <div class="tk-fld"><Label for="av-d">Dari Tanggal</Label><AppDateInput id="av-d" v-model="dari" /></div>
+                <div class="tk-fld"><Label for="av-s">Sampai Tanggal</Label><AppDateInput id="av-s" v-model="sampai" /></div>
                 <Button type="button" variant="default" @click="terapkan">Terapkan</Button>
             </div>
-            <p class="tk-sub" role="status">{{ applied.plant ? plantOpts.find((o) => o.value === applied.plant).label : "Semua plant" }} / {{ applied.dari }} sampai {{ applied.sampai }}</p>
+            <p class="tk-sub" role="status">{{ applied.plant ? plantOpts.find((o) => o.value === applied.plant).label : "Semua Plant" }} / {{ applied.dari }} sampai {{ applied.sampai }}</p>
         </section>
         <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Ringkasan">
             <StatCard label="Total target (pcs)" :value="fmt(total.target)" />

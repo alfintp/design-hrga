@@ -61,7 +61,7 @@ const salin = () => toast.push({ kind: "info", title: "Jadwal bulan lalu disalin
                 <Button type="button" variant="default" @click="buka()"><CalendarPlus aria-hidden="true" />Tambah jadwal shift</Button>
             </template>
         </PageHeader>
-        <div class="da-cal-h">
+        <div class="da-cal-h ss-cal">
             <Button type="button" variant="outline" @click="ke(-1)"><ChevronLeft aria-hidden="true" />Bulan sebelumnya</Button>
             <p class="da-cal-m" aria-live="polite">{{ label }}</p>
             <Button type="button" variant="outline" @click="ke(1)">Bulan berikutnya<ChevronRight aria-hidden="true" /></Button>

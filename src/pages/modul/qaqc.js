@@ -7,8 +7,8 @@
 import { R, ago, dayOf, dt, eq, nextNo, opt, pad, steps } from "./util.js";
 
 /* ===== Approval Head Dept QAQC ===== */
-export const FORMS = ["Incoming Raw Material", "Analisa WIP Pasta", "Analisa WIP Mie", "Delivery Check", "Kadar Air", "Verifikasi Oven", "Incoming Packaging", "Organoleptik Releasing"];
-const PARAM = {
+export const FORMS = ["Incoming Raw Material", "Analisa WIP Pasta", "Analisa WIP Mie", "Delivery Check", "Kadar Air", "Verifikasi Oven", "Incoming Packaging", "Organoleptik Releasing", "Pemeriksaan Umum"];
+export const PARAM = {
     "Incoming Raw Material": [["Warna", "Putih kekuningan"], ["Aroma", "Khas, tidak apek"], ["Kadar air", "Maks. 13%"], ["Benda asing", "Tidak ada"]],
     "Analisa WIP Pasta": [["MC (%)", "30 - 34"], ["Elastisitas", "Min. 60"], ["Kering Not OK", "Maks. 2"], ["Rebus Not OK", "Maks. 2"]],
     "Analisa WIP Mie": [["MC (%)", "28 - 32"], ["Elastisitas", "Min. 55"], ["Warna", "Kuning merata"], ["Dimensi", "1,0 mm"]],
@@ -17,6 +17,7 @@ const PARAM = {
     "Verifikasi Oven": [["Suhu zona 1", "170 C"], ["Suhu zona 2", "180 C"], ["Waktu panggang", "12 menit"], ["Warna produk", "Cokelat keemasan"]],
     "Incoming Packaging": [["Dimensi", "Sesuai spesifikasi"], ["Cetakan", "Jelas dan tidak bergeser"], ["Segel", "Rapat"], ["Kebersihan", "Bersih"]],
     "Organoleptik Releasing": [["Bentuk", "Utuh"], ["Warna", "Sesuai standar"], ["Aroma", "Khas"], ["Rasa", "Sesuai standar"]],
+    "Pemeriksaan Umum": [["Kondisi area", "Bersih dan rapi"], ["Kondisi alat", "Berfungsi baik"], ["Kesesuaian SOP", "Sesuai prosedur"], ["Kelengkapan dokumen", "Lengkap"]],
 };
 const HASIL = { ok: ["Sesuai", "Sesuai", "Sesuai", "Sesuai"], bad: ["Sesuai", "Tidak sesuai", "Sesuai", "Sesuai"] };
 export const ap = (i, form, operator, ringkas, status, notOk, o = {}) => ({ plant: i % 2 ? "SBY" : "PSN", id: "q" + i, no: "QA-" + pad(i), form, operator, ringkas, status, notOk, at: ago(i % 14), tier1: "Admin QAQC contoh", note: o.note || "", decided: o.decided || null, shift: "Shift " + ((i % 3) + 1) });
@@ -27,7 +28,7 @@ export const apRows = R([
     ap(33, "Incoming Raw Material", "Operator contoh C", "Supplier contoh Gula Manis, gula pasir", "approved", 0, { decided: ago(2), note: "Sesuai standar." }), ap(32, "Delivery Check", "Operator contoh E", "Driver contoh, L 5678 AB", "approved", 0, { decided: ago(3) }), ap(31, "Kadar Air", "Analis contoh D", "Tepung mocaf batch 4410", "rejected", 1, { decided: ago(4), note: "Ulangi pengujian, kadar air di atas batas." }),
 ]);
 export const QST = { tier1: { label: "Menunggu Admin QAQC", tone: "wait" }, pending: { label: "Menunggu", tone: "wait" }, approved: { label: "Disetujui", tone: "ok" }, rejected: { label: "Ditolak", tone: "bad" } };
-export const params = (r) => PARAM[r.form].map(([p, std], k) => [k + 1, p, std, r.notOk > k ? "Tidak sesuai" : "Sesuai", r.notOk > k ? "Not OK" : "OK"]);
+export const params = (r) => PARAM[r.form].map(([p, std], k) => { const bad = r.hasil ? r.hasil[k] === "tidak" : r.notOk > k; return [k + 1, p, std, bad ? "Tidak sesuai" : "Sesuai", bad ? "Not OK" : "OK"]; });
 export const qhd = {
     crumb: "QAQC / Approval Head Dept QAQC", title: "Approval Head Dept QAQC", description: "Tinjau hasil pemeriksaan semua jenis form QAQC yang sudah disetujui tier pertama, lalu putuskan.", unit: "form", rowLabel: (r) => r.form + " " + r.no,
     rows: apRows, minWidth: 940,
@@ -57,47 +58,61 @@ export const qhd = {
 };
 
 /* ===== Disposisi QAQC ===== */
-export const DS = { draft: { label: "Draft", tone: "info" }, admin: { label: "Menunggu Admin QC", tone: "wait" }, head: { label: "Menunggu Head Dept QC", tone: "wait" }, done: { label: "Disetujui", tone: "ok" }, revise: { label: "Perlu revisi", tone: "bad" } };
-const DISP = ["Release", "Hold", "Return ke supplier", "Rework", "Scrap"];
-const dp = (i, barang, batch, suplier, disposisi, status, o = {}) => ({ id: "d" + i, no: "DSP-2026-" + pad(i, 3), barang, batch, suplier, disposisi, status, jumlah: o.jumlah || "120 kg", isu: o.isu || "Hasil pemeriksaan incoming tidak sesuai spesifikasi pada beberapa parameter.", lokasi: o.lokasi || "Gudang bahan baku", simpang: "Kadar air di atas batas maksimum.", standar: "Maks. 13%", sebab: "Penyimpanan supplier kurang kering.", koreksi: "Barang ditahan dan supplier diminta mengirim ulang.", at: ago(i % 20), note: o.note || "" });
+export const DS = { draft: { label: "Draft", tone: "info" }, admin: { label: "Menunggu Admin QC", tone: "wait" }, head: { label: "Menunggu Head Dept QC", tone: "wait" }, done: { label: "Approved (Final)", tone: "ok" }, revise: { label: "Perlu Revisi", tone: "wait" }, rejected: { label: "Rejected", tone: "bad" } };
+const DISP = ["RELEASE", "REWORK", "REJECT", "EXCEPTIONAL RELEASE"];
+const KAT = [{ value: "BB", label: "BB", desc: "Bahan baku" }, { value: "BK", label: "BK", desc: "Bahan kemas" }, { value: "WIP", label: "WIP", desc: "Barang setengah jadi" }, { value: "FG", label: "FG", desc: "Barang jadi" }];
+export const DOK = [["No. Dokumen", "LSI/01/FORM/QAQC/014.01"], ["Tgl Berlaku", "12 Maret 2026"], ["Status Revisi", "00"], ["Halaman", "1 dari 1"]];
+const dp = (i, barang, batch, suplier, disposisi, status, o = {}) => ({ id: "d" + i, no: "LSI/01/DISP/QAQC/12/2026/" + pad(i, 3), kat: o.kat || (/karton|plastik|label|kemasan/i.test(barang) ? "BK" : "BB"), kej: ago((i % 20) + 1), barang, batch, suplier, disposisi, status, jumlah: o.jumlah || "120 kg", isu: o.isu || "Hasil pemeriksaan incoming tidak sesuai spesifikasi pada beberapa parameter.", lokasi: o.lokasi || "Gudang bahan baku", simpang: "Kadar air di atas batas maksimum.", standar: "Maks. 13%", sebab: "Penyimpanan supplier kurang kering.", koreksi: "Barang ditahan dan supplier diminta mengirim ulang.", at: ago(i % 20), note: o.note || "" });
 export const dRows = R([
-    dp(12, "Tepung mocaf", "BATCH-4421", "Supplier contoh Tani Makmur", "Hold", "admin"), dp(11, "Gula pasir", "BATCH-4417", "Supplier contoh Gula Manis", "Return ke supplier", "head", { jumlah: "500 kg" }), dp(10, "Kartonboks kecil", "BATCH-4403", "Supplier contoh Kemas Abadi", "Rework", "revise", { note: "Lengkapi akar sebab dengan data pemeriksaan." }),
-    dp(9, "Minyak kelapa sawit", "BATCH-4399", "Supplier contoh Minyak Sejahtera", "Release", "done", { jumlah: "200 liter" }), dp(8, "Tepung terigu", "BATCH-4380", "Supplier contoh Tani Makmur", "Scrap", "done", { jumlah: "75 kg" }), dp(7, "Plastik kemasan", "BATCH-4366", "Supplier contoh Kemas Abadi", "Hold", "draft", { jumlah: "30 roll" }),
+    dp(12, "Tepung mocaf", "BATCH-4421", "Supplier contoh Tani Makmur", "EXCEPTIONAL RELEASE", "admin"), dp(11, "Gula pasir", "BATCH-4417", "Supplier contoh Gula Manis", "REJECT", "head", { jumlah: "500 kg" }), dp(10, "Kartonboks kecil", "BATCH-4403", "Supplier contoh Kemas Abadi", "REWORK", "revise", { note: "Lengkapi akar sebab dengan data pemeriksaan." }),
+    dp(9, "Minyak kelapa sawit", "BATCH-4399", "Supplier contoh Minyak Sejahtera", "RELEASE", "done", { jumlah: "200 liter" }), dp(8, "Tepung terigu", "BATCH-4380", "Supplier contoh Tani Makmur", "REJECT", "done", { jumlah: "75 kg" }), dp(7, "Plastik kemasan", "BATCH-4366", "Supplier contoh Kemas Abadi", "EXCEPTIONAL RELEASE", "draft", { jumlah: "30 roll" }),
 ]);
-export const dpSteps = (r) => steps(["Draft", "Admin QC", "Head Dept QC", "Disetujui"], { draft: 0, admin: 1, head: 2, done: 4, revise: 0 }[r.status], [], r.status === "revise");
+const PDF = (r) => ({ key: "pdf", label: "Export PDF", variant: "outline", title: "Export PDF", desc: "Formulir disposisi dibuat sebagai berkas PDF.", note: "none", closes: false, confirm: "Export", kind: "info", run: () => ({ title: "Export " + r.no + " disimulasikan", desc: "Tidak ada berkas yang dibuat." }) });
+export const dpSteps = (r) => steps(["Draft", "Admin QC", "Head Dept QC", "Disetujui"], { draft: 0, admin: 1, head: 2, done: 4, revise: 0, rejected: 1 }[r.status], [], ["revise", "rejected"].includes(r.status));
 export const qdisp = {
     crumb: "QAQC / Disposisi QAQC", title: "Formulir Disposisi QAQC", description: "Catat barang bermasalah beserta disposisinya, lalu kirim untuk approval Admin QC dan Head Department.", unit: "disposisi", rowLabel: (r) => r.no,
     rows: dRows, minWidth: 940,
     chips: (rows) => [{ n: rows.filter((r) => r.status === "revise").length, label: "perlu direvisi", tone: "bad" }],
-    seg: { label: "Daftar disposisi", options: [{ value: "all", label: "Semua", match: () => true }, { value: "aktif", label: "Dalam proses", match: (r) => ["draft", "admin", "head", "revise"].includes(r.status) }, { value: "done", label: "Selesai", match: (r) => r.status === "done" }] },
-    search: { label: "Cari nomor disposisi, barang, batch, atau suplier", placeholder: "Contoh: DSP-2026-012", text: (r) => [r.no, r.barang, r.batch, r.suplier].join(" ") },
+    seg: { label: "Daftar disposisi", options: [{ value: "all", label: "Semua", match: () => true }, { value: "aktif", label: "Dalam proses", match: (r) => ["draft", "admin", "head", "revise"].includes(r.status) }, { value: "done", label: "Selesai", match: (r) => ["done", "rejected"].includes(r.status) }] },
+    search: { label: "Cari nomor disposisi, barang, batch, atau suplier", placeholder: "Contoh: LSI/01/DISP/QAQC/12/2026/012", text: (r) => [r.no, r.barang, r.batch, r.suplier].join(" ") },
     filters: [{ key: "st", label: "Status", empty: "Semua status", options: Object.entries(DS).map(([value, v]) => ({ value, label: v.label })), test: eq("status") }, { key: "dsp", label: "Disposisi", empty: "Semua disposisi", options: opt(DISP), test: eq("disposisi") }],
     cols: [
-        { label: "#", num: true, cell: (r) => +r.id.slice(1) }, { label: "No. Disposisi", cell: (r) => r.no, link: true, nowrap: true }, { label: "Nama Barang", cell: (r) => r.barang, sub: (r) => r.jumlah, bold: true }, { label: "Kode Batch", cell: (r) => r.batch }, { label: "Suplier", cell: (r) => r.suplier },
-        { label: "Tgl Kejadian", nowrap: true, cell: (r) => dayOf(r.at) }, { label: "Disposisi", cell: (r) => r.disposisi }, { label: "Status", badge: (r) => DS[r.status] },
+        { label: "#", num: true, cell: (r) => +r.id.slice(1) }, { label: "No. Disposisi", cell: (r) => r.no, link: true, nowrap: true }, { label: "Nama Barang", cell: (r) => r.barang, bold: true }, { label: "Kode Batch", cell: (r) => r.batch }, { label: "Suplier", cell: (r) => r.suplier },
+        { label: "Tgl Kejadian", nowrap: true, cell: (r) => dayOf(r.kej) }, { label: "Disposisi", cell: (r) => r.disposisi }, { label: "Status", badge: (r) => DS[r.status] }, { label: "Dibuat", nowrap: true, cell: (r) => dayOf(r.at) },
     ],
     detail: {
-        title: (r) => "Disposisi " + r.no, meta: (r) => `${r.barang} / ${r.batch} / ${dayOf(r.at)}`, badges: (r) => [DS[r.status]],
+        page: true,
+        title: () => "Detail Disposisi QAQC", meta: (r) => `${r.no} / ${r.barang} / ${r.batch}`, badges: (r) => [DS[r.status]],
         sections: [
             { kind: "note", tone: "wait", text: (r) => "Revisi diminta: " + r.note, show: (r) => r.status === "revise" },
             { kind: "steps", title: "Alur approval", steps: dpSteps },
-            { kind: "dl", title: "Deskripsi barang", items: (r) => [["Nama barang", r.barang], ["Kode batch", r.batch], ["Jumlah", r.jumlah], ["Suplier", r.suplier], ["Lokasi kejadian", r.lokasi], ["Disposisi", r.disposisi]] },
-            { kind: "text", title: "Ringkasan kejadian", text: (r) => `${r.isu}\nPenyimpangan: ${r.simpang}\nStandar: ${r.standar}\nAkar sebab: ${r.sebab}\nTindakan koreksi: ${r.koreksi}` },
+            { kind: "dl", title: "Formulir disposisi QAQC", items: () => DOK },
+            { kind: "dl", title: "Deskripsi barang", items: (r) => [["No. Disposisi", r.no], ["Nama barang", r.barang], ["Kode batch", r.batch], ["Qty", r.jumlah], ["Suplier", r.suplier], ["Deskripsi isu", r.isu]] },
+            { kind: "dl", title: "Ringkasan kejadian", items: (r) => [["Tanggal kejadian", dayOf(r.kej)], ["Lokasi kejadian", r.lokasi], ["Penyimpangan", r.simpang], ["Standard", r.standar], ["Akar sebab", r.sebab], ["Tindakan koreksi", r.koreksi]] },
+            { kind: "dl", title: "Disposisi", items: (r) => [["Disposisi", r.disposisi], ["Kategori barang", r.kat]] },
+            { kind: "dl", title: "Pengesahan", items: (r) => [["Dibuat oleh (Quality Control)", "Pemohon contoh A"], ["Disetujui oleh", ["head", "done"].includes(r.status) ? "Admin QC contoh" : "-"], ["Mengetahui (Head Department QC)", r.status === "done" ? "Head Dept QC contoh" : "-"]] },
+            { kind: "list", title: "Persetujuan", show: (r) => ["head", "done"].includes(r.status), items: (r) => [{ head: "Admin QC", body: "Admin QC contoh · " + dayOf(new Date(r.at.getTime() + 864e5)), badge: { label: "Disetujui", tone: "ok" } }, ...(r.status === "done" ? [{ head: "Head Dept QC", body: "Head Dept QC contoh · " + dayOf(new Date(r.at.getTime() + 2 * 864e5)), badge: { label: "Disetujui", tone: "ok" } }] : [])] },
         ],
-        actions: (r) => ({
+        actions: (r) => [PDF(r), ...({
             draft: [{ key: "kirim", label: "Simpan dan kirim ke Admin QC", title: `Kirim ${r.no}?`, desc: "Formulir dikirim ke Admin QC untuk ditinjau.", note: "none", confirm: "Ya, kirim", run: (x) => { x.status = "admin"; return { title: x.no + " dikirim", desc: "Menunggu Admin QC." }; } }],
             revise: [{ key: "ulang", label: "Kirim ulang ke Admin QC", title: `Kirim ulang ${r.no}?`, desc: "Pastikan semua catatan revisi sudah diperbaiki.", note: "optional", noteLabel: "Ringkasan perbaikan", confirm: "Kirim ulang", run: (x) => { x.status = "admin"; x.note = ""; return { title: x.no + " dikirim ulang", desc: "Menunggu Admin QC." }; } }],
             admin: [{ key: "revisi", label: "Minta revisi", variant: "outline", title: "Minta revisi?", desc: "Formulir kembali ke pembuat.", note: "required", noteLabel: "Catatan revisi", confirm: "Minta revisi", kind: "wait", run: (x, n) => { x.status = "revise"; x.note = n; return { title: x.no + " perlu revisi", desc: n }; } }, { key: "teruskan", label: "Teruskan ke Head Dept", title: "Teruskan ke Head Dept QC?", desc: "Formulir menunggu keputusan Head Department.", note: "optional", confirm: "Teruskan", run: (x) => { x.status = "head"; return { title: x.no + " diteruskan", desc: "Menunggu Head Dept QC." }; } }],
             head: [{ key: "revisi", label: "Minta revisi", variant: "outline", title: "Minta revisi?", desc: "Formulir kembali ke pembuat.", note: "required", noteLabel: "Catatan revisi", confirm: "Minta revisi", kind: "wait", run: (x, n) => { x.status = "revise"; x.note = n; return { title: x.no + " perlu revisi", desc: n }; } }, { key: "setuju", label: "Setujui disposisi", title: "Setujui disposisi?", desc: "Disposisi " + r.disposisi + " dinyatakan final.", note: "optional", confirm: "Ya, setujui", run: (x) => { x.status = "done"; return { title: x.no + " disetujui", desc: "Disposisi " + x.disposisi + "." }; } }],
-        })[r.status] || [],
+        })[r.status] || []],
     },
-    create: {
-        button: "Buat disposisi baru", title: "Formulir disposisi QAQC", submit: "Simpan sebagai draft",
-        fields: [
-            { k: "barang", label: "Nama barang", req: true, ph: "Nama barang" }, { k: "batch", label: "Kode batch", req: true, ph: "Kode batch" }, { k: "jumlah", label: "Jumlah", req: true, ph: "Jumlah dan satuan" }, { k: "suplier", label: "Nama suplier", req: true, ph: "Nama suplier" },
-            { k: "lokasi", label: "Lokasi kejadian", ph: "Lokasi kejadian" }, { k: "disposisi", label: "Disposisi", type: "select", options: DISP, req: true }, { k: "isu", label: "Deskripsi isu", type: "textarea", req: true, ph: "Deskripsi isu yang ditemukan" }, { k: "sebab", label: "Akar sebab", type: "textarea", ph: "Akar sebab masalah" },
-        ],
-        make: (v) => ({ ...dp(Math.max(...dRows.map((x) => +x.no.slice(-3))) + 1, v.barang.trim(), v.batch.trim(), v.suplier.trim(), v.disposisi, "draft", { jumlah: v.jumlah.trim(), isu: v.isu.trim(), lokasi: v.lokasi.trim() || "-" }), sebab: v.sebab.trim() || "-", at: new Date() }),
-        toast: (r) => ({ title: r.no + " disimpan sebagai draft", desc: "Kirim ke Admin QC dari detail disposisi." }),
-    },
+    create: { button: "Buat disposisi baru", page: "disposisi-baru" },
+};
+
+/* Halaman Buat Disposisi (DisposisiQaqc/Index.vue di aplikasi asli): satu formulir kejadian tanpa daftar barang. */
+export const disposisiBaru = {
+    rows: dRows, back: "qdisp", backLabel: "Disposisi QAQC", title: "Buat disposisi QAQC", description: "Catat barang bermasalah dan disposisinya. Formulir disimpan sebagai draft, kirim ke Admin QC dari detailnya.",
+    infoTitle: "Barang dan kejadian",
+    fields: [
+        { k: "barang", label: "Nama Barang", req: true, ph: "Nama barang..." }, { k: "batch", label: "Kode Batch", req: true, ph: "Kode batch..." }, { k: "jumlah", label: "Qty", req: true, ph: "Jumlah..." }, { k: "suplier", label: "Suplier", req: true, ph: "Nama suplier..." },
+        { k: "isu", label: "Deskripsi Isu", type: "textarea", req: true, ph: "Deskripsi isu yang ditemukan..." }, { k: "tgl", label: "Tanggal Kejadian", type: "date", req: true, def: "2026-12-15" }, { k: "lokasi", label: "Lokasi Kejadian", ph: "Lokasi kejadian..." },
+        { k: "simpang", label: "Penyimpangan", type: "textarea", ph: "Penyimpangan yang terjadi..." }, { k: "standar", label: "Standard", ph: "Standard yang berlaku..." }, { k: "sebab", label: "Akar Sebab", type: "textarea", ph: "Akar sebab masalah..." }, { k: "koreksi", label: "Tindakan Koreksi", type: "textarea", ph: "Tindakan koreksi yang diambil..." },
+        { k: "disposisi", label: "Disposisi", type: "choice", req: true, options: DISP.map((d) => ({ value: d, label: d })) }, { k: "kat", label: "Kategori barang", type: "choice", req: true, options: KAT },
+    ],
+    make: (v) => ({ ...dp(Math.max(...dRows.map((x) => +x.no.slice(-3))) + 1, v.barang.trim(), v.batch.trim(), v.suplier.trim(), v.disposisi, "draft", { kat: v.kat, jumlah: v.jumlah.trim(), isu: v.isu.trim(), lokasi: v.lokasi.trim() || "-" }), kej: new Date(v.tgl + "T09:00:00"), simpang: v.simpang.trim() || "-", standar: v.standar.trim() || "-", sebab: v.sebab.trim() || "-", koreksi: v.koreksi.trim() || "-", at: new Date() }),
+    toast: (r) => ({ title: r.no + " disimpan sebagai draft", desc: "Kirim ke Admin QC dari detail disposisi." }),
 };

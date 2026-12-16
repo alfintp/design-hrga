@@ -59,7 +59,8 @@
 .prf-hist { padding: 10px 12px; border-radius: var(--r-ctl); background: hsl(var(--muted)); }
 .prf-hist ul { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
 .prf-hist p { margin: 2px 0 0; font-size: calc(14px * var(--fs, 1)); }
-.prf-dec { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.prf-dec { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+@media (max-width: 560px) { .prf-dec .tk-cap { flex: 1 0 100%; text-align: right; } }
 .prf-dbtn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 1px solid hsl(var(--border)); border-radius: var(--r-ctl); background: hsl(var(--card)); color: hsl(var(--foreground)); font: inherit; font-size: calc(13.5px * var(--fs, 1)); font-weight: 700; cursor: pointer; }
 .prf-dbtn svg { width: 16px; height: 16px; }
 .prf-dbtn:hover:not(:disabled) { background: hsl(var(--muted)); }

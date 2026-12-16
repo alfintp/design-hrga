@@ -66,6 +66,8 @@ const itemActs = (stage, withPriority) => (r, picked) => {
     return acts;
 };
 const flowSteps = (r) => { const p = pathOf(r); return steps(["Pengajuan PRF", ...p.map((s) => "Approval " + SL[s]), "Admin PRF"], r.state === "selesai" ? 99 : r.state === "ditolak" || r.state === "revisi" ? r.idx + 1 : r.idx + 1, [], r.state === "ditolak"); };
+const WHO = { division: "Kepala divisi contoh", om: "Operational Manager contoh", gm: "GM contoh", mgmt: "Top Management contoh" };
+const prfHist = (r) => [...pathOf(r).filter((st) => done(st)(r)).map((st) => ({ head: SL[st] + " - " + WHO[st], body: dt(r.at), badge: { label: "Approved", tone: "ok" } })), ...(r.pri !== "none" && r.state !== "draft" ? [{ head: "Admin PRF", body: "Prioritas " + PRI[r.pri].label + " ditetapkan " + dt(r.at) }] : [])];
 const common = (stage) => ({
     unit: "PRF", rowLabel: (r) => r.no, rows,
     detail: {
@@ -109,16 +111,26 @@ export const prfSaya = {
     stats: (r) => { const m = r.filter(mine); return [{ label: "Draft", value: m.filter(FST.Draft).length }, { label: "Disubmit", value: m.filter(FST.Disubmit).length, tone: "wait" }, { label: "Selesai", value: m.filter(FST.Selesai).length, tone: "ok" }, { label: "Ditolak atau revisi", value: m.filter((x) => x.state === "ditolak" || x.state === "revisi").length, tone: "bad" }]; },
     tabs: [{ value: "all", label: "Semua", match: mine }, ...Object.entries(FST).map(([k, f]) => ({ value: k, label: k, match: (r) => mine(r) && f(r) }))], tabsLabel: "Status PRF saya",
     search: { label: "Cari nomor FPP", placeholder: "Contoh: FPP-2026-0049", text: (r) => r.no + " " + r.desc },
-    cols: [{ label: "Informasi PRF", cell: (r) => r.no, link: true, nowrap: true, sub: (r) => dayOf(r.at) + " / " + r.div }, { label: "Item", num: true, cell: (r) => r.items.length }, { label: "Budget", num: true, nowrap: true, cell: (r) => rupiah(total(r)) }, { label: "Status", badge: PS }, { label: "Prioritas", badge: (r) => PRI[r.pri] }],
+    cols: [{ label: "Informasi PRF", cell: (r) => r.no, link: true, nowrap: true, sub: (r) => r.items[0].kat + " · " + r.div + " · " + dayOf(r.at) }, { label: "Item", cell: (r) => r.items.length + " item", sub: (r) => r.items.map((i) => i.nama).join(", ") }, { label: "Budget", num: true, nowrap: true, cell: (r) => rupiah(total(r)) }, { label: "Status", badge: PS }, { label: "Prioritas", badge: (r) => PRI[r.pri] }],
     detail: {
-        title: (r) => r.no, meta: (r) => `${r.div} / ${dt(r.at)} / ${rupiah(total(r))}`, badges: (r) => [PRI[r.pri], PS(r)],
-        sections: [{ kind: "text", text: (r) => r.desc, show: (r) => !!r.desc }, { kind: "steps", title: "Alur approval", steps: flowSteps }, { kind: "table", title: (r) => `Daftar item (${r.items.length} item)`, head: ITEM_HEAD, num: [6, 7, 8], boldSecond: true, minWidth: 980, rows: itemRows }, { kind: "note", tone: "wait", text: (r) => `${PS(r).label}: ${r.note}`, show: (r) => (r.state === "ditolak" || r.state === "revisi") && !!r.note }],
+        page: true,
+        title: (r) => "Detail PRF - " + r.no, meta: (r) => `${r.div} · ${r.req}`, badges: (r) => [PRI[r.pri], PS(r)],
+        sections: [{ kind: "steps", title: "Alur approval", steps: flowSteps }, { kind: "dl", title: "Informasi PRF", items: (r) => [["Nomor FPP", r.no], ["Kategori", r.items[0].kat], ["Divisi", r.div], ["Pemohon", r.req], ["Tanggal dibuat", dt(r.at)], ["Estimasi budget", rupiah(total(r))], ["Status", PS(r).label]] }, { kind: "text", title: "Deskripsi", text: (r) => r.desc || "-" }, { kind: "list", title: "Riwayat approval", show: (r) => prfHist(r).length > 0, items: prfHist }, { kind: "table", title: (r) => `Daftar item (${r.items.length} item)`, head: ITEM_HEAD, num: [6, 7, 8], boldSecond: true, minWidth: 980, rows: itemRows }, { kind: "note", tone: "wait", text: (r) => `${PS(r).label}: ${r.note}`, show: (r) => (r.state === "ditolak" || r.state === "revisi") && !!r.note }],
         actions: (r) => [(r.state === "draft") && { key: "kirim", label: "Submit PRF", title: `Submit ${r.no}?`, desc: "PRF dikirim ke kepala divisi dan tidak bisa diubah selama diproses.", note: "none", confirm: "Ya, submit", run: (x) => { x.state = "proses"; x.idx = 0; x.items.forEach((i) => (i.status = "pending")); return { title: x.no + " disubmit", desc: "Menunggu Kepala Divisi." }; } }, (r.state === "draft" || r.state === "ditolak") && { key: "hapus", label: "Hapus PRF", variant: "destructive", title: `Hapus ${r.no}?`, desc: "PRF yang dihapus tidak bisa dikembalikan.", note: "none", confirm: "Ya, hapus", kind: "wait", run: (x) => { rows.splice(rows.indexOf(x), 1); return { title: x.no + " dihapus", desc: "" }; } }, r.state === "revisi" && { key: "ulang", label: "Submit ulang", title: `Submit ulang ${r.no}?`, desc: "Pastikan catatan revisi sudah diperbaiki.", note: "none", confirm: "Submit ulang", run: (x) => { x.state = "proses"; x.idx = 0; x.items.forEach((i) => (i.status = "pending")); return { title: x.no + " disubmit ulang", desc: "Menunggu Kepala Divisi." }; } }],
     },
-    create: {
-        button: "Buat PRF baru", title: "Buat PRF baru", submit: "Simpan sebagai draft", desc: "PRF disimpan sebagai draft. Submit dari detail setelah item lengkap.",
-        fields: [{ k: "desc", label: "Deskripsi kebutuhan", type: "textarea", req: true }, { k: "op", label: "Jenis PRF", type: "select", options: [{ value: "1", label: "Operasional" }, { value: "0", label: "Non Operasional" }], req: true }, { k: "nama", label: "Nama item", req: true }, { k: "kat", label: "Kategori", type: "select", options: ["ATK & Kantor", "IT & Elektronik", "Mesin & Sparepart", "Perabot", "K3 / Safety"], req: true }, { k: "type", label: "Type", type: "select", options: ["Rutin", "Non Rutin"], req: true }, { k: "spec", label: "Spesifikasi", ph: "Tautan produk atau spesifikasi" }, { k: "qty", label: "Qty", type: "number", req: true }, { k: "unit", label: "Satuan", req: true, ph: "unit" }, { k: "price", label: "Harga per satuan (Rp)", type: "number", req: true }],
-        make: (v) => prf(Math.max(...rows.map((x) => +x.no.slice(-4))) + 1, "HRGA", "Pemohon contoh A", v.op === "1", "none", [it(v.nama.trim(), v.kat, v.type, v.spec.trim() || "-", v.desc.trim().slice(0, 40), Number(v.qty), v.unit.trim(), Number(v.price))], { state: "draft", desc: v.desc.trim() }),
-        toast: (r) => ({ title: r.no + " disimpan sebagai draft", desc: "Submit dari detail PRF." }),
+    create: { button: "Buat PRF baru", page: "prf-baru" },
+};
+
+/* Halaman Buat PRF (PRF/Create.vue di aplikasi asli): kebutuhan, jenis PRF, lalu daftar item yang dibeli. */
+export const prfBaru = {
+    rows, back: "prf", backLabel: "PRF Saya", title: "Buat PRF baru", description: "Isi kebutuhan pembelian dan item yang diminta. PRF disimpan sebagai draft, submit dari detailnya.",
+    infoTitle: "Kebutuhan pembelian",
+    fields: [{ k: "desc", label: "Deskripsi kebutuhan", type: "textarea", req: true, ph: "Jelaskan tujuan atau alasan pembelian" }, { k: "op", label: "Jenis PRF", type: "select", options: [{ value: "1", label: "Operasional" }, { value: "0", label: "Non Operasional" }], req: true }],
+    items: {
+        title: "Daftar item", desc: "Satu baris untuk tiap barang atau jasa. Spesifikasi dan peruntukan boleh dikosongkan.", noun: "Item", addLabel: "Tambah item", blank: () => ({ nama: "", kat: "", type: "", spec: "", per: "", qty: "", unit: "", price: "" }),
+        cols: [{ k: "nama", label: "Nama item", req: true, wide: true, ph: "Nama barang atau jasa" }, { k: "kat", label: "Kategori", type: "select", options: ["ATK & Kantor", "IT & Elektronik", "Mesin & Sparepart", "Perabot", "K3 / Safety"], req: true }, { k: "type", label: "Type", type: "select", options: ["Rutin", "Non Rutin"], req: true }, { k: "spec", label: "Spesifikasi", ph: "Tautan produk atau spesifikasi" }, { k: "per", label: "Peruntukan", ph: "Dipakai untuk apa" }, { k: "qty", label: "Qty", type: "number", req: true }, { k: "unit", label: "Satuan", req: true, ph: "unit" }, { k: "price", label: "Harga per satuan (Rp)", type: "number", req: true }],
+        total: (items) => ({ label: "Total perkiraan", value: rupiah(items.reduce((s, i) => s + (Number(i.qty) || 0) * (Number(i.price) || 0), 0)) }),
     },
+    make: (v, items) => prf(Math.max(...rows.map((x) => +x.no.slice(-4))) + 1, "HRGA", "Pemohon contoh A", v.op === "1", "none", items.map((i) => it(i.nama.trim(), i.kat, i.type, i.spec.trim() || "-", i.per.trim() || v.desc.trim().slice(0, 40), Number(i.qty), i.unit.trim(), Number(i.price))), { state: "draft", desc: v.desc.trim() }),
+    toast: (r) => ({ title: r.no + " disimpan sebagai draft", desc: "Submit dari detail PRF." }),
 };

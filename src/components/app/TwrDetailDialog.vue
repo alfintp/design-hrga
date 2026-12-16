@@ -34,22 +34,24 @@ const mine = (r) => r.reporter === PELAPOR;
 
                 <div class="prf-body">
                     <dl class="tw-dl">
+                        <div><dt>Fasilitas / Mesin</dt><dd>{{ report.fasilitas }}</dd></div>
                         <div><dt>Kategori</dt><dd>{{ report.kategori }}</dd></div>
-                        <div><dt>Lokasi / plant</dt><dd>{{ report.plant }}</dd></div>
-                        <div><dt>Area</dt><dd>{{ report.area }}</dd></div>
-                        <div><dt>Jenis kerusakan</dt><dd>{{ report.jenis }}</dd></div>
+                        <div><dt>Plant &amp; Area</dt><dd>{{ report.plant }}, {{ report.area }}</dd></div>
+                        <div><dt>Jenis Kerusakan</dt><dd>{{ report.jenis }}</dd></div>
+                        <div><dt>Pelapor</dt><dd>{{ report.reporter }}</dd></div>
+                        <div><dt>Tanggal Dilaporkan</dt><dd>{{ dayOf(report.at) }}</dd></div>
                     </dl>
-                    <section><h3 class="prf-h">Keterangan kerusakan</h3><p class="tk-pre">{{ report.keterangan }}</p><p v-if="report.catatan" class="tk-sub">Catatan tambahan: {{ report.catatan }}</p></section>
+                    <section><h3 class="prf-h">Keterangan Kerusakan</h3><p class="tk-pre">{{ report.keterangan }}</p><p v-if="report.catatan" class="tk-sub">Catatan Tambahan Pelapor: {{ report.catatan }}</p></section>
 
-                    <section v-if="report.tindakan" class="tk-note" data-tone="info" aria-label="Tanggapan admin">
-                        <p class="tk-note-t">Tanggapan admin: {{ tind(report.tindakan) }}</p>
-                        <p v-if="report.delegasi" class="tk-sub">Petugas: {{ report.delegasi }}</p>
+                    <section v-if="report.tindakan" class="tk-note" data-tone="info" aria-label="Detail tindakan admin">
+                        <p class="tk-note-t">Detail Tindakan Admin: {{ tind(report.tindakan) }}</p>
+                        <p v-if="report.delegasi" class="tk-sub">Didelegasikan Ke: {{ report.delegasi }}</p>
                         <p v-if="report.vendor" class="tk-sub">Vendor: {{ report.vendor }}</p>
-                        <p v-if="report.adminNote" class="tk-sub">{{ report.adminNote }}</p>
+                        <p v-if="report.adminNote" class="tk-sub">Catatan Admin: {{ report.adminNote }}</p>
                     </section>
 
                     <section v-if="report.plans.length" aria-labelledby="tw-plans">
-                        <h3 id="tw-plans" class="prf-h">Rencana kerja ({{ report.plans.filter((p) => p.status === "done").length }} dari {{ report.plans.length }} selesai)</h3>
+                        <h3 id="tw-plans" class="prf-h">Rencana Pengerjaan ({{ report.plans.filter((p) => p.status === "done").length }} dari {{ report.plans.length }} selesai)</h3>
                         <ol class="tw-plans">
                             <li v-for="(p, i) in report.plans" :key="p.id" :data-st="p.status">
                                 <span class="prf-st-n" aria-hidden="true"><Check v-if="p.status === 'done'" /><template v-else>{{ i + 1 }}</template></span>
@@ -59,7 +61,7 @@ const mine = (r) => r.reporter === PELAPOR;
                                         <Badge v-if="p.closeByUser" variant="outline" class="ds-status" data-status="info">Close by user</Badge>
                                     </p>
                                     <p class="tk-sub">Deadline {{ dayOf(new Date(p.deadline)) }}<template v-if="p.catatan"> / {{ p.catatan }}</template></p>
-                                    <p v-if="p.doneNote" class="tk-sub">Hasil: {{ p.doneNote }}</p>
+                                    <p v-if="p.doneNote" class="tk-sub">Catatan Penyelesaian: {{ p.doneNote }}</p>
                                     <div v-if="p.status === 'awaiting'" class="prf-st-a">
                                         <Button v-if="!admin && mine(report)" type="button" size="sm" variant="default" @click="emit('confirm', p)"><Check aria-hidden="true" />Konfirmasi selesai</Button>
                                         <span v-else class="tk-sub">Hanya pelapor ({{ report.reporter }}) yang dapat menutup rencana ini.</span>

@@ -4,46 +4,63 @@
  * Permohonan Unduh (DocumentControl/DownloadRequests.vue): permohonan karyawan untuk mengunduh dokumen yang aksesnya terbatas,
  * disetujui atau ditolak document control. Data contoh.
  */
-import { R, ago, dayOf, dt, eq, nextNo, opt, pad } from "./util.js";
+import { R, ago, dayOf, dt, eq, nextNo, opt, pad, ymd } from "./util.js";
 
 export const KAT = ["SOP", "Instruksi Kerja", "Formulir", "Kebijakan", "Spesifikasi", "Manual Mutu"];
 export const DIV = ["HRGA", "QAQC", "Produksi", "Purchasing", "Warehouse", "Finance", "R&D", "IT"];
-const AKSES = ["Semua karyawan", "Divisi pemilik", "Terbatas"];
-const ST = { effective: { label: "Efektif", tone: "ok" }, review: { label: "Dalam review", tone: "wait" }, draft: { label: "Draft", tone: "info" }, obsolete: { label: "Obsolete", tone: "bad" } };
-const doc = (i, nama, kat, div, akses, rev, hal, status) => ({ id: "dc" + i, no: "DOC-" + pad(i, 3), nama, kat, div, akses, rev, hal, status, at: ago(30 + i * 3), hist: Array.from({ length: rev + 1 }, (_, k) => ({ rev: rev - k, at: ago(30 + i * 3 + k * 60), by: "Document control contoh", ket: k === rev ? "Penerbitan pertama" : "Perbaikan isi prosedur dan lampiran" })) });
+/* Status dan kolom mengikuti DocumentControl/Index.vue: Draft, Aktif, Usang, Tidak Aktif. Hak akses berupa daftar departemen. */
+const ST = { active: { label: "Aktif", tone: "ok" }, draft: { label: "Draft", tone: "info" }, obsolete: { label: "Usang", tone: "bad" }, archived: { label: "Tidak Aktif", tone: "info" } };
+const TOAST = (title, desc = "") => ({ title, desc });
+const aksesOf = (r) => (r.depts.length > 3 ? r.depts.slice(0, 3).join(", ") + " +" + (r.depts.length - 3) : r.depts.join(", "));
+const doc = (i, nama, kat, div, depts, rev, hal, status) => ({ id: "dc" + i, no: "DOC-" + pad(i, 3), nama, kat, div, depts, rev, hal, status, at: ago(30 + i * 3), file: "DOC-" + pad(i, 3) + ".pdf", hist: Array.from({ length: rev + 1 }, (_, k) => ({ rev: rev - k, at: ago(30 + i * 3 + k * 60), by: "Document control contoh", appr: "Head document control contoh", hal: Math.max(1, hal - (k % 2) * 2), file: "DOC-" + pad(i, 3) + "-rev" + (rev - k) + ".pdf" })) });
 export const docRows = R([
-    doc(1, "Prosedur penerimaan bahan baku", "SOP", "QAQC", "Divisi pemilik", 3, 12, "effective"), doc(2, "Instruksi kerja pengoperasian oven", "Instruksi Kerja", "Produksi", "Divisi pemilik", 2, 6, "effective"), doc(3, "Formulir permohonan cuti", "Formulir", "HRGA", "Semua karyawan", 1, 2, "effective"),
-    doc(4, "Kebijakan keselamatan dan kesehatan kerja", "Kebijakan", "HRGA", "Semua karyawan", 4, 18, "effective"), doc(5, "Spesifikasi tepung mocaf", "Spesifikasi", "R&D", "Terbatas", 5, 8, "review"), doc(6, "Prosedur pengadaan barang", "SOP", "Purchasing", "Divisi pemilik", 2, 14, "effective"),
-    doc(7, "Manual mutu perusahaan", "Manual Mutu", "QAQC", "Semua karyawan", 6, 46, "effective"), doc(8, "Instruksi kerja penimbangan digital", "Instruksi Kerja", "IT", "Divisi pemilik", 0, 5, "draft"), doc(9, "Formulir serah terima barang", "Formulir", "Warehouse", "Divisi pemilik", 3, 2, "obsolete"), doc(10, "Prosedur pembayaran vendor", "SOP", "Finance", "Terbatas", 1, 9, "effective"),
+    doc(1, "Prosedur penerimaan bahan baku", "SOP", "QAQC", ["QAQC", "Warehouse"], 3, 12, "active"), doc(2, "Instruksi kerja pengoperasian oven", "Instruksi Kerja", "Produksi", ["Produksi"], 2, 6, "active"), doc(3, "Formulir permohonan cuti", "Formulir", "HRGA", DIV, 1, 2, "active"),
+    doc(4, "Kebijakan keselamatan dan kesehatan kerja", "Kebijakan", "HRGA", DIV, 4, 18, "active"), doc(5, "Spesifikasi tepung mocaf", "Spesifikasi", "R&D", ["R&D", "QAQC"], 5, 8, "draft"), doc(6, "Prosedur pengadaan barang", "SOP", "Purchasing", ["Purchasing", "Finance"], 2, 14, "active"),
+    doc(7, "Manual mutu perusahaan", "Manual Mutu", "QAQC", DIV, 6, 46, "active"), doc(8, "Instruksi kerja penimbangan digital", "Instruksi Kerja", "IT", ["IT", "Produksi"], 0, 5, "draft"), doc(9, "Formulir serah terima barang", "Formulir", "Warehouse", ["Warehouse"], 3, 2, "obsolete"), doc(10, "Prosedur pembayaran vendor", "SOP", "Finance", ["Finance", "Purchasing"], 1, 9, "active"),
 ]);
+const dcFields = [
+    { k: "no", label: "Nomor Dokumen", req: true, ph: "Contoh: DOC-001" }, { k: "nama", label: "Nama Dokumen", req: true }, { k: "rev", label: "Nomor Revisi", type: "number", req: true }, { k: "hal", label: "Jumlah Halaman", type: "number" },
+    { k: "kat", label: "Kategori", type: "select", options: KAT, ph: "Pilih Kategori" }, { k: "div", label: "Kepemilikan Dokumen (Milik Divisi)", type: "select", options: DIV, ph: "Pilih Divisi" },
+    { k: "depts", label: "Hak Akses (Bisa pilih lebih dari 1)", type: "multi", options: DIV }, { k: "tgl", label: "Tanggal Efektif", type: "date" }, { k: "status", label: "Status", type: "select", options: Object.entries(ST).map(([value, v]) => ({ value, label: v.label })), req: true },
+];
 export const dckelola = {
     crumb: "Document Control / Kelola Dokumen", title: "Document Control", description: "Kelola dokumen terkendali: nomor, kategori, kepemilikan, hak akses, revisi, dan status.", unit: "dokumen", rowLabel: (r) => r.no,
     rows: docRows, minWidth: 1000,
-    headActions: [{ label: "Activity log", run: () => ({ title: "Activity log", desc: "Di aplikasi asli ini membuka riwayat aktivitas dokumen. Riwayat revisi tiap dokumen ada di detail." }) }],
-    stats: (r) => [{ label: "Total dokumen", value: r.length }, { label: "Efektif", value: r.filter((x) => x.status === "effective").length, tone: "ok" }, { label: "Dalam review", value: r.filter((x) => x.status === "review").length, tone: "wait" }, { label: "Obsolete", value: r.filter((x) => x.status === "obsolete").length, tone: "bad" }],
+    headActions: [{ label: "Activity Log", page: "dclog" }],
     search: { label: "Cari nomor atau nama dokumen", placeholder: "Contoh: SOP penerimaan", text: (r) => r.no + " " + r.nama },
     filters: [{ key: "kat", label: "Kategori", empty: "Semua kategori", options: opt(KAT), test: eq("kat") }, { key: "div", label: "Kepemilikan", empty: "Semua kepemilikan", options: opt(DIV), test: eq("div") }, { key: "st", label: "Status", empty: "Semua status", options: Object.entries(ST).map(([value, v]) => ({ value, label: v.label })), test: eq("status") }],
     cols: [
-        { label: "No", num: true, cell: (r) => +r.id.slice(2) }, { label: "No. Dokumen", cell: (r) => r.no, link: true, nowrap: true }, { label: "Nama Dokumen", cell: (r) => r.nama, bold: true }, { label: "Kategori", cell: (r) => r.kat }, { label: "Kepemilikan", cell: (r) => r.div }, { label: "Hak Akses", cell: (r) => r.akses },
-        { label: "Revisi", num: true, cell: (r) => "Rev. " + r.rev }, { label: "Hal", num: true, cell: (r) => r.hal }, { label: "Status", badge: (r) => ST[r.status] }, { label: "Tgl Efektif", nowrap: true, cell: (r) => dayOf(r.at) },
+        { label: "No", num: true, cell: (r) => +r.id.slice(2) }, { label: "No. Dokumen", cell: (r) => r.no, link: true, nowrap: true }, { label: "Nama Dokumen", cell: (r) => r.nama, bold: true }, { label: "Kategori", cell: (r) => r.kat }, { label: "Kepemilikan", cell: (r) => r.div }, { label: "Hak Akses", cell: aksesOf },
+        { label: "Revisi", num: true, cell: (r) => r.rev }, { label: "Hal", num: true, cell: (r) => r.hal }, { label: "Status", badge: (r) => ST[r.status] }, { label: "Tgl Efektif", nowrap: true, cell: (r) => dayOf(r.at) },
     ],
+    rowVerb: () => "History",
     detail: {
-        title: (r) => r.nama, meta: (r) => `${r.no} / ${r.kat} / ${r.div} / Rev. ${r.rev}`, badges: (r) => [ST[r.status]],
+        page: true,
+        title: () => "History Dokumen", meta: (r) => `${r.no} / ${r.nama}`, badges: (r) => [ST[r.status]],
         sections: [
-            { kind: "dl", items: (r) => [["Nomor", r.no], ["Kategori", r.kat], ["Kepemilikan", r.div], ["Hak akses", r.akses], ["Revisi", "Rev. " + r.rev], ["Jumlah halaman", r.hal], ["Tanggal efektif", dayOf(r.at)]] },
-            { kind: "table", title: "Riwayat revisi", head: ["Revisi", "Tanggal", "Oleh", "Keterangan"], minWidth: 520, rows: (r) => r.hist.map((h) => ["Rev. " + h.rev, dayOf(h.at), h.by, h.ket]) },
+            { kind: "dl", title: "Dokumen", items: (r) => [["No. Dokumen", r.no], ["Nama Dokumen", r.nama], ["Kategori", r.kat], ["Kepemilikan", r.div], ["Hak Akses", r.depts.join(", ") || "-"], ["Revisi terbaru", r.rev], ["Jumlah halaman", r.hal], ["Tgl Efektif", dayOf(r.at)], ["File", r.file]] },
+            { kind: "table", title: "Versi dokumen", head: ["Versi", "Status", "Judul", "Halaman", "Tgl Efektif", "File", "Dibuat oleh", "Disetujui oleh"], num: [3], minWidth: 880, rows: (r) => r.hist.map((h, k) => ["Versi " + h.rev + (k === 0 ? " (Terbaru)" : ""), k === 0 ? ST[r.status].label : ST.archived.label, r.nama, h.hal, dayOf(h.at), h.file, h.by, h.appr + " (" + dayOf(h.at) + ")"]) },
+            { kind: "list", title: "Perubahan antar versi", show: (r) => r.hist.length > 1, items: (r) => r.hist.slice(0, -1).map((h, k) => ({ head: "Dari versi " + r.hist[k + 1].rev + " ke versi " + h.rev, body: (h.hal !== r.hist[k + 1].hal ? "Halaman: " + r.hist[k + 1].hal + " menjadi " + h.hal + ". " : "") + "File: " + r.hist[k + 1].file + " menjadi " + h.file + "." })) },
         ],
         actions: (r) => [
-            r.status !== "obsolete" && { key: "revisi", label: "Unggah revisi baru", variant: "outline", title: "Unggah revisi baru?", desc: "File baru membuat versi Rev. " + (r.rev + 1) + ", versi lama tetap tersimpan di riwayat.", note: "required", noteLabel: "Ringkasan perubahan", placeholder: "Apa yang berubah pada revisi ini", confirm: "Unggah revisi", closes: false, run: (x, n) => { x.rev += 1; x.at = new Date(); x.status = "review"; x.hist.unshift({ rev: x.rev, at: new Date(), by: "Document control contoh", ket: n }); return { title: x.no + " menjadi Rev. " + x.rev, desc: "Status dalam review." }; } },
-            r.status === "review" && { key: "efektif", label: "Tetapkan efektif", title: "Tetapkan dokumen efektif?", desc: "Dokumen berlaku mulai hari ini dan dapat diakses sesuai hak akses.", note: "none", confirm: "Tetapkan efektif", run: (x) => { x.status = "effective"; x.at = new Date(); return { title: x.no + " efektif", desc: "Berlaku mulai hari ini." }; } },
-            r.status === "effective" && { key: "obs", label: "Tandai obsolete", variant: "destructive", title: "Tandai obsolete?", desc: "Dokumen tidak lagi berlaku dan tidak boleh dipakai.", note: "required", noteLabel: "Alasan", confirm: "Tandai obsolete", kind: "wait", run: (x) => { x.status = "obsolete"; return { title: x.no + " obsolete", desc: "Dokumen tidak berlaku lagi." }; } },
-        ],
+            { key: "unduh", label: "Download", variant: "outline", title: "Download " + r.no + "?", desc: "Pengunduhan dicatat di Activity Log dokumen.", note: "none", closes: false, confirm: "Download", kind: "info", run: (x) => ({ title: "Unduhan " + x.no + " disimulasikan", desc: "Tidak ada berkas yang dibuat." }) },
+            { key: "edit", label: "Edit", variant: "outline", edit: true },
+            r.status === "draft" && { key: "approve", label: "Approve", title: "Approve dokumen?", desc: "Dokumen menjadi Aktif dan berlaku mulai hari ini.", note: "none", confirm: "Approve", run: (x) => { x.status = "active"; x.at = new Date(); return TOAST(x.no + " aktif", "Berlaku mulai hari ini."); } },
+            { key: "hapus", label: "Hapus", variant: "destructive", title: "Hapus " + r.no + "?", desc: "Dokumen dan semua versinya dihapus.", note: "none", confirm: "Ya, hapus", kind: "wait", run: (x) => { docRows.splice(docRows.indexOf(x), 1); return TOAST("Dokumen " + x.no + " dihapus"); } },
+        ].filter(Boolean),
     },
     create: {
-        button: "Tambah dokumen", title: "Tambah dokumen", submit: "Simpan dokumen",
-        fields: [{ k: "no", label: "Nomor dokumen", req: true, ph: "Contoh: DOC-011" }, { k: "nama", label: "Nama dokumen", req: true }, { k: "kat", label: "Kategori", type: "select", options: KAT, req: true }, { k: "div", label: "Divisi pemilik", type: "select", options: DIV, req: true }, { k: "akses", label: "Hak akses", type: "select", options: AKSES, req: true }, { k: "hal", label: "Jumlah halaman", type: "number", req: true }, { k: "tgl", label: "Tanggal efektif", type: "date", req: true }],
-        make: (v) => ({ ...doc(docRows.length + 1, v.nama.trim(), v.kat, v.div, v.akses, 0, Number(v.hal), "draft"), no: v.no.trim().toUpperCase(), at: new Date(v.tgl + "T09:00:00") }),
-        toast: (r) => ({ title: "Dokumen " + r.no + " ditambahkan", desc: "Status draft, tetapkan efektif setelah direview." }),
+        button: "Tambah Dokumen", title: "Tambah Dokumen Baru", submit: "Simpan",
+        fields: dcFields.map((x) => (x.k === "rev" ? { ...x, def: "0" } : x.k === "status" ? { ...x, def: "draft" } : x.k === "depts" ? { ...x, def: [] } : x)),
+        make: (v) => ({ ...doc(docRows.length + 1, v.nama.trim(), v.kat || "-", v.div || "-", v.depts || [], Number(v.rev) || 0, Number(v.hal) || 1, v.status), no: v.no.trim().toUpperCase(), at: v.tgl ? new Date(v.tgl + "T09:00:00") : new Date() }),
+        toast: (r) => ({ title: "Dokumen " + r.no + " ditambahkan", desc: ST[r.status].label }),
+    },
+    edit: {
+        title: "Edit Dokumen", desc: (r) => r.no + " / " + r.nama, submit: "Simpan",
+        fields: dcFields,
+        load: (r) => ({ no: r.no, nama: r.nama, rev: String(r.rev), hal: String(r.hal), kat: r.kat, div: r.div, depts: [...r.depts], tgl: ymd(r.at), status: r.status }),
+        save: (r, v) => { const rev = Number(v.rev) || 0; if (rev !== r.rev) r.hist.unshift({ rev, at: new Date(), by: "Document control contoh", appr: "Head document control contoh", hal: Number(v.hal) || r.hal, file: r.no + "-rev" + rev + ".pdf" }); Object.assign(r, { no: v.no.trim().toUpperCase(), nama: v.nama.trim(), rev, hal: Number(v.hal) || r.hal, kat: v.kat, div: v.div, depts: v.depts, at: v.tgl ? new Date(v.tgl + "T09:00:00") : r.at, status: v.status }); },
+        toast: (r) => TOAST("Perubahan " + r.no + " disimpan", "Revisi " + r.rev),
     },
 };
 

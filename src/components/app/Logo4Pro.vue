@@ -2,7 +2,7 @@
 import logo4pro from "@/assets/logo-4pro.png";
 
 /*
- * Logo 4PRO. Berwarna merah aslinya. mono: satu warna mengikuti warna teks sekitarnya (untuk sidebar gelap atau aksen,
+ * Logo 4PRO. Berwarna merah aslinya, juga di sidebar gelap. mono: satu warna mengikuti warna teks sekitarnya (untuk aksen,
  * tempat merah tidak terbaca). Tinggi lewat --l4-h pada elemen ini atau induknya. Gaya: src/design/themes/logo.css.
  */
 defineProps({ mono: { type: Boolean, default: false } });

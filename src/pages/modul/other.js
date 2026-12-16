@@ -4,7 +4,7 @@
  * dengan satu alur bersama), Digital Sosialisasi (DigitalSosialisasi.vue), dan Pengajuan serta Monitoring Sosialisasi
  * (Socialization). Data contoh yang hidup di memori halaman.
  */
-import { Download } from "lucide-vue-next";
+import { Building2, Car, Check, Download, Presentation, Users, X } from "lucide-vue-next";
 import { TYPES, typeOf } from "../daily.js";
 import { R, ago, dayOf, dt, eq, nextNo, opt, pad } from "./util.js";
 
@@ -13,19 +13,35 @@ const TOAST = (title, desc = "") => ({ title, desc });
 /* ===== Approval Booking ===== */
 const BS = { wait: { label: "Menunggu", tone: "wait" }, ok: { label: "Disetujui", tone: "ok" }, no: { label: "Ditolak", tone: "bad" } };
 const bk = (i, pemesan, divisi, res, hari, jam, keperluan, status, note = "") => ({ id: "bk" + i, no: "BKG-2026-" + pad(i), pemesan, divisi, res, hari, jam, keperluan, status, note, at: ago(i % 6) });
-const bkRows = R([bk(14, "Pemohon contoh A", "Purchasing", "Ruang Meeting Besar", ago(-1), "09:00 - 11:00", "Rapat evaluasi pemasok", "wait"), bk(13, "Pemohon contoh B", "Marketing", "Mobil operasional", ago(-2), "08:00 - 16:00", "Kunjungan ke pelanggan di luar kota", "wait"), bk(12, "Pemohon contoh C", "Produksi", "Ruang Meeting Kecil", ago(-1), "13:00 - 14:30", "Briefing shift", "wait"), bk(11, "Pemohon contoh D", "QAQC", "Ruang Meeting Besar", ago(0), "10:00 - 12:00", "Pelatihan analis baru", "ok"), bk(10, "Pemohon contoh E", "Sales", "Mobil operasional", ago(1), "09:00 - 15:00", "Pengiriman sampel", "no", "Mobil sudah dipesan untuk kebutuhan produksi."), bk(9, "Pemohon contoh F", "Finance", "Ruang Meeting Kecil", ago(2), "14:00 - 15:00", "Rekonsiliasi bulanan", "ok")]);
+const bkRows = R([bk(14, "Pemohon contoh A", "Purchasing", "Ruang Meeting", ago(-1), "09:00 - 11:00", "Rapat evaluasi pemasok", "wait"), bk(13, "Pemohon contoh B", "Marketing", "Mobil", ago(-2), "08:00 - 16:00", "Kunjungan ke pelanggan di luar kota", "wait"), bk(12, "Pemohon contoh C", "Produksi", "Ruang Rapat Kecil", ago(-1), "13:00 - 14:30", "Briefing shift", "wait"), bk(11, "Pemohon contoh D", "QAQC", "Ruang Meeting", ago(0), "10:00 - 12:00", "Pelatihan analis baru", "ok"), bk(10, "Pemohon contoh E", "Sales", "Mobil", ago(1), "09:00 - 15:00", "Pengiriman sampel", "no", "Mobil sudah dipesan untuk kebutuhan produksi."), bk(9, "Pemohon contoh F", "Finance", "Ruang Rapat Kecil", ago(2), "14:00 - 15:00", "Rekonsiliasi bulanan", "ok")]);
 export const appbook = {
     crumb: "Other / Approval Booking", title: "Approval Booking Fasilitas", description: "Setujui atau tolak permintaan booking ruang meeting dan mobil.", unit: "booking", rowLabel: (b) => b.no,
     rows: bkRows,
-    stats: (r) => [{ label: "Menunggu", value: r.filter((b) => b.status === "wait").length, tone: "wait" }, { label: "Disetujui", value: r.filter((b) => b.status === "ok").length, tone: "ok" }, { label: "Ditolak", value: r.filter((b) => b.status === "no").length, tone: "bad" }],
-    tabs: [{ value: "w", label: "Menunggu", match: (b) => b.status === "wait" }, { value: "ok", label: "Disetujui", match: (b) => b.status === "ok" }, { value: "no", label: "Ditolak", match: (b) => b.status === "no" }, { value: "all", label: "Semua", match: () => true }], tabsLabel: "Status booking",
-    search: { label: "Cari pemesan atau keperluan", placeholder: "Contoh: rapat evaluasi", text: (b) => [b.pemesan, b.keperluan, b.no].join(" ") },
-    filters: [{ key: "res", label: "Tempat", empty: "Semua tempat", options: opt(["Ruang Meeting Besar", "Ruang Meeting Kecil", "Mobil operasional"]), test: eq("res") }],
-    cols: [{ label: "Booking", cell: (b) => b.no, link: true, nowrap: true, sub: (b) => b.pemesan }, { label: "Divisi", cell: (b) => b.divisi }, { label: "Tempat", cell: (b) => b.res }, { label: "Jadwal", cell: (b) => dayOf(b.hari), sub: (b) => b.jam, nowrap: true }, { label: "Keperluan", cell: (b) => b.keperluan }, { label: "Status", badge: (b) => BS[b.status] }],
-    rowPrimary: (b) => b.status === "wait", rowVerb: (b) => (b.status === "wait" ? "Tinjau" : "Lihat"),
+    filters: [{ key: "st", label: "Status", empty: "Semua", def: "wait", options: [{ value: "wait", label: "Menunggu" }, { value: "ok", label: "Disetujui" }, { value: "no", label: "Ditolak" }], test: eq("status") }],
+    emptyTitle: "Tidak ada booking ditemukan.", emptyText: "Ubah filter status untuk melihat booking lain.",
+    // Daftar berbentuk kartu seperti aslinya: ikon fasilitas, nama sebagai tautan ke detail, badge status, dua baris keterangan, lalu tombol ikon.
+    cards: {
+        icon: (b) => (b.res === "Mobil" ? Car : b.res === "Ruang Rapat Kecil" ? Users : b.res === "Ruang Meeting" ? Presentation : Building2),
+        title: (b) => b.res, badge: (b) => BS[b.status],
+        lines: (b) => [b.no + " · " + b.pemesan + " (" + b.pemesan.toLowerCase().replace(/\s+/g, ".") + "@contoh.id)", b.divisi + " · " + dt(b.at)],
+    },
+    cols: [
+        { label: "Fasilitas", cell: (b) => b.res, link: true, bold: true, sub: (b) => [b.no + " · " + b.pemesan + " (" + b.pemesan.toLowerCase().replace(/\s+/g, ".") + "@contoh.id)"] },
+        { label: "Divisi", cell: (b) => b.divisi, sub: (b) => [dt(b.at)] }, { label: "Status", badge: (b) => BS[b.status] },
+    ],
+    rowActions: (b) => b.status !== "wait" ? [] : [
+        { key: "setuju", label: "Setujui", icon: Check, title: "Setujui booking ini?", desc: b.res + ", " + dayOf(b.hari) + " " + b.jam + ".", note: "none", confirm: "Ya, setujui", run: (x) => { x.status = "ok"; return TOAST(x.no + " disetujui", x.pemesan); } },
+        { key: "tolak", label: "Tolak", icon: X, variant: "destructive", title: "Alasan Penolakan", desc: "Tolak " + b.no + "? Pemesan perlu tahu alasannya.", note: "required", noteLabel: "Alasan Penolakan", placeholder: "Tulis alasan penolakan...", confirm: "Tolak Booking", kind: "bad", run: (x, n) => { x.status = "no"; x.note = n; return TOAST(x.no + " ditolak", n); } },
+    ],
     detail: {
-        title: (b) => b.no, meta: (b) => `${b.pemesan} (${b.divisi}) / diajukan ${dayOf(b.at)}`, badges: (b) => [BS[b.status]],
-        sections: [{ kind: "dl", items: (b) => [["Tempat", b.res], ["Tanggal", dayOf(b.hari)], ["Jam", b.jam], ["Pemesan", b.pemesan]] }, { kind: "text", title: "Keperluan", text: (b) => b.keperluan }, { kind: "note", tone: "wait", text: (b) => "Ditolak: " + b.note, show: (b) => b.status === "no" }],
+        page: true,
+        title: (b) => "Detail Booking: " + b.no, meta: (b) => `${b.pemesan} (${b.divisi}) / diajukan ${dayOf(b.at)}`, badges: (b) => [BS[b.status]],
+        sections: [
+            { kind: "dl", title: "Informasi booking", items: (b) => [["Fasilitas", b.res], ["Nomor booking", b.no], ["Pemohon", b.pemesan + " (" + b.pemesan.toLowerCase().replace(/\s+/g, ".") + "@contoh.id)"], ["Divisi", b.divisi], ["Diajukan", dt(b.at)], ...(b.status === "wait" ? [] : [["Diproses oleh", "Admin GA contoh · " + dt(new Date(b.at.getTime() + 36e5 * 5))]])] },
+            { kind: "dl", title: "Detail jadwal", items: (b) => [["Tanggal", dayOf(b.hari)], ["Jam", b.jam]] },
+            { kind: "text", title: "Keperluan", text: (b) => b.keperluan },
+            { kind: "note", tone: "wait", text: (b) => "Alasan penolakan: " + b.note, show: (b) => b.status === "no" },
+        ],
         actions: (b) => b.status !== "wait" ? [] : [{ key: "tolak", label: "Tolak booking", variant: "destructive", title: "Tolak booking?", desc: "Pemesan perlu tahu alasannya.", note: "required", noteLabel: "Alasan penolakan", placeholder: "Tulis alasan penolakan", confirm: "Tolak booking", kind: "bad", run: (x, n) => { x.status = "no"; x.note = n; return TOAST(x.no + " ditolak", n); } }, { key: "setuju", label: "Setujui", title: "Setujui booking?", desc: "Jadwal masuk ke kalender booking.", note: "none", confirm: "Ya, setujui", run: (x) => { x.status = "ok"; return TOAST(x.no + " disetujui"); } }],
     },
 };
@@ -60,7 +76,21 @@ export const guest = {
     tabs: [{ value: "aktif", label: "Akan datang", match: (g) => ["wait", "ok", "in"].includes(g.status) }, { value: "riwayat", label: "Riwayat", match: (g) => ["out", "no", "absent"].includes(g.status) }, { value: "all", label: "Semua", match: () => true }], tabsLabel: "Status kunjungan",
     search: { label: "Cari nama tamu atau instansi", placeholder: "Contoh: PT Contoh", text: (g) => [g.nama, g.instansi, g.perlu].join(" ") },
     cols: [{ label: "Nama Tamu", cell: (g) => g.nama, link: true, bold: true }, { label: "Asal Instansi", cell: (g) => g.instansi }, { label: "Tanggal", nowrap: true, cell: (g) => dayOf(g.hari) }, { label: "Jam", cell: (g) => g.jam }, { label: "Status", badge: (g) => GS[g.status] }], detail: gdetail(() => []),
-    create: { button: "Daftarkan tamu", title: "Daftarkan tamu", submit: "Daftarkan", fields: [{ k: "nama", label: "Nama tamu", req: true }, { k: "instansi", label: "Asal instansi", req: true }, { k: "jumlah", label: "Jumlah tamu", type: "number", req: true }, { k: "tgl", label: "Tanggal kunjungan", type: "date", req: true }, { k: "jam", label: "Jam kunjungan", req: true, ph: "09:00" }, { k: "perlu", label: "Keperluan", type: "textarea", req: true }], make: (v) => ({ ...gt(guests.length + 1, v.nama.trim(), v.instansi.trim(), "Pemohon contoh A", v.jam.trim(), v.perlu.trim(), "wait", { jumlah: Number(v.jumlah) }), hari: new Date(v.tgl + "T09:00:00") }), toast: (r) => TOAST("Tamu " + r.nama + " didaftarkan", "Menunggu approval HRGA.") },
+    create: { button: "Daftarkan tamu", page: "guest-baru" },
+};
+export const guestBaru = {
+    rows: guests, back: "guest", backLabel: "Kedatangan Tamu", title: "Daftarkan kedatangan tamu", description: "Isi data tamu dan jadwal kunjungannya. HRGA menyetujui lebih dulu, lalu satpam menerima jadwalnya.", submit: "Daftarkan tamu",
+    sections: [
+        { title: "Jenis kunjungan", fields: [{ k: "jenis", label: "Jumlah tamu", type: "choice", req: true, def: "individu", options: [{ value: "individu", label: "Individu atau bisnis", desc: "Cukup satu perwakilan." }, { value: "rombongan", label: "Rombongan", desc: "Pelajar atau mahasiswa, bisa mengisi banyak orang." }] }] },
+        { items: true },
+        { title: "Detail kunjungan", desc: "Kolom bertanda bintang wajib diisi.", fields: [{ k: "bertemu", label: "Bertemu dengan", req: true, ph: "Nama karyawan yang akan ditemui", hint: "Karyawan yang dihubungi saat tamu datang." }, { k: "tgl", label: "Rencana kedatangan", type: "date", req: true }, { k: "jam", label: "Estimasi jam kedatangan", type: "time", req: true }, { k: "perlu", label: "Keperluan tamu", type: "textarea", req: true, ph: "Tujuan kunjungan" }] },
+    ],
+    items: {
+        title: "Data tamu", desc: "Satu kotak untuk tiap orang.", noun: "Tamu", addLabel: "Tambah anggota rombongan", max: (v) => (v.jenis === "rombongan" ? 50 : 1), blank: () => ({ nama: "", instansi: "", identitas: "", telp: "" }),
+        cols: [{ k: "nama", label: "Nama lengkap tamu", req: true, ph: "Nama lengkap" }, { k: "instansi", label: "Perusahaan atau instansi", req: true, ph: "Nama perusahaan atau instansi" }, { k: "identitas", label: "No. identitas (KTP, SIM, atau paspor)", ph: "Boleh dikosongkan" }, { k: "telp", label: "No. telepon", ph: "Boleh dikosongkan" }],
+    },
+    make: (v, items) => ({ ...gt(guests.length + 1, items[0].nama.trim(), items[0].instansi.trim(), v.bertemu.trim(), v.jam.trim(), v.perlu.trim(), "wait", { jumlah: items.length }), hari: new Date(v.tgl + "T09:00:00") }),
+    toast: (r) => ({ title: "Tamu " + r.nama + " didaftarkan", desc: "Menunggu approval HRGA." }),
 };
 export const tamu = {
     crumb: "Other / Data Tamu (HRGA)", title: "Kedatangan Tamu (HRGA)", description: "Setujui atau tolak pendaftaran tamu dari karyawan dan pantau semua kunjungan.", unit: "tamu", rowLabel: (g) => g.nama,

@@ -3,7 +3,7 @@ import { sel } from "@/design/theme.js";
 import { MODES, WARM, mode, pickMode } from "@/design/themeMode.js";
 
 /*
- * Isi pilihan tema: tiga tombol Light, Dark, Warm. Memilih Warm memunculkan dua warna (Gading, Ladang Lima).
+ * Isi pilihan tema: tiga tombol Light, Dark, Warm. Memilih Warm memunculkan dua warna (Custom, ladangsehat.id).
  * Dipakai di menu pengguna (header) dan di popover ikon tema (halaman masuk).
  */
 </script>

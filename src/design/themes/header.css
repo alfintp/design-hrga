@@ -1,10 +1,14 @@
 /*
- * HEADER. Tetap (bukan pilihan): menyatu dengan halaman, warna sama dengan latar halaman, hanya dipisah garis tipis di bawah.
+ * HEADER. Tetap (bukan pilihan): menyatu dengan halaman, warna sama dengan latar halaman, dipisah garis tipis dan bayangan tipis di bawah.
+ * Bayangan menandai bahwa header berada di atas isi (header menempel saat isi menggulir), bukan hiasan. Di tema gelap bayangannya hitam
+ * yang lebih pekat karena bayangan berwarna teks akan tampak seperti cahaya.
  * Komponen: AppHeader.vue dan AppShell.vue. Komponen membaca --hdr-bg, --hdr-ink, --hdr-bd.
  */
 :root { --hdr-bg: hsl(var(--background)); --hdr-ink: hsl(var(--foreground)); --hdr-bd: 1px solid hsl(var(--border)); }
+:root { --hdr-sh: 0 1px 2px hsl(var(--foreground) / 0.05), 0 6px 12px -6px hsl(var(--foreground) / 0.12); }
+:root[data-th="C"] { --hdr-sh: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 12px -6px rgb(0 0 0 / 0.55); }
 
-.ds-hdr { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 20px; background: var(--hdr-bg); color: var(--hdr-ink); border-bottom: var(--hdr-bd); }
+.ds-hdr { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 20px; background: var(--hdr-bg); color: var(--hdr-ink); border-bottom: var(--hdr-bd); box-shadow: var(--hdr-sh); position: relative; z-index: 2; }
 .ds-icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 1px solid transparent; border-radius: var(--r-ctl); background: transparent; color: inherit; cursor: pointer; }
 .ds-icon-btn:hover { background: hsl(var(--muted)); }
 .ds-icon-btn[aria-pressed="true"] { background: hsl(var(--muted)); }
@@ -23,6 +27,10 @@
 .ds-pop--menu { width: 230px; padding: 6px; }
 .ds-pop-item { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: var(--r-ctl); color: hsl(var(--foreground)); font-weight: 600; text-decoration: none; }
 .ds-pop-item:hover { background: hsl(var(--muted)); }
+/* Menu Hubungi IT: tiap pilihan punya ikon di kotak tint aksen, titik status di ujung kanan. Warna mengikuti tema lewat --accent-ink dan --card. */
+.ds-pop-ic { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: var(--r-ctl); background: color-mix(in srgb, hsl(var(--accent-ink)) 14%, hsl(var(--card))); color: hsl(var(--accent-ink)); }
+.ds-pop-ic svg { width: 18px; height: 18px; }
+.ds-pop-item .tk-dot { margin-left: auto; }
 
 /* Pilihan tema untuk pengguna (ThemeSwitch.vue): ikon di header dan halaman masuk, isi pilihan muncul saat diklik */
 .ds-ts-pop { width: 280px; }
@@ -38,7 +46,7 @@
 .ds-avatar { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: var(--r-ctl); background: hsl(var(--muted)); color: hsl(var(--foreground)); font-weight: 600; font-size: calc(13px * var(--fs, 1)); }
 .ds-who-t b { display: block; white-space: nowrap; line-height: 1.25; font-weight: 600; font-size: calc(14px * var(--fs, 1)); }
 .ds-who-t small { display: block; line-height: 1.2; font-size: calc(12.5px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
-.ds-pop { z-index: 70; width: 300px; max-width: calc(100vw - 24px); padding: 14px; background: hsl(var(--popover)); color: hsl(var(--popover-foreground)); border: 1px solid hsl(var(--border)); border-radius: var(--r-card); box-shadow: 0 10px 30px rgb(0 0 0 / 0.18); }
+.ds-pop { z-index: 70; width: 300px; max-width: calc(100vw - 24px); padding: 14px; background: hsl(var(--popover)); color: hsl(var(--popover-foreground)); border: 1px solid hsl(var(--border)); border-radius: var(--r-card); box-shadow: 0 10px 30px hsl(var(--foreground) / 0.16); }
 .ds-pop-title { margin: 0 0 4px; font-family: var(--head); font-weight: var(--head-w); font-size: calc(15px * var(--fs, 1)); }
 .ds-pop-text { margin: 0; color: hsl(var(--muted-foreground)); font-size: calc(14px * var(--fs, 1)); }
 
@@ -94,6 +102,11 @@
     font: inherit; font-size: calc(14px * var(--fs, 1)); color: inherit;
 }
 .ds-ms input.ds-ms-input:focus-visible { outline: none !important; }
+/* Tooltip tombol header: warna dibalik dari halaman supaya terbaca di tema terang dan gelap, pintasan di sebelah kanan nama aksi. */
+.ds-tip { z-index: 80; display: inline-flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: var(--r-ctl); background: hsl(var(--foreground)); color: hsl(var(--background)); font-size: calc(13px * var(--fs, 1)); line-height: 1.3; box-shadow: 0 4px 12px hsl(0 0% 0% / 0.18); }
+.ds-tip-kbd { padding: 0 6px; border: 1px solid hsl(var(--background) / 0.45); border-radius: var(--r-badge); font: inherit; font-size: calc(12px * var(--fs, 1)); opacity: 0.9; }
+@media (prefers-reduced-motion: no-preference) { .ds-tip[data-state="delayed-open"], .ds-tip[data-state="instant-open"] { animation: ds-tip-in 120ms ease-out; } }
+@keyframes ds-tip-in { from { opacity: 0; } to { opacity: 1; } }
 .ds-ms-kbd { flex: none; padding: 1px 6px; border: 1px solid hsl(var(--input)); border-radius: var(--r-badge); font: inherit; font-size: calc(12px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
 .ds-ms:focus-within .ds-ms-kbd { display: none; }
 .ds-dd-pop.ds-ms-pop { min-width: max(var(--reka-combobox-trigger-width, 0px), 340px); max-height: min(480px, calc(100dvh - 90px)); }

@@ -10,9 +10,10 @@ import ChartColumns from "@/components/app/ChartColumns.vue";
 import PageHeader from "@/components/app/PageHeader.vue";
 import StatCard from "@/components/app/StatCard.vue";
 import { useToast } from "@/components/app/useToast.js";
+import { hrefFor } from "@/shims/router-state.js";
 
 /*
- * ERP Dashboard, modul Sales dan Distribution (Pages/Erp/Sales/Dashboard.vue di aplikasi asli): ringkasan penjualan dari faktur
+ * Modul Sales dan Distribution di ERP (Pages/Erp/Sales/Dashboard.vue di aplikasi asli), dibuka dari kartu Sales di halaman ERP Dashboard: ringkasan penjualan dari faktur
  * Accurate untuk satu periode. Pilihan periode cepat dan rentang tanggal, kartu ringkasan (penjualan, transaksi, SO belum ditutup,
  * faktur belum lunas), tren bulanan atau mingguan, dan faktur terbesar. Angka mengikuti periode yang dipilih. Data contoh.
  */
@@ -55,7 +56,7 @@ function setPreset(k) {
 
 <template>
     <div class="flex flex-col" :style="{ gap: 'calc(var(--gap) + 4px)' }">
-        <PageHeader crumb="Utama / ERP Dashboard" title="Sales dan Distribution" description="Ringkasan penjualan dari faktur Accurate untuk periode yang dipilih. Semua data di halaman ini adalah data contoh.">
+        <PageHeader crumb="Utama / ERP Dashboard / Sales dan Distribution" :back-href="hrefFor('/halaman/erp')" back-label="Kembali ke ERP Dashboard" title="Sales dan Distribution" description="Ringkasan penjualan dari faktur Accurate untuk periode yang dipilih. Semua data di halaman ini adalah data contoh.">
             <template #actions><Button type="button" variant="outline" @click="toast.push({ kind: 'info', title: 'Sinkronisasi disimulasikan', description: 'Data contoh, tidak terhubung ke Accurate.' })"><RefreshCw aria-hidden="true" />Sync dan log sync</Button></template>
         </PageHeader>
 

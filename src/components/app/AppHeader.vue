@@ -1,6 +1,6 @@
 <script setup>
-import { Bell, Headset, LogOut, Menu, PanelLeft, UserRound } from "lucide-vue-next";
-import { PopoverClose, PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from "reka-ui";
+import { Bell, FilePlus2, Headset, History, LogOut, Menu, PanelLeft, UserRound } from "lucide-vue-next";
+import { PopoverClose, PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger, TooltipContent, TooltipPortal, TooltipProvider, TooltipRoot, TooltipTrigger } from "reka-ui";
 import { Button } from "@/components/ui/button";
 import { hrefFor } from "@/shims/router-state.js";
 import { hitung } from "@/pages/tiket.js";
@@ -11,6 +11,7 @@ import TextSizeChoices from "./TextSizeChoices.vue";
 
 /*
  * Header halaman. Menu pembuka sidebar (layar sempit) dan tombol ciutkan (layar lebar) memakai nama yang terbaca.
+ * Kedua tombol punya tooltip berisi nama aksi dan pintasan Ctrl B (pintasannya dipasang di AppShell).
  * Warna dari --hdr-bg, --hdr-ink, --hdr-bd (menyatu dengan halaman). Pengguna di sini adalah data contoh.
  * Menu pengguna berisi tautan Profil, pilihan tema (Light, Dark, Warm), ukuran teks (Kecil, Sedang, Besar), dan tombol Keluar.
  * Hubungi IT membuka menu dua pilihan (Buat Laporan, Riwayat Laporan) seperti aplikasi asli; angka di tombol = laporan yang perlu perhatian.
@@ -24,12 +25,32 @@ const emit = defineEmits(["go", "toggle-rail", "open-menu"]);
 
 <template>
     <header class="ds-hdr">
-        <button type="button" class="ds-icon-btn ds-only-wide" :aria-pressed="rail" aria-label="Ciutkan sidebar" @click="emit('toggle-rail')">
-            <PanelLeft aria-hidden="true" />
-        </button>
-        <button type="button" class="ds-icon-btn ds-only-narrow" aria-label="Buka menu" @click="emit('open-menu')">
-            <Menu aria-hidden="true" />
-        </button>
+        <TooltipProvider :delay-duration="400" :skip-delay-duration="200">
+            <TooltipRoot>
+                <TooltipTrigger as-child>
+                    <button type="button" class="ds-icon-btn ds-only-wide" :aria-pressed="rail" :aria-label="rail ? 'Buka sidebar' : 'Ciutkan sidebar'" aria-keyshortcuts="Control+B" @click="emit('toggle-rail')">
+                        <PanelLeft aria-hidden="true" />
+                    </button>
+                </TooltipTrigger>
+                <TooltipPortal>
+                    <TooltipContent class="ds-tip" side="bottom" align="start" :side-offset="6">
+                        {{ rail ? "Buka sidebar" : "Ciutkan sidebar" }}<kbd class="ds-tip-kbd">Ctrl B</kbd>
+                    </TooltipContent>
+                </TooltipPortal>
+            </TooltipRoot>
+            <TooltipRoot>
+                <TooltipTrigger as-child>
+                    <button type="button" class="ds-icon-btn ds-only-narrow" aria-label="Buka menu" aria-keyshortcuts="Control+B" @click="emit('open-menu')">
+                        <Menu aria-hidden="true" />
+                    </button>
+                </TooltipTrigger>
+                <TooltipPortal>
+                    <TooltipContent class="ds-tip" side="bottom" align="start" :side-offset="6">
+                        Buka menu<kbd class="ds-tip-kbd">Ctrl B</kbd>
+                    </TooltipContent>
+                </TooltipPortal>
+            </TooltipRoot>
+        </TooltipProvider>
         <div class="ds-hdr-brand">
             <Logo4Pro />
             <p class="ds-hdr-tag">Profesional, Proactive<br />Productive, Progressive</p>
@@ -46,9 +67,9 @@ const emit = defineEmits(["go", "toggle-rail", "open-menu"]);
             </PopoverTrigger>
             <PopoverPortal>
                 <PopoverContent class="ds-pop ds-pop--menu" align="end" :side-offset="6">
-                    <a class="ds-pop-item" :href="hrefFor('/halaman/tiket-buat')">Buat Laporan</a>
+                    <a class="ds-pop-item" :href="hrefFor('/halaman/tiket-buat')"><span class="ds-pop-ic" aria-hidden="true"><FilePlus2 /></span>Buat Laporan</a>
                     <a class="ds-pop-item" :href="hrefFor('/halaman/tiket-saya')">
-                        Riwayat Laporan
+                        <span class="ds-pop-ic" aria-hidden="true"><History /></span>Riwayat Laporan
                         <template v-if="hitung().perhatian"><span class="tk-dot" aria-hidden="true"></span><span class="sr-only">({{ hitung().perhatian }} laporan perlu perhatian)</span></template>
                     </a>
                 </PopoverContent>

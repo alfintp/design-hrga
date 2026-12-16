@@ -138,7 +138,7 @@ const optionsOf = (f) => f.options.map((o) => ({ value: o, label: o }));
             </section>
 
             <Card class="ds-card">
-                <CardHeader class="pb-0">
+                <CardHeader class="pb-4">
                     <CardTitle class="dk-h"><FileSearch class="dk-h-ic" aria-hidden="true" />Riwayat pengajuan</CardTitle>
                 </CardHeader>
                 <CardContent>

@@ -98,3 +98,78 @@
     .bk-tl { --bk-lab: 150px; }
     .bk-range { flex-basis: 100%; margin: 4px 0 0; }
 }
+
+/* ===== Booking saya (daftar booking yang diajukan pengguna) ===== */
+.bs { display: flex; flex-direction: column; gap: 20px; }
+.bs-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.bs-h { margin: 0; font-family: var(--head); font-size: calc(18px * var(--fs, 1)); font-weight: var(--title-w); }
+.bs-grp { display: flex; flex-direction: column; gap: 10px; }
+.bs-gh { display: flex; align-items: center; gap: 8px; margin: 0; font-size: calc(14px * var(--fs, 1)); font-weight: 600; color: hsl(var(--muted-foreground)); }
+.bs-gh span { min-width: 22px; padding: 0 6px; border-radius: var(--r-badge); background: hsl(var(--muted)); text-align: center; font-size: calc(12.5px * var(--fs, 1)); font-variant-numeric: tabular-nums; }
+.bs-list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.bs-item { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: start; gap: 6px 16px; padding: 14px 16px; }
+.bs-item p { margin: 0; }
+.bs-date { display: flex; flex-direction: column; align-items: center; padding: 6px 0; border-radius: var(--r-ctl); background: hsl(var(--muted)); line-height: 1.15; }
+.bs-date span { font-size: calc(12.5px * var(--fs, 1)); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
+.bs-date b { font-family: var(--head); font-size: calc(26px * var(--fs, 1)); font-variant-numeric: tabular-nums; }
+.bs-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.bs-res { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-weight: 600; }
+.bs-res .bk-res-ic { color: var(--rc); }
+.bs-when { font-size: calc(14.5px * var(--fs, 1)); }
+.bs-jam { display: block; font-variant-numeric: tabular-nums; color: hsl(var(--muted-foreground)); }
+.bs-why { overflow-wrap: anywhere; }
+.bs-no { padding: 8px 10px; border-radius: var(--r-ctl); background: hsl(var(--muted)); font-size: calc(14px * var(--fs, 1)); }
+.bs-act { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.bs-conf { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 12px 14px; border: 1px solid hsl(var(--border)); border-radius: var(--r-ctl); background: hsl(var(--muted)); }
+.bs-conf p { font-weight: 600; }
+.bs-conf > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.bs-det { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr); gap: 8px 16px; margin: 0; padding: 12px 0 0; border-top: 1px solid hsl(var(--border)); }
+.bs-det dt { font-size: calc(14px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
+.bs-det dd { margin: 0; overflow-wrap: anywhere; }
+.bs-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 28px 20px; border: 1px dashed hsl(var(--border)); border-radius: var(--r-card); }
+.bs-empty-t { margin: 0; font-weight: 600; }
+.bs-empty-d { margin: 0 0 6px; color: hsl(var(--muted-foreground)); }
+.bk-me { margin-left: 8px; padding: 1px 8px; border: 1px solid hsl(var(--foreground)); border-radius: var(--r-badge); font-size: calc(12px * var(--fs, 1)); font-weight: 600; white-space: nowrap; }
+@media (max-width: 640px) {
+    .bs-item { grid-template-columns: 52px minmax(0, 1fr); padding: 12px; }
+    .bs-act { grid-column: 1 / -1; justify-content: stretch; }
+    .bs-act > * { flex: 1 1 0; }
+    .bs-det { grid-template-columns: 1fr; gap: 2px; }
+    .bs-det dd { margin-bottom: 8px; }
+}
+
+/* ===== Tambah booking (src/pages/BookingBaru.vue) ===== */
+.bb { display: flex; flex-direction: column; gap: 16px; width: 100%; min-width: 0; }
+.bb > * { min-width: 0; }
+.bb-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.bb-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 44px; padding: 14px 16px; border: 1px solid hsl(var(--border)); border-radius: var(--r-card); background: hsl(var(--card)); color: hsl(var(--foreground)); font: inherit; text-align: left; cursor: pointer; }
+.bb-opt:hover { background: hsl(var(--muted)); }
+.bb-opt[aria-pressed="true"] { border-color: hsl(var(--foreground)); box-shadow: inset 0 0 0 1px hsl(var(--foreground)); background: hsl(var(--muted)); }
+.bb-opt-ic { width: 24px; height: 24px; color: var(--rc); }
+.bb-opt-n { font-weight: 600; }
+.bb-opt-d { font-size: calc(13.5px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
+.bb-hint { margin: 12px 0 0; font-size: calc(14px * var(--fs, 1)); color: hsl(var(--muted-foreground)); }
+.bb-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); gap: 16px; align-items: start; }
+.bb-form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.bb-side { position: sticky; top: 16px; min-width: 0; }
+.bb-lbl { font-size: calc(14px * var(--fs, 1)); font-weight: 600; }
+.bb-seg { align-self: flex-start; flex-wrap: wrap; }
+.bb-warn { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 10px 12px; border: 1px solid hsl(var(--bad-ink)); border-radius: var(--r-ctl); font-weight: 600; color: hsl(var(--bad-ink)); }
+.bb-warn svg { width: 18px; height: 18px; flex: none; margin-top: 2px; }
+.bb-jad { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.bb-jad-i { padding: 10px 0; border-bottom: 1px solid hsl(var(--border)); }
+.bb-jad-i:first-child { padding-top: 0; }
+.bb-jad-i:last-child { padding-bottom: 0; border-bottom: 0; }
+.bb-jad-i[data-bentrok="true"] { margin: 0 -10px; padding: 10px; border: 2px solid hsl(var(--bad-ink)); border-radius: var(--r-ctl); }
+.bb-jad-i p { margin: 0; }
+.bb-jad-t { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bb-jad-d { color: hsl(var(--muted-foreground)); }
+.bb-jad-k { font-size: calc(14px * var(--fs, 1)); color: hsl(var(--muted-foreground)); overflow-wrap: anywhere; }
+.bb-free { margin: 0; color: hsl(var(--muted-foreground)); }
+@media (max-width: 1000px) {
+    .bb-cols { grid-template-columns: 1fr; }
+    .bb-side { position: static; }
+}
+@media (max-width: 640px), (pointer: coarse) {
+    .bk-chip { min-height: 44px; }
+}

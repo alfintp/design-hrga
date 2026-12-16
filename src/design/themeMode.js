@@ -3,7 +3,7 @@ import { Moon, Sun, Sunset } from "lucide-vue-next";
 import { sel } from "./theme.js";
 
 /*
- * Pilihan tema untuk pengguna (bukan untuk lab): tiga mode Light, Dark, Warm. Warm punya dua warna (Gading, Ladang Lima).
+ * Pilihan tema untuk pengguna (bukan untuk lab): tiga mode Light, Dark, Warm. Warm punya dua warna (Custom, ladangsehat.id).
  * Dipakai oleh ThemeChoices (isi pilihan) dan ThemeSwitch (ikon tema aktif). Memakai sel.th yang sama dengan panel Opsi.
  */
 export const MODES = [
@@ -12,8 +12,8 @@ export const MODES = [
     { m: "warm", n: "Warm", icon: Sunset },
 ];
 export const WARM = [
-    { k: "D", n: "Gading" },
-    { k: "E", n: "Ladang Lima" },
+    { k: "D", n: "Custom" },
+    { k: "E", n: "ladangsehat.id" },
 ];
 export const mode = computed(() => (sel.th === "C" ? "dark" : sel.th === "D" || sel.th === "E" ? "warm" : "light"));
 export const currentMode = computed(() => MODES.find((x) => x.m === mode.value));

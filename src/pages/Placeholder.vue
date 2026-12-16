@@ -9,7 +9,9 @@ import { hrefFor, routerState } from "@/shims/router-state.js";
  * menuju halaman yang sudah ada.
  */
 const id = computed(() => routerState.path.split("/")[2]);
-const name = computed(() => NAV.flatMap((g) => g.items).find((i) => i.id === id.value)?.t ?? "Halaman");
+// halaman tujuan yang bukan menu sidebar
+const EXTRA = { erpsc: "Supply Chain: Procurement" };
+const name = computed(() => NAV.flatMap((g) => g.items).find((i) => i.id === id.value)?.t ?? EXTRA[id.value] ?? "Halaman");
 </script>
 
 <template>

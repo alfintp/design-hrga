@@ -16,7 +16,7 @@ import { NAV } from "./nav.js";
 
 /*
  * Cari menu tanpa mouse. Ctrl+K (atau Cmd+K) memfokuskan kolom dan langsung membuka daftar menu tepat di bawahnya,
- * ketik untuk menyaring, panah untuk memilih, Enter untuk membuka, Escape untuk menutup. Bila belum ada yang disorot
+ * ketik nama menu atau nama grup (misalnya Finance) untuk menyaring, panah untuk memilih, Enter untuk membuka, Escape untuk menutup. Bila belum ada yang disorot
  * saat Enter, menu pertama yang cocok dibuka.
  */
 const emit = defineEmits(["go"]);
@@ -26,8 +26,16 @@ const search = ref("");
 const input = ref(null);
 
 const groups = computed(() => {
-    const q = search.value.trim().toLowerCase();
-    return NAV.map((g, gi) => ({ label: g.label || "Utama", gi, items: g.items.filter((it) => !q || it.t.toLowerCase().includes(q)) })).filter((g) => g.items.length);
+    // Setiap kata harus cocok dengan nama grup atau nama menu, jadi "finance" membuka semua menu Finance dan "finance rab" menyempit ke RAB.
+    const kata = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    // Grup yang namanya cocok naik ke atas, supaya "finance" menampilkan grup Finance sebelum menu lain yang judulnya memuat kata itu.
+    const cocok = (label) => kata.length > 0 && kata.some((k) => label.toLowerCase().includes(k));
+    return NAV.map((g, gi) => {
+        const label = g.label || "Utama";
+        return { label, gi, hit: cocok(label), items: g.items.filter((it) => kata.every((k) => (label + " " + it.t).toLowerCase().includes(k))) };
+    })
+        .filter((g) => g.items.length)
+        .sort((x, y) => Number(y.hit) - Number(x.hit) || x.gi - y.gi);
 });
 const flat = computed(() => groups.value.flatMap((g) => g.items));
 
@@ -88,7 +96,6 @@ defineExpose({ focusSearch });
                         <span v-if="it.soon" class="ds-item-soon">Segera</span>
                     </ComboboxItem>
                 </ComboboxGroup>
-                <p class="ds-ms-hint" aria-hidden="true">Panah untuk memilih, Enter untuk membuka, Esc untuk menutup</p>
             </ComboboxViewport>
         </ComboboxContent>
     </ComboboxRoot>
