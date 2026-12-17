@@ -26,11 +26,23 @@ export function applyToDocument() {
     el.setAttribute("data-t", sel.th === DARK_THEME ? "dark" : "light");
 }
 
+/*
+ * Beralih ke tema Dark otomatis memilih sidebar Terang, dan keluar dari Dark mengembalikan sidebar ke nilai awal (Gelap). Pengguna tetap bisa mengubahnya sesudahnya.
+ * Perubahan yang berasal dari alamat halaman ditandai (queryTheme) supaya sidebar yang tertulis di alamat tidak ditimpa.
+ */
+let queryTheme = false;
+const SIDEBAR_DI_DARK = "A";
+
 function readQuery(q) {
     let changed = false;
     Object.keys(DEFAULT_SEL).forEach((k) => {
         const v = q[k];
         if (v !== undefined && OPT[k].some((o) => o.k === v) && sel[k] !== v) {
+            if (k === "th") {
+                queryTheme = true;
+                if (q.sb === undefined && v === DARK_THEME && sel.th !== DARK_THEME) sel.sb = SIDEBAR_DI_DARK;
+                if (q.sb === undefined && v !== DARK_THEME && sel.th === DARK_THEME) sel.sb = DEFAULT_SEL.sb;
+            }
             sel[k] = v;
             changed = true;
         }
@@ -49,6 +61,17 @@ export function initTheme() {
     readQuery(routerState.query);
     applyToDocument();
     writeQuery();
+    watch(
+        () => sel.th,
+        (th, lama) => {
+            if (queryTheme) {
+                queryTheme = false;
+                return;
+            }
+            if (th === DARK_THEME && lama !== DARK_THEME) sel.sb = SIDEBAR_DI_DARK;
+            else if (th !== DARK_THEME && lama === DARK_THEME) sel.sb = DEFAULT_SEL.sb;
+        }
+    );
     watch(
         () => ({ ...sel }),
         () => {

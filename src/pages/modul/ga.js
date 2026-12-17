@@ -19,13 +19,13 @@ export const cls = R([
     cl(7, CAT[0], "AC Lobi", "Lantai 1", true, "approved"), cl(8, CAT[1], "Pintu darurat", "Plant A", false, "rejected", { ket: "Engsel longgar.", note: "Data lokasi kurang jelas, ulangi pengecekan." }),
 ]);
 const CLS = { pending: { label: "Menunggu approval", tone: "wait" }, approved: { label: "Disetujui", tone: "ok" }, rejected: { label: "Ditolak", tone: "bad" } };
-/* Data tambahan untuk menguji pagination: 108 checklist contoh (60 menunggu, 30 disetujui, 18 ditolak), berpola supaya hasilnya selalu sama. */
+/* Data tambahan untuk menguji pagination: 480 checklist contoh (280 menunggu, 130 disetujui, 70 ditolak), berpola supaya hasilnya selalu sama. */
 const BARANG = [["Pengecekan AC", ["AC ruang rapat", "AC lobi", "AC ruang kerja", "AC gudang"]], ["Pengecekan Bangunan", ["Plafon", "Pintu darurat", "Lantai", "Dinding"]], ["Pengecekan Kendaraan", ["Mobil operasional", "Motor kurir", "Forklift", "Truk box"]], ["Pengecekan Toilet", ["Toilet lantai 1", "Toilet lantai 2", "Toilet pria", "Toilet wanita"]], ["Pengecekan Ruangan", ["Ruang meeting", "Ruang kerja", "Lobi", "Kantin"]], ["Pengecekan Wastafel", ["Wastafel lobi", "Wastafel pantry", "Wastafel toilet", "Wastafel kantin"]]];
 const LOK = ["Lantai 1", "Lantai 2", "Plant A", "Plant B", "Gudang", "Parkiran", "Lobi", "Kantin"];
 const KET_NOK = ["Perlu perbaikan segera.", "Ada kerusakan ringan.", "Tidak berfungsi normal.", "Perlu penggantian komponen.", "Ada kebocoran.", "Berisik saat dipakai."];
-const GEN = Array.from({ length: 108 }, (_, k) => {
+const GEN = Array.from({ length: 480 }, (_, k) => {
     const i = 9 + k, [kat, brg] = BARANG[k % 6], nama = brg[(k >> 1) % 4] + " " + (1 + (k % 9));
-    const status = k < 60 ? "pending" : k < 90 ? "approved" : "rejected";
+    const status = k < 280 ? "pending" : k < 410 ? "approved" : "rejected";
     const row = cl(i, kat, nama, LOK[(k * 3) % 8] + (k % 2 ? ", Area " + "ABC"[k % 3] : ""), k % 3 === 0, status, { ket: KET_NOK[k % 6], note: status === "rejected" ? "Data kurang jelas, ulangi pengecekan." : "" });
     row.at = ago(k % 45);
     return row;

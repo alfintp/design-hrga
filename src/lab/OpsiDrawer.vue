@@ -29,7 +29,7 @@ watch(side, (v) => {
 }, { immediate: true });
 
 // Dimensi dikelompokkan per komponen, tiap dimensi hanya muncul sekali.
-const seen = new Set(["f", "s", "fs"]); // fs ikut disaring: ukuran teks dipilih pengguna lewat menu akun, bukan panel ini
+const seen = new Set(["f", "s", "fs", "sb"]); // fs ikut disaring: ukuran teks dipilih pengguna lewat menu akun, bukan panel ini. sb (Terang atau Gelap) dipindah ke atas, tepat di bawah Tema, karena paling sering diubah bersama tema
 const sections = COMPONENTS.map((c) => ({ id: c.id, title: c.title, dims: c.dims.filter((d) => !seen.has(d) && seen.add(d)) })).filter((s) => s.dims.length);
 
 async function toggle(v) {
@@ -72,6 +72,7 @@ onBeforeUnmount(() => {
             <p class="od-st">Tema</p>
             <ThemePicker class="od-tp" />
         </section>
+        <LabPicker :dims="['sb']" />
         <LabPicker :dims="['f', 's']" />
         <details v-for="s in sections" :key="s.id" class="od-det">
             <summary>{{ s.title }}</summary>

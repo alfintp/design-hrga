@@ -10,7 +10,7 @@ export const OPT = {
         { k: "B", n: "Light putih berkartu", g: "Light", sw: ["#F6F7F9", "#3A5CB8"], d: "Halaman abu sangat muda dengan kartu putih, jadi blok isi terpisah jelas. Tetap dominan putih. Warna hanya muncul di komponen kecil (tombol utama, status, grafik)." },
         { k: "C", n: "Dark arang", g: "Dark", sw: ["#12161C", "#84A6EA"], d: "Arang kebiruan, bukan hitam murni, supaya mata tidak lelah. Teks abu terang (bukan putih), aksen biru muda dan warna grafik diredam supaya tidak menyilaukan." },
         { k: "D", n: "Custom", g: "Warm", sw: ["#FFFCFB", "#42721C"], d: "Dibuat nyaman untuk dilihat lama: latar dan aksen hijau sama dengan Ladang Lima, teks cokelat lembut, kejenuhan rendah. Oren dari logo untuk status Menunggu." },
-        { k: "E", n: "ladangsehat.id", g: "Warm", sw: ["#FFEED6", "#3D6B3A"], d: "Warna pokok aplikasi utama: teks cokelat #4A3020, sidebar cokelat #8B5E3C, krem #FFEED6 sebagai tint, dan hijau #3D6B3A sebagai aksen." },
+        { k: "E", n: "ladangsehat.id", g: "Warm", sw: ["#FFEED6", "#4A3020"], d: "Warna pokok aplikasi utama: tombol dan teks cokelat tua #4A3020, sidebar cokelat #8B5E3C, krem #FFEED6 sebagai tint. Hijau hanya untuk status OK." },
     ],
     f: [
         { k: "A", n: "Inter", d: "Paling dikenal di aplikasi kerja. Angka rata (tabular) untuk tabel dan nomor dokumen, terbaca jelas di ukuran kecil." },
@@ -39,7 +39,6 @@ export const OPT = {
     p4: [
         { k: "A", n: "Header kiri", d: "Logo 4PRO dan tagline di header, di sebelah tombol sidebar. Terlihat di setiap halaman tanpa memakan ruang menu." },
         { k: "B", n: "Bawah sidebar", d: "Logo 4PRO dan tagline di dasar sidebar, header lebih lega. Hilang saat sidebar diciutkan jadi ikon." },
-        { k: "C", n: "Sembunyi", d: "Logo 4PRO tidak tampil di halaman aplikasi (tetap ada di halaman masuk). Kolom Cari menu tetap di tengah header." },
     ],
     tb: [
         { k: "A", n: "Garis tipis", d: "Baris dipisahkan garis tipis horizontal. Netral dan paling umum di ERP." },
@@ -89,8 +88,9 @@ export const DIM_NAME = {
     tps: "Posisi toast",
 };
 
+/* Nilai awal untuk pengguna yang baru membuka, dan nilai yang dipakai tombol Setel ulang komponen. Font Inter, bentuk Sedang, sidebar gelap, logo 4PRO di bawah sidebar, tabel garis tipis normal, tab segmen, label status solid kecil, pagination nomor lengkap, dialog tengah dengan ikon, toast kartu dengan judul di kanan atas. */
 export const DEFAULT_SEL = {
-    th: "B", f: "A", s: "B", fs: "A", sb: "A", gr: "A", p4: "A", tb: "A", dn: "A", tab: "A", bd: "A", pgn: "A", dlg: "A", tst: "A", tps: "C",
+    th: "B", f: "A", s: "B", fs: "A", sb: "B", gr: "A", p4: "B", tb: "A", dn: "A", tab: "B", bd: "B", pgn: "A", dlg: "B", tst: "C", tps: "A",
 };
 
 /* Tema gelap = pilihan C. Dipakai untuk atribut data-t (color-scheme, varian dark: milik Tailwind) dan penentuan tema awal. */

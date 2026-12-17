@@ -1,10 +1,10 @@
 /*
  * Dimensi 1: TEMA. 4 tema: Light (1, putih berkartu), Dark (1), Warm (2: Custom dan ladangsehat.id).
  * Light dominan putih: warna hanya untuk komponen kecil (aksen, status, grafik). Aksen Light dan Dark biru (keputusan 2026-12-07, setelah
- * aksen cokelat dicoba dan tidak cocok), grafik berwarna-warni. Warm memakai aksen redup (Custom hijau logo tua #3F7029, ladangsehat.id hijau #3D6B3A dari aplikasi utama).
+ * aksen cokelat dicoba dan tidak cocok), grafik berwarna-warni. Warm memakai aksen redup (Custom hijau logo tua #3F7029, ladangsehat.id cokelat tua #4A3020 dari aplikasi utama).
  * --accent-ink (teks aksen) dan --accent-fill (penanda, garis tab, batas kotak centang) bernilai sama dengan aksen di semua tema;
  * dipertahankan sebagai token supaya aksen terang di tema mana pun bisa dipisah dari aksen untuk teks bila diperlukan.
- * ladangsehat.id memakai krem #FFEED6 dari aplikasi utama sebagai tint (kepala tabel, hover, sidebar terang), kartu #FFFFFF di atas halaman #FFFCFB, aksen hijau #3D6B3A (hijau status OK aplikasi utama), teks cokelat #4A3020, dan sidebar gelap cokelat #8B5E3C.
+ * ladangsehat.id memakai krem #FFEED6 dari aplikasi utama sebagai tint (kepala tabel, hover, sidebar terang), kartu #FFFFFF di atas halaman #FFFCFB, tombol utama cokelat tua #4A3020 (--primary aplikasi utama), teks cokelat #4A3020, dan sidebar gelap cokelat #8B5E3C.
  * Nilai asli hex ada di komentar tiap baris. Format HSL tanpa pembungkus seperti app.css acuan, nama token shadcn:
  * ink=foreground, paper=background, surface=card, brand=primary, on-brand=primary-foreground, tint=muted/secondary/accent,
  * line=border, ctl-bd=input. Semua pasangan teks dan batas komponen sudah diperiksa saat dibuat (4,5:1 dan 3:1).
@@ -139,7 +139,7 @@
     --chart-7: 44.4 75.5% 32%; /* #8F6F14 */
 }
 
-/* E. ladangsehat.id. Warna pokok disamakan dengan aplikasi utama (2026-12-16): cokelat teks #4A3020, cokelat sidebar #8B5E3C, krem #FFFCFB dan #FFEED6, hijau #3D6B3A (hijau status OK aplikasi utama, dipakai sebagai aksen). Lapisan permukaan, garis, status Menunggu dan galat, serta grafik tidak diubah. */
+/* E. ladangsehat.id. Warna pokok disamakan dengan aplikasi utama (2026-12-16): cokelat teks #4A3020, cokelat sidebar #8B5E3C, krem #FFFCFB dan #FFEED6, tombol utama dan penanda aktif cokelat tua #4A3020 (--primary aplikasi utama; hijau #3D6B3A pada versi sebelumnya salah ambil, hijau hanya untuk status OK). Lapisan permukaan, garis, status Menunggu dan galat, serta grafik tidak diubah. */
 :root[data-th="E"] {
     --background: 15 100% 99.2%; /* #FFFCFB halaman, latar aplikasi utama: putih dengan sentuhan hangat */
     --foreground: 22.9 39.6% 20.8%; /* #4A3020 teks, cokelat tua aplikasi utama, 11,9:1 di atas halaman */
@@ -147,9 +147,9 @@
     --card-foreground: 22.9 39.6% 20.8%; /* #4A3020 */
     --popover: 0 0% 100%; /* #FFFFFF dialog, menu, dan daftar */
     --popover-foreground: 22.9 39.6% 20.8%; /* #4A3020 */
-    --primary: 116.3 29.7% 32.4%; /* #3D6B3A aksen, hijau aplikasi utama, 6,3:1 dengan teks putih */
-    --primary-foreground: 0 0% 100%; /* #FFFFFF teks di atas aksen */
-    --accent-ink: 116.3 29.7% 32.4%; /* #3D6B3A sama dengan aksen, 5,5:1 di atas tint */
+    --primary: 22.9 39.6% 20.8%; /* #4A3020 tombol utama, cokelat tua aplikasi utama (--primary di app.css), 12,1:1 dengan teks krem */
+    --primary-foreground: 35.1 100% 92%; /* #FFEED6 teks di atas tombol utama, 10,6:1 */
+    --accent-ink: 27.2 44.4% 33.1%; /* #7A512F tautan dan ikon aksen, cokelat sedang, 6,1:1 di atas tint dan 6,9:1 di atas kartu */
     --secondary: 35.1 100% 92%; /* #FFEED6 tint, krem aplikasi utama */
     --secondary-foreground: 22.9 39.6% 20.8%; /* #4A3020 */
     --muted: 35.1 100% 92%; /* #FFEED6 tint: kepala tabel, hover, penanda */
@@ -160,8 +160,8 @@
     --destructive-foreground: 0 0% 100%; /* #FFFFFF on-st */
     --border: 35 61.5% 84.7%; /* #F0DCC0 garis */
     --input: 30.8 33.3% 44.7%; /* #98734C batas kolom isian, 3:1 juga terhadap baris yang disorot (#FFEED6) */
-    --ring: 116.3 29.7% 32.4%; /* #3D6B3A fokus */
-    --accent-fill: 116.3 29.7% 32.4%; /* #3D6B3A penanda aktif */
+    --ring: 31.8 89.2% 36.5%; /* #B0620A fokus, sama dengan outline fokus aplikasi utama, 4,0:1 di atas tint */
+    --accent-fill: 22.9 39.6% 20.8%; /* #4A3020 penanda aktif */
     --sb-dark-bg: 25.8 39.7% 39%; /* #8B5E3C cokelat sidebar aplikasi utama */
     --sb-dark-ink: 0 0% 100%; /* #FFFFFF teks sidebar aplikasi utama, 5,6:1 */
     --sb-dark-muted: 35.1 100% 92%; /* #FFEED6 4,9:1 di atas sidebar */

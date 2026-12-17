@@ -36,11 +36,6 @@ const emailEl = ref(null);
 const passEl = ref(null);
 const heading = computed(() => (props.embedded ? "h2" : "h1"));
 const root = computed(() => (props.embedded ? "div" : "main"));
-// Sapaan mengikuti jam perangkat: pagi 04 sampai 10, siang 11 sampai 14, sore 15 sampai 17, selebihnya malam.
-const salam = computed(() => {
-    const j = new Date().getHours();
-    return j >= 4 && j < 11 ? "pagi" : j >= 11 && j < 15 ? "siang" : j >= 15 && j < 18 ? "sore" : "malam";
-});
 
 async function submit() {
     done.value = false;
@@ -83,8 +78,7 @@ async function submit() {
             <BrandLogo class="ds-login-logo" />
             <form class="ds-login-card" novalidate @submit.prevent="submit">
                 <div>
-                    <component :is="heading" :id="embedded ? undefined : 'judul-halaman'" :tabindex="embedded ? undefined : -1" class="ds-login-h">Masuk ke HRGA</component>
-                    <p class="ds-login-s">Selamat {{ salam }}. Gunakan akun kantor Anda.</p>
+                    <component :is="heading" :id="embedded ? undefined : 'judul-halaman'" :tabindex="embedded ? undefined : -1" class="ds-login-h">Masuk ke Ladang Lima</component>
                 </div>
 
                 <Alert v-if="done" class="ds-alert" variant="success" data-status="ok" role="status">
@@ -119,8 +113,8 @@ async function submit() {
 
                 <Button type="submit" variant="default" class="w-full" :disabled="loading">{{ loading ? "Memproses..." : "Masuk" }}</Button>
             </form>
-            <p class="ds-login-co">PT Ladang Sehat Indonesia</p>
             </div>
+            <p class="ds-login-co">PT Ladang Sehat Indonesia</p>
         </div>
     </component>
 </template>

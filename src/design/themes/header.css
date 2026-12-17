@@ -16,7 +16,7 @@
 .ds-hdr-search { position: relative; flex: 0 1 340px; min-width: 0; }
 .ds-hdr-sp { flex: 1; }
 .ds-hdr-brand { display: flex; align-items: center; gap: 8px; min-width: 0; margin-left: 4px; }
-:root[data-op4="B"] .ds-hdr-brand, :root[data-op4="C"] .ds-hdr-brand { display: none; }
+:root[data-op4="B"] .ds-hdr-brand { display: none; }
 .ds-hdr-brand .ds-l4 { --l4-h: 22px; }
 .ds-hdr-tag { margin: 0; padding-left: 8px; border-left: 2px solid hsl(var(--bad-ink)); color: hsl(var(--bad-ink)); font-size: calc(10.5px * var(--fs, 1)); line-height: 1.2; letter-spacing: 0.01em; text-transform: uppercase; white-space: nowrap; }
 .ds-hdr-it { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; flex: none; padding: 0 14px; border: 1px solid hsl(var(--border)); border-radius: var(--r-ctl); background: hsl(var(--muted)); color: inherit; font: inherit; font-size: calc(14px * var(--fs, 1)); font-weight: 600; cursor: pointer; }

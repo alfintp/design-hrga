@@ -35,3 +35,7 @@ html:root[data-sbt="dark"] .ds-sb .ds-bl.ds-bl--color .ds-bl-img-w { display: bl
 html:root[data-t="dark"] .ds-sb .ds-bl.ds-bl--color .ds-bl-img,
 html:root[data-t="dark"] .ds-sb .ds-bl.ds-bl--color .ds-bl-mono { display: none; }
 html:root[data-t="dark"] .ds-sb .ds-bl.ds-bl--color .ds-bl-img-w { display: block; }
+/* Tema Dark, halaman masuk: logo juga lambang berwarna dengan tulisan putih, sama dengan logo sidebar, bukan satu warna putih penuh. */
+html:root[data-t="dark"] .ds-login-logo .ds-bl-img,
+html:root[data-t="dark"] .ds-login-logo .ds-bl-mono { display: none; }
+html:root[data-t="dark"] .ds-login-logo .ds-bl-img-w { display: block; }
