@@ -4,7 +4,7 @@
  */
 :root[data-sbt="dark"] {
     --s-bg: hsl(var(--sb-dark-bg)); --s-ink: hsl(var(--sb-dark-ink)); --s-muted: hsl(var(--sb-dark-muted));
-    --s-act: rgb(255 255 255 / .12); --s-bd: rgb(255 255 255 / .12); --s-edge: 0; --s-focus: var(--accent-fill);
+    --s-act: rgb(255 255 255 / .12); --s-bd: rgb(255 255 255 / .12); --s-edge: 1px solid transparent; --s-focus: var(--accent-fill);
 }
 /* Tema Warm: aksen hijau hampir tak terlihat di atas sidebar gelap cokelat (1,1:1), jadi penanda aktif dan fokus memakai warna teks sidebar. */
 :root[data-sbt="dark"]:is([data-th="D"], [data-th="E"]) { --s-focus: hsl(var(--sb-dark-ink)); --s-marker: hsl(var(--sb-dark-ink)); }

@@ -111,7 +111,7 @@ function dismiss(t) {
                         <TableCell><Badge variant="outline" class="ds-status" data-status="info">{{ ACTION[t.act] }}</Badge></TableCell>
                         <TableCell>{{ t.pelapor }}</TableCell>
                         <TableCell class="whitespace-nowrap"><Badge variant="outline" class="ds-status" :data-status="overdue(t) ? 'bad' : 'wait'">{{ overdue(t) ? "Lewat " : "" }}{{ fmt(first(t).due) }}</Badge></TableCell>
-                        <TableCell class="text-right twn-act"><Button type="button" size="sm" :aria-label="'Selesaikan tugas ' + t.fas" @click="open(t)"><Check aria-hidden="true" />Mark as Completed</Button><Button type="button" size="sm" variant="outline" :aria-label="'Sembunyikan sementara ' + t.fas" @click="dismiss(t)">Dismiss for Now</Button></TableCell>
+                        <TableCell class="text-right twn-act"><Button type="button" size="sm" :aria-label="'Mark as Completed, ' + t.fas" @click="open(t)"><Check aria-hidden="true" />Mark as Completed</Button><Button type="button" size="sm" variant="outline" :aria-label="'Dismiss for Now, ' + t.fas" @click="dismiss(t)">Dismiss for Now</Button></TableCell>
                     </TableRow>
                 </TableBody>
             </Table>

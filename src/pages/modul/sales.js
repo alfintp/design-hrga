@@ -75,7 +75,7 @@ for (const r of cRows) {
     if (["mtg", "mtgdone", "capa", "capaok", "done"].includes(r.status)) r.meetings.push({ id: "m" + r.id, at: new Date(r.at.getTime() + 4 * 864e5), lokasi: "Ruang rapat QA", judul: "Pembahasan " + r.no, agenda: "Tinjau akar masalah dan tindakan perbaikan untuk complain " + r.no + ".", peserta: [cUsers[0].nama, cUsers[1].nama, cUsers[2].nama], by: "QA contoh", hasil: r.status === "mtg" ? "" : "Akar masalah teridentifikasi, tindakan disepakati.", hasilBy: r.status === "mtg" ? "" : "QA contoh", hasilAt: r.status === "mtg" ? null : new Date(r.at.getTime() + 4 * 864e5 + 36e5) });
     if (["capa", "capaok", "done"].includes(r.status)) r.capa = { deadline: new Date(r.at.getTime() + 16 * 864e5), rejected: null, items: [capaItem(r, 0, r.status === "done"), capaItem(r, 1, r.status === "done")] };
     // riwayat per item CAPA: dibuat saat CAPA dikirim, lalu ditandai selesai oleh PIC bila complain sudah selesai
-    r.capa.items.forEach((it, k) => { const d0 = new Date(r.at.getTime() + (8 + k) * 864e5); it.history = [{ action: "Item dibuat", user: "PIC contoh", at: d0, notes: "" }]; if (it.done) it.history.push({ action: "Ditandai selesai", user: it.pic || "PIC contoh", at: it.doneAt || new Date(d0.getTime() + 3 * 864e5), notes: it.doneNote || "" }); });
+    if (r.capa) r.capa.items.forEach((it, k) => { const d0 = new Date(r.at.getTime() + (8 + k) * 864e5); it.history = [{ action: "Item dibuat", user: "PIC contoh", at: d0, notes: "" }]; if (it.done) it.history.push({ action: "Ditandai selesai", user: it.pic || "PIC contoh", at: it.doneAt || new Date(d0.getTime() + 3 * 864e5), notes: it.doneNote || "" }); });
     if (r.status === "done") r.hasil = "Customer sudah dihubungi dan produk pengganti dikirim.";
 }
 export const complain = {

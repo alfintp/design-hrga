@@ -536,3 +536,12 @@ Penyelesaian kekurangan fitur (2026-12-16), semua data contoh:
 - Tes LMS: soal diambil dari bank soal course (Kelola Materi LMS, Soal) sehingga ikut berubah saat soal diedit, ditambah, atau dihapus. Course tanpa bank soal memakai delapan soal contoh (`modul/lmssample.js`).
 - Complain: tiap item CAPA punya History (dibuat, diperbarui, ditandai selesai) berisi pelaku, waktu, dan catatan. Unggah bukti sudah ada, hanya nama berkas yang dicatat.
 - Retur: tiap kartu tindakan berlabel peran yang menerimanya di aplikasi asli (Warehouse, Sales, QC Incoming, Finance, Produksi, QA/QC). Kartu rilis memakai teks asli: "Kirim Barang Pengganti" untuk tukar guling dan "Release Barang dari Inventaris" untuk retur.
+
+Penyesuaian 2026-12-17: warna kartu Digital Checklist dan domain ERP (token `--eh-c3` dan `--eh-c4` di modul.css) kini serumpun dengan tiap tema. ladangsehat.id memakai cokelat sidebar #8B5E3C (Driver) dan merah bata grafik (Security), Custom memakai biru dan cokelat logo LSI, Light dan Dark tetap biru dan ungu grafik. Di tema Dark, logo sidebar di atas dipakai putih penuh (lambang dan tulisan) di sidebar gelap maupun terang. Logo 4PRO di header dikecilkan dari 30 ke 22 px dengan tagline 10,5 px. Dicek di 390, 820, 1100, dan 1366 px: tanpa geseran samping dan tanpa tombol di bawah 40 px pada halaman Digital Checklist.
+
+
+**Penyesuaian 2026-12-17 (tab browser dan Shift Schedule).** Judul tab tetap "Ladang Lima" dan tidak berganti per halaman. Ikon tab memakai lambang bulat LSI berwarna (hijau, biru, oren) tanpa teks, dipotong penuh sampai tepi kanvas supaya terbaca sebesar mungkin: `public/favicon.png` (256 px), `public/favicon.ico` (16, 32, 48 px), dan `public/apple-touch-icon.png` (180 px), semuanya dari `src/assets/logo-lsi-lambang.png`. Tombol "+" tambah jadwal di Shift Schedule membesar dari 32 ke 44 px pada layar sempit (820 px ke bawah) atau perangkat sentuh, supaya memenuhi area ketuk minimum.
+
+Koreksi logo sidebar tema Dark (2026-12-17): putih penuh sebelumnya salah dibaca. Yang dimaksud adalah gambar yang sama dengan sidebar gelap di tema Light dan Warm, yaitu lambang berwarna dengan tulisan putih. Di tema Dark logo sidebar atas memakai gambar itu, baik sidebar gelap maupun terang.
+
+Sidebar gelap kini memakai tepi 1 px transparan (sebelumnya tanpa tepi), sama lebar dengan sidebar terang yang bergaris. Sebelumnya lebar isi berbeda 1 px sehingga logo atas bergeser setengah piksel dan tulisannya tampak sedikit beda antara sidebar terang dan gelap.

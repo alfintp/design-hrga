@@ -150,6 +150,7 @@
 .ss-it[data-n="3"] { border-left-color: hsl(var(--chart-5)); }
 .ss-add { align-self: flex-start; margin-top: auto; width: 32px; height: 32px; border: 1px dashed hsl(var(--input)); border-radius: var(--r-ctl); background: transparent; color: hsl(var(--muted-foreground)); font-size: 18px; line-height: 1; cursor: pointer; }
 .ss-add:hover { background: hsl(var(--muted)); color: hsl(var(--foreground)); }
+@media (max-width: 820px), (pointer: coarse) { .ss-add { width: 44px; height: 44px; } }
 .sa-srv { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; }
 .sa-srv li { display: grid; grid-template-columns: 110px minmax(0, 1fr) 44px; align-items: center; gap: 12px; }
 .sa-srv b { text-align: right; }
@@ -756,8 +757,10 @@
 
 /* ERP Dashboard: empat domain berwarna. Dua pertama memakai warna status (hijau, oren), dua berikutnya warna grafik biru dan ungu.
    Tema Custom menaruh ungu di urutan grafik kelima, jadi dipetakan sendiri. */
+/* Warna ketiga dan keempat (Driver, Security, domain ERP) dari isi tiap tema, supaya serumpun dengan hijau dan oranye status.
+   Light dan Dark: biru dan ungu grafik. Custom: biru dan cokelat logo LSI. ladangsehat.id: cokelat sidebar #8B5E3C dan merah bata grafik. */
 :root { --eh-c3: var(--chart-1); --eh-c4: var(--chart-4); }
-:root[data-th="D"] { --eh-c4: var(--chart-5); }
+:root[data-th="E"] { --eh-c3: var(--sb-dark-bg); --eh-c4: var(--chart-5); }
 
 /* Semester: lebar tombol aksi tetap dan penanda Aktifkan (hijau, ikon Power) atau Nonaktifkan (merah, ikon PowerOff) */
 .mp-rowact .sm-rw { width: 96px; justify-content: center; }

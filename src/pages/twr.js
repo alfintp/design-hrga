@@ -44,6 +44,9 @@ const R = (o) => ({
 
 export const twrStore = reactive({
     list: [
+        R({ fasilitas: "Pintu gudang belakang", at: ago(6), kategori: "Building", plant: "Surabaya SIER", area: "R. Purchase & Warehouse", jenis: "Kerusakan Sedang", keterangan: "Engsel pintu longgar, pintu sulit ditutup rapat.", dest: "GA", read: true }),
+        R({ fasilitas: "Exhaust fan toilet lantai 1", at: ago(9), kategori: "Fasilitas", plant: "Surabaya SIER", area: "Tamu", jenis: "Tidak Berfungsi", keterangan: "Kipas tidak berputar, ruangan pengap.", dest: "GA" }),
+        R({ fasilitas: "Kompresor angin line 3", at: ago(7), kategori: "Mesin / Alat", plant: "Pasuruan", area: "Workshop", jenis: "Aus / Usang", keterangan: "Tekanan tidak naik sampai batas, mesin berbunyi kasar.", dest: "PROTECH", reporter: "Pemohon contoh C", division: "Produksi", read: true }),
         R({ fasilitas: "AC Ruang Meeting Lt.2", at: ago(0), kategori: "Fasilitas", plant: "Surabaya SIER", area: "Meeting", jenis: "Tidak Berfungsi", keterangan: "AC tidak mengeluarkan udara dingin sejak pagi dan terdengar bunyi berdengung.", dest: "GA" }),
         R({ fasilitas: "Lampu area packing", at: ago(1), kategori: "Mesin / Alat", plant: "Surabaya SIER", area: "Packing Primer 1", jenis: "Aus / Usang", keterangan: "Tiga lampu TL mati sehingga area packing gelap.", dest: "PROTECH", reporter: "Pemohon contoh B", division: "Produksi" }),
         R({ fasilitas: "Keran wastafel kantin", at: ago(2), kategori: "Building", plant: "Surabaya SIER", area: "Dapur (Lt.2)", jenis: "Kerusakan Sedang", keterangan: "Keran bocor terus dan lantai licin.", dest: "GA", read: true }),
