@@ -3,7 +3,7 @@ import { DialogClose, DialogContent, DialogDescription, DialogOverlay, DialogPor
 import { Check, X } from "lucide-vue-next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { DEST, PELAPOR, PLAN_STATUS, STATUS, TINDAKAN, dateTime, dayOf, statusOf } from "@/pages/twr.js";
+import { DEST, PELAPOR, PLAN_STATUS, STATUS, TINDAKAN, dateTime, dayOf, isExpired, statusOf } from "@/pages/twr.js";
 
 /*
  * Detail laporan TWR (dipakai halaman pelapor dan Admin TWR). Menampilkan info fasilitas, keterangan, tanggapan admin, dan
@@ -11,7 +11,7 @@ import { DEST, PELAPOR, PLAN_STATUS, STATUS, TINDAKAN, dateTime, dayOf, statusOf
  * muncul bila admin=false dan laporan milik pengguna). Admin bisa menyelesaikan rencana yang sedang berjalan.
  */
 const props = defineProps({ report: { type: Object, default: null }, admin: { type: Boolean, default: false } });
-const emit = defineEmits(["close", "confirm", "complete", "process", "read"]);
+const emit = defineEmits(["close", "confirm", "complete", "process", "read", "unlock"]);
 const tind = (v) => TINDAKAN.find((t) => t.value === v)?.label || "";
 const mine = (r) => r.reporter === PELAPOR;
 </script>
@@ -26,6 +26,7 @@ const mine = (r) => r.reporter === PELAPOR;
                         <div class="prf-dh-t">
                             <DialogTitle class="prf-dh-n">{{ report.fasilitas }}</DialogTitle>
                             <Badge variant="outline" class="ds-status" :data-status="STATUS[statusOf(report)].tone">{{ STATUS[statusOf(report)].label }}</Badge>
+                            <Badge v-if="isExpired(report)" variant="outline" class="ds-status" data-status="bad">Kadaluarsa</Badge>
                         </div>
                         <DialogDescription id="tw-dm" class="prf-meta">{{ report.id }} / {{ DEST[report.dest] }} / {{ report.reporter }} ({{ report.division }}) / {{ dateTime(report.at) }}</DialogDescription>
                     </div>
@@ -42,6 +43,8 @@ const mine = (r) => r.reporter === PELAPOR;
                         <div><dt>Tanggal Dilaporkan</dt><dd>{{ dayOf(report.at) }}</dd></div>
                     </dl>
                     <section><h3 class="prf-h">Keterangan Kerusakan</h3><p class="tk-pre">{{ report.keterangan }}</p><p v-if="report.catatan" class="tk-sub">Catatan Tambahan Pelapor: {{ report.catatan }}</p></section>
+
+                    <section v-if="isExpired(report)" class="tk-note" data-tone="bad" role="status"><p class="tk-note-t">Kadaluarsa (harus dibuka Admin IT)</p><p class="tk-sub">Laporan ini menunggu tindakan lebih dari empat hari, jadi terkunci. Tombol Proses baru aktif setelah kuncinya dibuka.</p></section>
 
                     <section v-if="report.tindakan" class="tk-note" data-tone="info" aria-label="Detail tindakan admin">
                         <p class="tk-note-t">Detail Tindakan Admin: {{ tind(report.tindakan) }}</p>
@@ -76,7 +79,8 @@ const mine = (r) => r.reporter === PELAPOR;
 
                 <footer class="prf-df">
                     <Button type="button" variant="outline" @click="emit('close')">Tutup</Button>
-                    <div v-if="admin && statusOf(report) === 'pending'" class="prf-df-r">
+                    <div v-if="admin && isExpired(report)" class="prf-df-r"><Button type="button" variant="default" @click="emit('unlock')">Buka Kunci (Admin IT)</Button></div>
+                    <div v-else-if="admin && statusOf(report) === 'pending'" class="prf-df-r">
                         <Button v-if="!report.read" type="button" variant="outline" @click="emit('read')">Tandai sudah dibaca</Button>
                         <Button type="button" variant="default" @click="emit('process')">Proses laporan</Button>
                     </div>

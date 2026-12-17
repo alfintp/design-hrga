@@ -70,6 +70,19 @@ const CARD = {
     pickup: { t: "Ambil Barang dari Produksi", d: "Produksi telah selesai, ambil barang dan kirim ke customer atau simpan sebagai stok", btn: "Konfirmasi Pengambilan & Selesaikan" },
     ba: { t: "Buat Berita Acara Penolakan", d: "Barang ditolak QC, dokumentasikan dan tentukan tindak lanjut (musnahkan atau kembalikan ke supplier)", btn: "Simpan Berita Acara & Selesaikan" },
 };
+// Peran yang menerima kartu tindakan di aplikasi asli (ACTION A sampai L di Show.vue). Di lab kartu tampil untuk semua peran supaya
+// seluruh alur bisa dicoba, jadi peran hanya ditulis sebagai keterangan.
+const ROLE = {"receive":"Warehouse","confirm":"Sales","toqc":"Warehouse","qc":"QC Incoming","refund":"Finance","release":"Warehouse","prodin":"Produksi","progress":"Produksi","finalqc":"QA/QC","minus":"Sales","pickup":"Warehouse","ba":"Warehouse"};
+// Kartu rilis memakai teks berbeda untuk tukar guling (kirim barang pengganti) dan retur (keluarkan barang dari inventaris).
+const info = computed(() => {
+    const c = { ...CARD[card.value] };
+    if (card.value === "release") {
+        c.t = TG.value ? "Kirim Barang Pengganti" : "Release Barang dari Inventaris";
+        c.d = TG.value ? "Siapkan dan kirim barang pengganti ke customer, lalu tandai selesai" : "Finance telah memproses refund, keluarkan barang retur dari inventaris";
+        c.btn = TG.value ? "Kirim Barang Pengganti" : "Release Barang";
+    }
+    return c;
+});
 const DISP = [
     { value: "lanjut", label: "Release Barang" },
     { value: "reject", label: "Reject: buat Berita Acara & musnahkan atau kembalikan ke supplier" },
@@ -182,7 +195,7 @@ const PROG = { sedang_diproses: "Sedang Diproses", selesai: "Selesai Diproses" }
 
         <!-- Kartu tindakan sesuai status -->
         <section v-if="card" class="ds-card rs-card rs-act" :data-tone="card === 'confirm' ? 'bad' : 'ok'" :aria-labelledby="'rs-t-' + card">
-            <header><h2 :id="'rs-t-' + card" class="rs-h">{{ CARD[card].t }}</h2><p class="tk-sub">{{ CARD[card].d }}</p></header>
+            <header><h2 :id="'rs-t-' + card" class="rs-h">{{ info.t }}</h2><p class="tk-sub">{{ info.d }}</p><p class="rs-role"><Badge variant="outline" class="ds-status" data-status="info">Peran: {{ ROLE[card] }}</Badge><span class="tk-sub">Di aplikasi asli kartu ini hanya tampil untuk peran tersebut.</span></p></header>
             <form class="rs-form" novalidate @submit.prevent="submit">
                 <template v-if="card === 'receive'">
                     <div class="rs-fld"><Label for="rs-arr">Tanggal Kedatangan Aktual</Label><AppDateInput id="rs-arr" v-model="f.arrival" :aria-invalid="!!err.arrival || undefined" /><p v-if="err.arrival" class="tk-err" role="alert">{{ err.arrival }}</p></div>
@@ -226,7 +239,7 @@ const PROG = { sedang_diproses: "Sedang Diproses", selesai: "Selesai Diproses" }
                     <div class="rs-fld"><Label for="rs-fn">Catatan Finance <span class="tk-req" aria-hidden="true">*</span></Label><Textarea id="rs-fn" v-model="f.fnote" rows="3" placeholder="Nomor referensi transfer dan keterangan" :aria-invalid="!!err.fnote || undefined" /><p v-if="err.fnote" class="tk-err" role="alert">{{ err.fnote }}</p></div>
                 </template>
 
-                <template v-else-if="card === 'release'"><div class="rs-fld"><Label for="rs-rl">Catatan</Label><Textarea id="rs-rl" v-model="f.rel" rows="3" placeholder="Catatan rilis barang" /></div></template>
+                <template v-else-if="card === 'release'"><div class="rs-fld"><Label for="rs-rl">Catatan Release</Label><Textarea id="rs-rl" v-model="f.rel" rows="3" :placeholder="TG ? 'Keterangan pengiriman barang pengganti...' : 'Keterangan release barang dari gudang...'" /></div></template>
 
                 <template v-else-if="card === 'prodin'">
                     <dl class="rs-dl"><div><dt>Proses</dt><dd>{{ r.qc?.disp === "recoding" ? "Recoding" : r.qc?.disp === "repack" ? "Repack" : "Tukar Guling" }}</dd></div><div><dt>Lokasi</dt><dd>{{ r.qc?.site || "Pasuruan" }}</dd></div></dl>
@@ -268,7 +281,7 @@ const PROG = { sedang_diproses: "Sedang Diproses", selesai: "Selesai Diproses" }
                     <div class="rs-fld"><Label for="rs-ba">Isi Berita Acara <span class="tk-req" aria-hidden="true">*</span></Label><Textarea id="rs-ba" v-model="f.ba" rows="4" placeholder="Jelaskan kondisi barang dan tindak lanjut yang dipilih" :aria-invalid="!!err.ba || undefined" /><p v-if="err.ba" class="tk-err" role="alert">{{ err.ba }}</p></div>
                 </template>
 
-                <div class="rs-foot"><Button type="submit" :variant="card === 'confirm' ? 'destructive' : 'default'">{{ card === "progress" && f.prog === "selesai" ? "Selesaikan Produksi" : CARD[card].btn }}</Button></div>
+                <div class="rs-foot"><Button type="submit" :variant="card === 'confirm' ? 'destructive' : 'default'">{{ card === "progress" && f.prog === "selesai" ? "Selesaikan Produksi" : info.btn }}</Button></div>
             </form>
         </section>
 
@@ -306,7 +319,7 @@ const PROG = { sedang_diproses: "Sedang Diproses", selesai: "Selesai Diproses" }
 
         <section v-if="r.fqc" class="ds-card rs-card" aria-labelledby="rs-fq2"><h2 id="rs-fq2" class="rs-h">Pengecekan Akhir QA/QC <Badge variant="outline" class="ds-status" data-status="ok">Lulus</Badge></h2><dl class="rs-dl"><div><dt>Diperiksa Oleh</dt><dd>{{ r.fqc.by }}</dd></div><div><dt>Waktu</dt><dd>{{ dt(r.fqc.at) }}</dd></div></dl><p v-if="r.fqc.notes" class="rs-p">{{ r.fqc.notes }}</p></section>
         <section v-if="r.act" class="ds-card rs-card" aria-labelledby="rs-ac"><h2 id="rs-ac" class="rs-h">Tindakan Produk Minus</h2><dl class="rs-dl"><div><dt>Tindakan</dt><dd>{{ TINDAKAN.find((t) => t.value === r.act.tindakan).label }}</dd></div><div><dt>Ditentukan Oleh</dt><dd>{{ r.act.by }}</dd></div></dl><p v-if="r.act.notes" class="rs-p">{{ r.act.notes }}</p></section>
-        <section v-if="r.pick || r.rel" class="ds-card rs-card" aria-labelledby="rs-pk2"><h2 id="rs-pk2" class="rs-h">{{ r.pick ? "Pengambilan Barang" : "Rilis Barang" }}</h2><dl class="rs-dl"><div><dt>Diproses Oleh</dt><dd>{{ (r.pick || r.rel).by }}</dd></div><div><dt>Waktu</dt><dd>{{ dt((r.pick || r.rel).at) }}</dd></div></dl><p v-if="(r.pick || r.rel).notes" class="rs-p">{{ (r.pick || r.rel).notes }}</p></section>
+        <section v-if="r.pick || r.rel" class="ds-card rs-card" aria-labelledby="rs-pk2"><h2 id="rs-pk2" class="rs-h">{{ r.pick ? "Pengambilan Barang" : TG ? "Pengiriman Barang Pengganti" : "Release Barang" }}</h2><dl class="rs-dl"><div><dt>Diproses Oleh</dt><dd>{{ (r.pick || r.rel).by }}</dd></div><div><dt>Waktu</dt><dd>{{ dt((r.pick || r.rel).at) }}</dd></div></dl><p v-if="(r.pick || r.rel).notes" class="rs-p">{{ (r.pick || r.rel).notes }}</p></section>
         <section v-if="r.ba" class="ds-card rs-card" aria-labelledby="rs-bi"><h2 id="rs-bi" class="rs-h">Berita Acara</h2><p class="rs-p">{{ r.baNote || "Retur ini sudah masuk berita acara pemusnahan." }}</p></section>
     </div>
 </template>

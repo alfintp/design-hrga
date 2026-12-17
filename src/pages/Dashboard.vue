@@ -14,7 +14,10 @@ import DashBulanan from "@/pages/DashBulanan.vue";
 import DashDowntime from "@/pages/DashDowntime.vue";
 import DashMtcTugas from "@/pages/DashMtcTugas.vue";
 import DashObMtc from "@/pages/DashObMtc.vue";
+import DashHrgaAdmin from "@/pages/DashHrgaAdmin.vue";
+import DashNotOk from "@/pages/DashNotOk.vue";
 import DashQaqc from "@/pages/DashQaqc.vue";
+import DashTwrNotif from "@/pages/DashTwrNotif.vue";
 import StatCard from "@/components/app/StatCard.vue";
 import { hrefFor } from "@/shims/router-state.js";
 
@@ -169,6 +172,12 @@ const donut = computed(() => [{ label: "Tercapai (aktual)", value: Math.round(to
                     <DashMtcTugas />
 
                     <DashObMtc :p-label="pLabel" :periode="periode" />
+
+                    <DashTwrNotif />
+
+                    <DashNotOk :p-label="pLabel" :wilayah="wilayah" />
+
+                    <DashHrgaAdmin :p-label="pLabel" :periode="periode" />
                 </div>
 
                 <DashQaqc v-else-if="value === 'qaqc'" :p-label="pLabel" :w-label="wLabel" :wilayah="wilayah" :periode="periode" />

@@ -120,7 +120,7 @@ function submit() {
     } else if (t === "capa" || t === "editcapa") {
         cf.items.forEach((it, i) => { need("p" + i, !!it.problem.trim(), "Problem wajib diisi."); need("r" + i, !!it.root.trim(), "Root cause wajib diisi."); need("c" + i, !!it.corrective.trim(), "Corrective action wajib diisi."); need("i" + i, !!it.pic, "PIC wajib dipilih."); });
         if (Object.keys(err).length) return;
-        const items = cf.items.map((it) => ({ ...it, problem: it.problem.trim(), root: it.root.trim(), corrective: it.corrective.trim(), preventive: it.preventive.trim() }));
+        const items = cf.items.map((it, i) => ({ ...it, problem: it.problem.trim(), root: it.root.trim(), corrective: it.corrective.trim(), preventive: it.preventive.trim(), history: [...(x.capa?.items[i]?.history || []), { action: x.capa?.items[i] ? "Item diperbarui" : "Item dibuat", user: x.capa?.items[i] ? "QA contoh" : "PIC contoh", at: now(), notes: "" }] }));
         if (x.capa) { x.capa.items = items; x.capa.rejected = null; } else { const d = now(); d.setDate(d.getDate() + 14); x.capa = { deadline: d, rejected: null, items }; }
         if (t === "capa") { x.status = "capa"; log("CAPA dikirim", "PIC contoh"); say("CAPA dikirim", x.no); } else say("CAPA diperbarui", x.no);
     } else if (t === "tolak") {
@@ -144,6 +144,7 @@ const pickFile = (i, e) => { const f = e.target.files?.[0]; if (!f) return; if (
 function finish(i) {
     const x = r.value, it = x.capa.items[i];
     Object.assign(it, { done: true, doneAt: now(), doneNote: doneOf(i).note.trim(), file: doneOf(i).file });
+    (it.history ||= []).push({ action: "Ditandai selesai", user: it.pic, at: now(), notes: doneOf(i).note.trim() });
     delete done[i];
     if (x.capa.items.every((y) => y.done)) { x.status = "done"; log("Complain selesai", "QA contoh"); say("Complain selesai", "Semua item CAPA " + x.no + " sudah selesai."); }
     else say("Item CAPA #" + (i + 1) + " ditandai selesai", x.no);
@@ -232,6 +233,10 @@ const statusBadge = computed(() => CST[r.value.status]);
                     <div><dt>Problem</dt><dd>{{ it.problem }}</dd></div><div><dt>Root Cause</dt><dd>{{ it.root }}</dd></div><div><dt>Corrective Action</dt><dd>{{ it.corrective }}</dd></div><div><dt>Preventive Action</dt><dd>{{ it.preventive || "-" }}</dd></div>
                     <div><dt>PIC</dt><dd>{{ it.pic }}</dd></div><div v-if="it.done"><dt>Selesai pada</dt><dd>{{ dt(it.doneAt) }}</dd></div><div v-if="it.done && it.doneNote"><dt>Catatan Penyelesaian</dt><dd>{{ it.doneNote }}</dd></div><div v-if="it.done && it.file"><dt>File Bukti</dt><dd>{{ it.file }}</dd></div>
                 </dl>
+                <details v-if="it.history?.length" class="cx-hist">
+                    <summary>History ({{ it.history.length }})</summary>
+                    <ul><li v-for="(h, hi) in it.history" :key="hi"><b>{{ h.action }}</b> / {{ h.user }} pada {{ dt(h.at) }}<span v-if="h.notes" class="tk-sub">{{ h.notes }}</span></li></ul>
+                </details>
                 <form v-if="r.status === 'capaok' && !it.done" class="rs-form cx-fin" novalidate @submit.prevent="finish(i)">
                     <div class="rs-fld"><Label :for="'cx-n' + i">Catatan Penyelesaian</Label><Textarea :id="'cx-n' + i" v-model="doneOf(i).note" rows="2" placeholder="Catatan opsional..." /></div>
                     <div class="rs-fld"><Label :for="'cx-f' + i">Upload Bukti (opsional, max 2MB)</Label><input :id="'cx-f' + i" type="file" accept=".jpg,.jpeg,.png,.pdf" class="cx-file" @change="pickFile(i, $event)" /><p class="tk-sub">Format jpg, jpeg, png, atau pdf. Di lab hanya nama berkas yang dicatat, berkas tidak diunggah.</p></div>

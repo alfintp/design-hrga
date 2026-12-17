@@ -17,7 +17,7 @@ import TwrDetailDialog from "@/components/app/TwrDetailDialog.vue";
 import { useToast } from "@/components/app/useToast.js";
 import { sel as theme } from "@/design/theme.js";
 import { routerState } from "@/shims/router-state.js";
-import { DEST, JENIS_PEKERJAAN, MIN_NOTE, PETUGAS, STATUS, TINDAKAN, dayOf, hitung, mulaiBerikutnya, planCount, proses, selesaikanPlan, statusOf, tandaiDibaca, twrStore, ymd } from "./twr.js";
+import { DEST, JENIS_PEKERJAAN, MIN_NOTE, PETUGAS, STATUS, TINDAKAN, bukaKunci, dayOf, hitung, isExpired, mulaiBerikutnya, planCount, proses, selesaikanPlan, statusOf, tandaiDibaca, twrStore, ymd } from "./twr.js";
 
 /*
  * Admin TWR (Pages/FacilityDamageReport/Admin.vue di aplikasi asli): admin membaca laporan, memprosesnya dengan rencana kerja
@@ -62,6 +62,25 @@ const visible = computed(() => rows.value.slice((page.value - 1) * pageSize.valu
 watch([tab, dept, from, to, q, fstat, pageSize], () => (page.value = 1));
 const resetFilter = () => ((from.value = ""), (to.value = ""), (q.value = ""), (fstat.value = "all"));
 const tind = (v) => TINDAKAN.find((t) => t.value === v)?.label || "-";
+
+/* ===== buka kunci massal (Admin IT) ===== */
+// Laporan kadaluarsa terkunci. Di aplikasi asli hanya peran Admin IT yang bisa memilih dan membukanya, di lab tampil untuk semua.
+const picked = ref([]);
+const lockable = computed(() => rows.value.filter(isExpired));
+const allPicked = computed(() => lockable.value.length > 0 && picked.value.length === lockable.value.length);
+const togglePick = (r) => (picked.value = picked.value.includes(r.id) ? picked.value.filter((x) => x !== r.id) : [...picked.value, r.id]);
+const toggleAll = () => (picked.value = allPicked.value ? [] : lockable.value.map((r) => r.id));
+watch([tab, dept, from, to, q, fstat], () => (picked.value = []));
+const unlockAsk = ref(null);
+const askUnlock = (list) => (unlockAsk.value = list);
+function doUnlock() {
+    const list = unlockAsk.value;
+    bukaKunci(list);
+    picked.value = picked.value.filter((id) => !list.some((r) => r.id === id));
+    detail.value = null;
+    unlockAsk.value = null;
+    toast.push({ kind: "ok", title: list.length + " laporan dibuka kuncinya", description: "Laporan bisa diproses lagi. Data contoh, tidak tersimpan ke server." });
+}
 
 /* ===== proses laporan ===== */
 const proc = ref(null);
@@ -156,6 +175,10 @@ const bacaCepat = (r) => {
                     </div>
 
                     <div class="ds-card overflow-hidden">
+                        <div v-if="tab === 'pending' && picked.length" class="mp-bulk" role="status">
+                            <p>{{ picked.length }} laporan dipilih</p>
+                            <div><Button type="button" variant="ghost" size="sm" @click="picked = []">Batal</Button><Button type="button" size="sm" @click="askUnlock(lockable.filter((r) => picked.includes(r.id)))">Buka Kunci Massal</Button></div>
+                        </div>
                         <div v-if="!rows.length" class="tk-empty"><p class="tk-empty-t">{{ anyFilter ? "Tidak ada laporan yang cocok" : tab === "pending" ? "Tidak ada laporan yang menunggu" : "Belum ada laporan" }}</p><p>{{ anyFilter ? "Ubah tanggal atau kata kunci." : "Laporan baru dari pelapor akan muncul di sini." }}</p></div>
                         <template v-else>
                             <div class="tk-tbl">
@@ -163,6 +186,7 @@ const bacaCepat = (r) => {
                                     <TableCaption class="sr-only">Daftar laporan {{ DEST[dept] }} pada tab {{ tab === "pending" ? "Menunggu Tindakan" : "Sudah Diproses" }}. Data contoh.</TableCaption>
                                     <TableHeader>
                                         <TableRow>
+                                            <TableHead v-if="tab === 'pending'" scope="col" class="mp-chk"><label class="mp-chkl"><input type="checkbox" :checked="allPicked" :disabled="!lockable.length" aria-label="Pilih semua laporan kadaluarsa" @change="toggleAll" /></label></TableHead>
                                             <TableHead scope="col">Fasilitas & Pelapor</TableHead><TableHead scope="col">Lokasi & Kategori</TableHead>
                                             <template v-if="tab === 'pending'"><TableHead scope="col">Kerusakan</TableHead><TableHead scope="col">Tanggal</TableHead></template>
                                             <template v-else><TableHead scope="col">Tindakan & Delegasi</TableHead><TableHead scope="col">Status & Plan</TableHead><TableHead scope="col">Status</TableHead></template>
@@ -171,7 +195,8 @@ const bacaCepat = (r) => {
                                     </TableHeader>
                                     <TableBody>
                                         <TableRow v-for="r in visible" :key="r.id">
-                                            <TableCell><p class="font-semibold">{{ r.fasilitas }}</p><p class="tk-sub">{{ r.reporter }}, {{ r.division }}</p></TableCell>
+                                            <TableCell v-if="tab === 'pending'" class="mp-chk"><label v-if="isExpired(r)" class="mp-chkl"><input type="checkbox" :checked="picked.includes(r.id)" :aria-label="'Pilih ' + r.fasilitas" @change="togglePick(r)" /></label></TableCell>
+                                            <TableCell><p class="font-semibold">{{ r.fasilitas }} <Badge v-if="isExpired(r)" variant="outline" class="ds-status" data-status="bad">Kadaluarsa</Badge></p><p class="tk-sub">{{ r.reporter }}, {{ r.division }}</p></TableCell>
                                             <TableCell>{{ r.plant }} - {{ r.area }}<p class="tk-sub">{{ r.kategori }}</p></TableCell>
                                             <template v-if="tab === 'pending'">
                                                 <TableCell>{{ r.jenis }}<p v-if="!r.read" class="tk-sub">Belum dibaca</p></TableCell>
@@ -185,7 +210,8 @@ const bacaCepat = (r) => {
                                             <TableCell class="text-right">
                                                 <div class="kp-act">
                                                     <Button type="button" size="sm" variant="outline" :aria-label="'Lihat detail ' + r.fasilitas" @click="detail = r"><Eye aria-hidden="true" />Detail</Button>
-                                                    <Button v-if="tab === 'pending'" type="button" size="sm" variant="default" :aria-label="'Proses ' + r.fasilitas" @click="openProcess(r)">Proses</Button>
+                                                    <Button v-if="tab === 'pending' && !isExpired(r)" type="button" size="sm" variant="default" :aria-label="'Proses ' + r.fasilitas" @click="openProcess(r)">Proses</Button>
+                                                    <Badge v-else-if="tab === 'pending'" variant="outline" class="ds-status" data-status="bad">Expired</Badge>
                                                     <Button v-if="tab === 'pending' && !r.read" type="button" size="sm" variant="ghost" :aria-label="'Tandai ' + r.fasilitas + ' sudah dibaca'" @click="bacaCepat(r)">Tandai dibaca</Button>
                                                 </div>
                                             </TableCell>
@@ -200,7 +226,19 @@ const bacaCepat = (r) => {
             </template>
         </AppTabs>
 
-        <TwrDetailDialog :report="detail" admin @close="detail = null" @complete="askDone" @read="tandaiDibaca(detail)" @process="openProcess(detail)" />
+        <TwrDetailDialog :report="detail" admin @close="detail = null" @complete="askDone" @read="tandaiDibaca(detail)" @process="openProcess(detail)" @unlock="askUnlock([detail])" />
+
+        <!-- ===== buka kunci ===== -->
+        <DialogRoot :open="!!unlockAsk" @update:open="(v) => !v && (unlockAsk = null)">
+            <DialogPortal>
+                <DialogOverlay class="ds-dlg-overlay prf-ov2" />
+                <DialogContent v-if="unlockAsk" class="ds-dlg ds-dlg--vA prf-dlg2" aria-describedby="tw-ud">
+                    <div class="ds-dlg-head"><div><DialogTitle class="ds-dlg-title">Buka kunci {{ unlockAsk.length }} laporan terpilih?</DialogTitle><DialogDescription id="tw-ud" class="ds-dlg-desc">Laporan yang kadaluarsa dibuka agar admin bisa memprosesnya lagi.</DialogDescription></div></div>
+                    <DialogClose as-child><button type="button" class="ds-dlg-x" aria-label="Tutup"><X aria-hidden="true" /></button></DialogClose>
+                    <div class="ds-dlg-foot"><Button type="button" variant="outline" @click="unlockAsk = null">Batal</Button><Button type="button" variant="default" @click="doUnlock">Ya, buka kunci</Button></div>
+                </DialogContent>
+            </DialogPortal>
+        </DialogRoot>
 
         <!-- ===== proses laporan ===== -->
         <DialogRoot :open="!!proc" @update:open="(v) => !v && (proc = null)">

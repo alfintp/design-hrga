@@ -65,6 +65,11 @@ export function statusOf(r) {
     if (!r.plans.length) return "pending";
     return r.plans.every((p) => p.status === "done") ? "completed" : "processed";
 }
+// Laporan yang menunggu tindakan lebih dari empat hari kadaluarsa dan terkunci, hanya Admin IT yang bisa membukanya (aturan asli
+// dihitung server, angka empat hari adalah tebakan untuk lab). HARI_INI dipatok supaya data contoh tidak berubah tiap hari.
+export const HARI_INI = new Date(2026, 11, 7, 12);
+export const isExpired = (r) => statusOf(r) === "pending" && !r.unlocked && (HARI_INI - r.at) / 864e5 > 4;
+export const bukaKunci = (list) => list.forEach((r) => { r.unlocked = true; });
 export function tambah(f, dest) {
     const r = R({ fasilitas: f.fasilitas.trim(), at: new Date(), kategori: f.kategori, plant: f.plant, area: f.area, jenis: f.jenis, keterangan: f.keterangan.trim(), catatan: f.catatan.trim(), dest });
     r.id = "TWR-" + String(Math.max(...twrStore.list.map((x) => +x.id.slice(4))) + 1).padStart(4, "0");

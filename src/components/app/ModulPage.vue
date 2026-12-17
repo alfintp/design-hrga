@@ -50,8 +50,8 @@ if (asPage) watch(() => routerState.path.split("/")[3], (id) => { if (routerStat
 
 
 const rows = computed(() => c.rows);
-const tabRows = (t) => rows.value.filter((r) => t.match(r));
-const tabs = computed(() => (c.tabs || []).map((t) => ({ value: t.value, label: t.label, count: tabRows(t).length })));
+const tabRows = (t) => (t.match ? rows.value.filter((r) => t.match(r)) : []);
+const tabs = computed(() => (c.tabs || []).map((t) => ({ value: t.value, label: t.label, count: t.match ? tabRows(t).length : undefined })));
 const curTab = computed(() => c.tabs?.find((t) => t.value === tab.value));
 // kolom bisa berbeda per tab (properti cols pada tab), bila tidak ada dipakai cols halaman
 const colsNow = computed(() => curTab.value?.cols || c.cols);
@@ -60,7 +60,7 @@ const anyFilter = computed(() => !!(q.value || Object.values(fv).some(Boolean)))
 const filtered = computed(() => {
     const s = q.value.trim().toLowerCase();
     return rows.value
-        .filter((r) => !curTab.value || curTab.value.match(r))
+        .filter((r) => !curTab.value?.match || curTab.value.match(r))
         .filter((r) => !curSeg.value || curSeg.value.match(r))
         .filter((r) => !s || (c.search?.text(r) || "").toLowerCase().includes(s))
         .filter((r) => (c.filters || []).every((f) => !fv[f.key] || f.test(r, fv[f.key])))
@@ -202,7 +202,7 @@ const headAction = (a) => {
     toast.push({ kind: "info", title: out.title || a.label, description: (out.desc || "Data contoh.") });
 };
 // hitungan chip dihitung dari baris tab yang sedang dibuka, tanpa filter chip itu sendiri
-const chipN = (f, v) => rows.value.filter((r) => (!curTab.value || curTab.value.match(r)) && (!v || f.test(r, v))).length;
+const chipN = (f, v) => rows.value.filter((r) => (!curTab.value?.match || curTab.value.match(r)) && (!v || f.test(r, v))).length;
 const opts = (f) => (f.options || []).map((o) => (typeof o === "string" ? { value: o, label: o } : o));
 </script>
 
@@ -239,7 +239,8 @@ const opts = (f) => (f.options || []).map((o) => (typeof o === "string" ? { valu
         <component :is="c.tabs ? AppTabs : 'div'" v-bind="c.tabs ? { modelValue: tab, tabs, label: c.tabsLabel || 'Status' } : {}" @update:model-value="tab = $event">
             <template #default>
                 <div class="flex flex-col gap-4 pt-1">
-                    <div v-if="c.search || c.filters" class="ds-flt" role="search" :aria-label="'Filter ' + c.title">
+                    <component :is="curTab.view" v-if="curTab?.view" :rows="rows" />
+                    <div v-if="!curTab?.view && (c.search || c.filters)" class="ds-flt" role="search" :aria-label="'Filter ' + c.title">
                         <div class="ds-flt-row">
                             <div v-if="c.search" class="ds-flt-field ds-flt-q">
                                 <Label for="mp-q">{{ c.search.label }}</Label>
@@ -259,12 +260,12 @@ const opts = (f) => (f.options || []).map((o) => (typeof o === "string" ? { valu
                         <p v-if="dataState.v === 'ready'" class="ds-flt-sum" role="status">{{ filtered.length }} {{ c.unit || "data" }} cocok dengan pencarian (data contoh)</p>
                     </div>
 
-                    <section v-if="c.rules && (!c.rules.tab || c.rules.tab === tab)" class="mp-rules" :aria-label="c.rules.title">
+                    <section v-if="!curTab?.view && c.rules && (!c.rules.tab || c.rules.tab === tab)" class="mp-rules" :aria-label="c.rules.title">
                         <h2>{{ c.rules.title }}</h2>
                         <dl><div v-for="it in c.rules.items" :key="it.k"><dt>{{ it.k }}</dt><dd>{{ it.v }}</dd></div></dl>
                     </section>
 
-                    <div class="ds-card overflow-hidden">
+                    <div v-if="!curTab?.view" class="ds-card overflow-hidden">
                         <div v-if="dataState.v === 'loading'" class="mp-skel" role="status" aria-live="polite">
                             <p class="mp-skel-t">Memuat daftar {{ c.unit || "data" }}...</p>
                             <div v-for="n in 6" :key="n" class="mp-skel-row" aria-hidden="true"><i></i><i></i><i></i><i></i></div>

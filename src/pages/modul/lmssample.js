@@ -1,0 +1,11 @@
+/* Delapan soal contoh LMS (K3 dan keamanan pangan), dipakai halaman tes dan snapshot riwayat semester. Data contoh. */
+export const SAMPLE = [
+    { q: "Apa yang pertama kali harus dilakukan saat mendengar alarm kebakaran di area kerja?", o: ["Melanjutkan pekerjaan sampai selesai", "Menghentikan pekerjaan dan menuju titik kumpul lewat jalur evakuasi", "Mengambil barang pribadi di loker", "Menunggu instruksi lewat pesan singkat"], k: 1 },
+    { q: "Alat pelindung diri apa yang wajib dipakai saat masuk area produksi?", o: ["Penutup kepala, masker, dan sarung tangan sesuai area", "Hanya sepatu biasa", "Jam tangan dan perhiasan", "Tidak ada yang wajib"], k: 0 },
+    { q: "Lantai licin karena tumpahan cairan di lorong. Tindakan yang tepat adalah...", o: ["Melompatinya dengan hati-hati", "Mengabaikannya karena bukan tanggung jawab sendiri", "Memberi tanda peringatan dan melapor ke petugas kebersihan atau atasan", "Menutupnya dengan kardus lalu pergi"], k: 2 },
+    { q: "Kapan tangan harus dicuci di area pengolahan pangan?", o: ["Hanya saat terlihat kotor", "Sebelum mulai bekerja, setelah dari toilet, dan setelah memegang bahan mentah", "Setiap akhir pekan", "Hanya sebelum makan siang"], k: 1 },
+    { q: "Menemukan kabel listrik terkelupas pada mesin. Apa yang dilakukan?", o: ["Membungkusnya dengan selotip dan lanjut bekerja", "Mematikan mesin bila aman, memasang tanda, dan melapor ke teknisi", "Menyentuhnya untuk memastikan masih mengalir listrik", "Membiarkannya sampai jadwal perawatan"], k: 1 },
+    { q: "Berapa batas angkat beban manual yang disarankan agar punggung aman?", o: ["Berapa pun asal kuat", "Sesuai ketentuan perusahaan, dan gunakan alat bantu bila lebih berat", "Selalu di atas 50 kg", "Tidak ada batas"], k: 1 },
+    { q: "Insiden hampir celaka (near miss) sebaiknya...", o: ["Dilaporkan agar penyebabnya bisa diperbaiki", "Disembunyikan karena tidak ada korban", "Dibicarakan saat makan siang saja", "Dilaporkan hanya bila terulang tiga kali"], k: 0 },
+    { q: "Apa fungsi lembar data keselamatan (SDS) pada bahan kimia?", o: ["Hiasan di ruang gudang", "Memberi informasi bahaya, cara penanganan, dan pertolongan pertama", "Daftar harga bahan", "Jadwal pengiriman bahan"], k: 1 },
+];

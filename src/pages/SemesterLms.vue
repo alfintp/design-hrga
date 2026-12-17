@@ -11,6 +11,7 @@ import AppSelect from "@/components/app/AppSelect.vue";
 import PageHeader from "@/components/app/PageHeader.vue";
 import { useToast } from "@/components/app/useToast.js";
 import { hrefFor, routerState } from "@/shims/router-state.js";
+import { SAMPLE } from "@/pages/modul/lmssample.js";
 
 /*
  * Semester LMS (Admin/Lms/Semesters.vue dan SemesterUserHistory.vue di aplikasi asli). Pilih tahun, lalu tiap semester punya kartu:
@@ -91,6 +92,15 @@ const bukaTahun = () => { tahunBaru.value = ""; tahunErr.value = ""; tahunOpen.v
 /* ===== Riwayat user (halaman sendiri) ===== */
 const rwSem = computed(() => semesters.find((s) => s.id === routerState.path.split("/")[3]));
 const rwUser = computed(() => rwSem.value?.users.find((u) => u.id === routerState.path.split("/")[4]));
+const OP = ["A", "B", "C", "D"];
+// Snapshot soal dan jawaban per percobaan (aslinya tersimpan saat percobaan selesai). Jumlah jawaban benar mengikuti nilai, urutan
+// benar dan salah dibuat tetap. Percobaan paling lama dibuat tanpa snapshot, seperti percobaan lama di aplikasi asli.
+function snap(a) {
+    const n = SAMPLE.length;
+    const benar = Math.round((a.score / 100) * n);
+    return SAMPLE.map((q, i) => { const ok = (i * 3) % n < benar; return { no: i + 1, q: q.q, o: q.o, k: q.k, pilih: ok ? q.k : (q.k + 1 + (i % 3)) % 4, ok }; });
+}
+const snapOf = (a, i) => (i === riwayat.value.length - 1 ? null : snap(a));
 const riwayat = computed(() => (rwSem.value && rwUser.value ? rwUser.value.attempts : []));
 </script>
 
@@ -106,9 +116,20 @@ const riwayat = computed(() => (rwSem.value && rwUser.value ? rwUser.value.attem
             <h2 id="sm-rw" class="prf-h">Semua Percobaan</h2>
             <p class="tk-sub">Urut dari terbaru ke terlama.</p>
             <ul v-if="riwayat.length" class="sm-rw">
-                <li v-for="a in riwayat" :key="a.id">
+                <li v-for="(a, ai) in riwayat" :key="a.id">
                     <div><p class="sm-rw-t">{{ a.course }}</p><p class="tk-sub">{{ a.at }}</p></div>
                     <div class="sm-rw-s"><Badge variant="outline" class="ds-status" :data-status="a.score >= rwSem.kkm ? 'ok' : 'bad'">{{ a.score >= rwSem.kkm ? "Lulus" : "Remedial" }}</Badge><b>{{ a.score }}</b></div>
+                    <details v-if="snapOf(a, ai)" class="sm-snap">
+                        <summary>Lihat snapshot soal dan jawaban</summary>
+                        <ol class="sm-snap-l">
+                            <li v-for="x in snapOf(a, ai)" :key="x.no">
+                                <p class="sm-snap-q">{{ x.no }}. {{ x.q }}</p>
+                                <p class="sm-snap-a">Jawaban user: <b>{{ OP[x.pilih] }}</b> / {{ x.o[x.pilih] }} <Badge variant="outline" class="ds-status" :data-status="x.ok ? 'ok' : 'bad'">{{ x.ok ? "Benar" : "Salah" }}</Badge></p>
+                                <p class="sm-snap-a">Jawaban benar: <b>{{ OP[x.k] }}</b> / {{ x.o[x.k] }}</p>
+                            </li>
+                        </ol>
+                    </details>
+                    <p v-else class="tk-sub sm-snap-n">Snapshot tidak tersedia untuk percobaan lama ini. Nilai dan jawaban tersimpan tetap dipertahankan.</p>
                 </li>
             </ul>
             <div v-else class="tk-empty"><p class="tk-empty-t">Belum ada percobaan</p><p>User belum memiliki percobaan pada semester ini.</p></div>
