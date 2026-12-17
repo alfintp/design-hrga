@@ -67,9 +67,9 @@ const emit = defineEmits(["go", "toggle-rail", "open-menu"]);
             </PopoverTrigger>
             <PopoverPortal>
                 <PopoverContent class="ds-pop ds-pop--menu" align="end" :side-offset="6">
-                    <a class="ds-pop-item" :href="hrefFor('/halaman/tiket-buat')"><span class="ds-pop-ic" aria-hidden="true"><FilePlus2 /></span>Buat Laporan</a>
+                    <a class="ds-pop-item" :href="hrefFor('/halaman/tiket-buat')"><FilePlus2 aria-hidden="true" />Buat Laporan</a>
                     <a class="ds-pop-item" :href="hrefFor('/halaman/tiket-saya')">
-                        <span class="ds-pop-ic" aria-hidden="true"><History /></span>Riwayat Laporan
+                        <History aria-hidden="true" />Riwayat Laporan
                         <template v-if="hitung().perhatian"><span class="tk-dot" aria-hidden="true"></span><span class="sr-only">({{ hitung().perhatian }} laporan perlu perhatian)</span></template>
                     </a>
                 </PopoverContent>

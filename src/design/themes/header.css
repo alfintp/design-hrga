@@ -24,12 +24,14 @@
 .ds-hdr-it { position: relative; }
 .ds-hdr-it svg { width: 18px; height: 18px; flex: none; }
 .ds-hdr-it-n { position: absolute; top: -7px; right: -7px; display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: hsl(var(--bad-ink)); color: hsl(var(--on-st)); font-size: calc(12px * var(--fs, 1)); font-weight: 700; font-variant-numeric: tabular-nums; }
-.ds-pop--menu { width: 230px; padding: 6px; }
+/* Spesifisitas dinaikkan (.ds-pop.ds-pop--menu) karena .ds-pop di bawah (lebar 300, padding 14) sebelumnya menimpa lebar dan padding menu ini. */
+.ds-pop.ds-pop--menu { width: max-content; min-width: 196px; padding: 4px; }
 .ds-pop-item { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: var(--r-ctl); color: hsl(var(--foreground)); font-weight: 600; text-decoration: none; }
 .ds-pop-item:hover { background: hsl(var(--muted)); }
-/* Menu Hubungi IT: tiap pilihan punya ikon di kotak tint aksen, titik status di ujung kanan. Warna mengikuti tema lewat --accent-ink dan --card. */
-.ds-pop-ic { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: var(--r-ctl); background: color-mix(in srgb, hsl(var(--accent-ink)) 14%, hsl(var(--card))); color: hsl(var(--accent-ink)); }
-.ds-pop-ic svg { width: 18px; height: 18px; }
+/* Menu Hubungi IT: padat, ikon polos seperti pilihan Profil di menu pengguna, titik status di ujung kanan. Tinggi 38 px untuk penunjuk halus, 44 px untuk layar sentuh. */
+.ds-pop--menu .ds-pop-item { min-height: 40px; padding: 0 10px 0 8px; }
+.ds-pop--menu .ds-pop-item svg { width: 20px; height: 20px; flex: none; }
+@media (pointer: coarse), (max-width: 820px) { .ds-pop--menu .ds-pop-item { min-height: 44px; } }
 .ds-pop-item .tk-dot { margin-left: auto; }
 
 /* Pilihan tema untuk pengguna (ThemeSwitch.vue): ikon di header dan halaman masuk, isi pilihan muncul saat diklik */
