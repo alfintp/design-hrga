@@ -10,8 +10,9 @@ import { hrefFor } from "@/shims/router-state.js";
  * ERP Dashboard (Pages/Erp/Index.vue di aplikasi asli): halaman daftar modul ERP, bukan dashboard penjualan. Hero "ERP Ladang
  * Lima" dengan hitungan modul, legenda kategori, empat kategori berisi kartu modul, dan catatan pengembangan bertahap.
  * Modul aktif membuka halamannya, modul yang direncanakan membuka dialog "Modul belum tersedia". Kategori, modul, dan teks
- * mengikuti ErpDashboardController. Halaman tujuan modul aktif: Sales & Distribution (halaman ErpDashboard), Procurement belum
- * dibuat di lab.
+ * mengikuti ErpDashboardController. Halaman tujuan modul aktif: Sales & Distribution (ErpDashboard) dan Procurement (ErpProcurement).
+ * Manufacturing (modul direncanakan) punya halaman prototype (ErpManufacturing); di aplikasi asli halaman itu hanya bisa dibuka lewat alamat langsung,
+ * jadi di lab dialog "Modul belum tersedia" untuk Manufacturing memuat tautan ke contoh tampilan itu.
  */
 const ICON = { package: Package, factory: Factory, store: Store, wallet: Wallet, users: Users, shield: ShieldCheck, megaphone: Megaphone, chart: BarChart3 };
 const CATEGORIES = [
@@ -104,6 +105,7 @@ const info = ref(null);
                 <DialogOverlay class="ds-dlg-ov" />
                 <DialogContent v-if="info" class="ds-dlg ds-dlg--vA" aria-describedby="eh-d">
                     <div class="ds-dlg-head"><div><DialogTitle class="ds-dlg-title">Modul belum tersedia</DialogTitle><DialogDescription id="eh-d" class="ds-dlg-desc">{{ info.name }} ({{ info.short }}) masih dalam tahap pengembangan (on progress) dan belum bisa diakses. Modul akan diaktifkan bertahap sesuai prioritas.</DialogDescription></div></div>
+                    <p v-if="info.key === 'manufacturing'" class="eh-dlg-lab"><a :href="hrefFor('/halaman/erpmfg')">Lihat contoh tampilan modul (prototype)</a>. Tautan ini hanya ada di lab, di aplikasi asli halaman itu dibuka lewat alamat langsung.</p>
                     <DialogClose as-child><button type="button" class="ds-dlg-x" aria-label="Tutup"><X aria-hidden="true" /></button></DialogClose>
                     <div class="ds-dlg-foot"><Button type="button" @click="info = null">Tutup</Button></div>
                 </DialogContent>

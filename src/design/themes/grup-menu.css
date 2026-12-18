@@ -11,6 +11,4 @@
 .ds-grp-btn:hover,
 .ds-grp-btn[data-active="true"] { color: var(--s-ink); }
 .ds-grp-btn .ds-grp-title { flex: 1; }
-.ds-grp-btn .ds-grp-count { font-variant-numeric: tabular-nums; font-weight: 500; }
-.ds-grp-btn[aria-expanded="true"] .ds-grp-count { display: none; }
 .ds-grp-btn[aria-expanded="false"] .ds-grp-chev { transform: rotate(-90deg); }

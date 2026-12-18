@@ -6,7 +6,7 @@ import BrandLogo from "./BrandLogo.vue";
 import Logo4Pro from "./Logo4Pro.vue";
 
 /*
- * Sidebar. variant (grup menu): A lipat bebas awal terbuka, B akordeon, C tanpa lipat.
+ * Sidebar. variant (grup menu): A lipat bebas, B akordeon, C tanpa lipat. Awalnya semua grup tertutup; hanya grup yang memuat halaman aktif yang terbuka.
  * rail: hanya ikon (nama tetap terbaca lewat aria-label, penanda aktif tetap ada).
  * Logo di atas sidebar adalah tautan ke Dashboard (menu "dash"): tautan nyata bila linkFor ada, tombol bila tidak.
  * filter: teks pencarian menu. Grup yang cocok dibuka. Warna dan penanda aktif dari variabel --s-* dan --mk-*.
@@ -26,9 +26,9 @@ const emit = defineEmits(["select", "close"]);
 const open = reactive({});
 function init() {
     const act = groupOf(props.active);
-    NAV.forEach((g, i) => {
+    NAV.forEach((g) => {
         if (!g.label) return;
-        open[g.label] = props.variant === "B" ? (act ? g.label === act : i === 1) : true;
+        open[g.label] = !!act && g.label === act;
     });
 }
 init();
@@ -87,7 +87,6 @@ const groups = computed(() =>
                         @click="toggle(g.label)"
                     >
                         <span class="ds-grp-title">{{ g.label }}</span>
-                        <span class="ds-grp-count" aria-hidden="true">{{ g.items.length }}</span>
                         <ChevronDown class="ds-grp-chev" aria-hidden="true" />
                     </button>
                     <div v-else-if="rail" class="ds-grp-sep" aria-hidden="true"></div>

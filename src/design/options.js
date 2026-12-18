@@ -32,7 +32,7 @@ export const OPT = {
         { k: "B", n: "Gelap", d: "Sidebar gelap penuh, pola ERP yang paling umum. Menu terlihat jelas terhadap isi yang terang." },
     ],
     gr: [
-        { k: "A", n: "Lipat bebas", d: "Tiap grup punya tombol untuk menampilkan atau menyembunyikan menunya. Awalnya semua terbuka." },
+        { k: "A", n: "Lipat bebas", d: "Tiap grup punya tombol untuk menampilkan atau menyembunyikan menunya. Awalnya semua tertutup." },
         { k: "B", n: "Akordeon", d: "Hanya satu grup terbuka. Membuka satu menutup yang lain, jadi sidebar paling pendek." },
         { k: "C", n: "Tanpa lipat", d: "Semua menu selalu terlihat dengan judul grup kecil. Paling sederhana, panjang kalau menu banyak." },
     ],
